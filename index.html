@@ -260,7 +260,7 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
   <span class="stat"><b>45</b>intentos de fraude detectados a tiempo</span>
   <span class="stat"><b>1,2M</b>bancos en un ETL hacia una app</span>
   <span class="stat"><b>95%</b>menos tiempo operativo en carga de información</span>
-  <span class="stat"><b>60%</b>menos tiempo en creación de reportería</span>
+  <span class="stat"><b>81%</b>menos tiempo en crear un reporte (16 h a 3 h)</span>
   <span class="stat"><b>200+</b>casos diarios validados</span>
   <span class="stat"><b>20.000+</b>comentarios analizados</span>
   <span class="stat"><b>7.600+</b>ofertas filtradas por mi agente</span>
@@ -645,13 +645,15 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
       <h3>Business Analyst – BI</h3><p class="org">Asylum marketing</p>
       <ul>
         <li>Análisis de datos e inteligencia de negocios para Novo Nordisk, DKT, Rimax, Rayovac, entre otras marcas.</li>
-        <li>Migración de dashboards a Snowflake (capas bronce, silver y gold), construidos como código agéntico.</li>
-        <li>Reportes que se generan automáticamente desde Snowflake para Novo Nordisk: 60% menos tiempo en creación de reportería; mi parte manual queda en los insights.</li>
-        <li>Pipelines en Python desde imágenes y desde Adobe Analytics hacia Google Sheets, Excel y Snowflake.</li>
-        <li>Proyección de influencers para Novo Nordisk y proyección anual de Rayovac cruzando Fanpage Karma y Windsor AI.</li>
-        <li>Gobernanza de datos y modelo relacional en estrella para el embudo de médicos de Novo Nordisk.</li>
+        <li>Migración de dashboards a Snowflake (capas bronce, silver y gold): entendimiento de la capa gold y modificaciones de dashboards en Streamlit, construidos como código agéntico.</li>
+        <li>Pipelines en Python de extracción de datos desde imágenes hacia Google Sheets, Excel y Snowflake.</li>
+        <li>Pipelines clave-valor desde Adobe Analytics con conexión a Snowflake.</li>
+        <li>Proyecciones de datos para Novo Nordisk (influencers en Instagram) y proyección anual de Rayovac cruzando Fanpage Karma y Windsor AI, con estadística avanzada para proyecciones no causales.</li>
+        <li>Modelos de gobernanza de datos para Asylum y para Novo Nordisk, con modelo relacional en estrella para el embudo de médicos.</li>
+        <li>Conexiones MCP para estructurar, unificar y centralizar los datos: de más de 5 fuentes distintas a una sola fuente que no depende de una persona.</li>
+        <li>Automatización de más del 90% de la estructura de los informes, para que el 75% del tiempo de entrega se dedique al análisis de datos y los resultados; en casos como la creación de un reporte, de 16 h (2 días) a 3 h, un 81% menos.</li>
       </ul>
-      <p class="tech">Snowflake · Python · Streamlit · SQL · Adobe Customer Journey Analytics · Looker · LLMs</p>
+      <p class="tech">Snowflake · Python · Streamlit · SQL · Adobe Customer Journey Analytics · MCP · Looker · LLMs</p>
     </div></div>
     <div class="job" id="j-delta"><p class="when">04/2025 – 03/2026</p><div>
       <h3>Analista de Datos</h3><p class="org">Bogotá Shared Service Center, apoyando a Delta Air Lines</p>
@@ -1068,7 +1070,7 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
 (function(){
   const now=new Date(2026,10,1);
   const J=[
-    {id:'j-asylum',t:'Business Analyst – BI',o:'Asylum marketing',a:new Date(2026,6,1),b:now,k:'Empleo',d:['BI para Novo Nordisk, DKT, Rimax, Rayovac, entre otras','Migración de dashboards a Snowflake','60% menos tiempo en reportería','Gobernanza de datos y proyecciones']},
+    {id:'j-asylum',t:'Business Analyst – BI',o:'Asylum marketing',a:new Date(2026,6,1),b:now,k:'Empleo',d:['BI para Novo Nordisk, DKT, Rimax, Rayovac, entre otras','Migración de dashboards a Snowflake','Reportes de 16 h a 3 h (81% menos)','Gobernanza de datos y proyecciones']},
     {id:'j-delta',t:'Analista de Datos',o:'BSSC · Delta Air Lines',a:new Date(2025,3,1),b:new Date(2026,2,31),k:'Empleo',d:['Validación multinivel: 200+ casos diarios','App de 1,2 millones de bancos','45 intentos de fraude detectados a tiempo','Fotos con IA para 200 personas']},
     {id:'j-agente',t:'Agente de búsqueda de empleo',o:'Proyecto propio',a:new Date(2025,2,1),b:now,k:'Proyecto',d:['5 fuentes, puntaje y alertas por Telegram','7.600+ ofertas filtradas']},
     {id:'j-scraper',t:'Extractor de comentarios',o:'Proyecto propio',a:new Date(2026,0,1),b:now,k:'Proyecto',d:['Playwright, JSON y análisis agéntico']},
