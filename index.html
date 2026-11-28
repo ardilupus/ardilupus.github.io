@@ -145,6 +145,9 @@ svg text{font-family:var(--mono)}
 .flow span{color:var(--muted)}
 .flow li.db{border-color:var(--s2)} .flow li.db b{color:var(--s2)}
 .flow li.hot{border-color:var(--accent);background:var(--accent-soft)}
+.flow.f6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow li.par{grid-column:1/-1;border-style:dashed}
+.flow li.par::before{content:"∥"}
 .shot{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .phone-shot{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;width:170px;font-size:.8rem;background:var(--bg)}
 .phone-shot p{display:flex;justify-content:space-between;gap:8px;padding-block:3px;border-bottom:1px dashed var(--rule)}
@@ -267,7 +270,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
   <span class="stat"><b>81%</b>menos tiempo en crear un reporte (16 h a 3 h)</span>
   <span class="stat"><b>200+</b>casos diarios validados</span>
   <span class="stat"><b>20.000+</b>comentarios analizados</span>
-  <span class="stat"><b>7.600+</b>ofertas filtradas por mi agente</span>
+  <span class="stat"><b>8.200+</b>ofertas filtradas por mi agente</span>
   <span class="stat"><b>150+</b>servidores públicos y particulares formados</span>
 </div>
 
@@ -443,10 +446,11 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     <div class="txt">
       <p class="lbl">Automatización · proyecto propio</p>
       <h3>Agente orquestador de búsqueda de empleo</h3>
-      <p>Un bot en Python con Selenium y BeautifulSoup revisa LinkedIn (público y con sesión), Elempleo, Magneto y Computrabajo en intervalos aleatorios. Filtra por palabras clave en español e inglés, calcula un puntaje por oferta, descarta duplicados del mes y envía las mejores por Telegram, cada perfil a su propio bot.</p>
+      <p>Un bot en Python con Selenium y BeautifulSoup revisa LinkedIn (público y con sesión), Elempleo, Magneto y Computrabajo con esperas entre búsquedas. Filtra por palabras clave en español e inglés, calcula un puntaje por oferta y por perfil, descarta duplicados del mes, guarda todo en MongoDB y envía cada oferta por Telegram al bot de su perfil.</p>
       <ul>
-        <li>Siguiente versión: un modelo orquestador con LangChain que compara cada oferta con la hoja de vida usando embeddings.</li>
-        <li>Las ofertas con mejor coincidencia pasan a un agente que dice qué agregar o ajustar en la hoja de vida para esa vacante.</li>
+        <li>Orquestador RAG con LangChain y modelos locales (Ollama): cada oferta se compara con la hoja de vida por embeddings y, desde 50%, un LLM la evalúa requisito por requisito.</li>
+        <li>Las de 80% o más llegan como match, con lo que cumple y las aptitudes que faltan; un salario mínimo por perfil filtra las que no convienen.</li>
+        <li>En construcción: hoja de vida ajustada por vacante, solo con lo que el perfil ya respalda (por ejemplo, Tableau si la experiencia en visualización lo sustenta).</li>
         <li>Base para una herramienta para reclutadores: leer hojas de vida contra un perfil y preparar preguntas de entrevista.</li>
       </ul>
       <p class="value"><b>Valor:</b> ninguna oferta relevante se pierde, y cada postulación sale ajustada a la vacante.</p>
@@ -454,8 +458,8 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     </div>
     <div class="inst">
       <h3>Ofertas enviadas por Telegram, por mes y portal <span class="tagd real">datos reales</span></h3>
-      <p class="sub">Julio a septiembre el bot estuvo en pausa; octubre va en curso</p>
-      <svg id="jobs" class="chart" viewBox="0 0 560 230" role="img" aria-label="Ofertas enviadas por mes y portal"></svg>
+      <p class="sub">Julio a septiembre el bot estuvo en pausa; noviembre va en curso</p>
+      <svg id="jobs" class="chart" viewBox="0 0 560 270" role="img" aria-label="Ofertas enviadas por mes y portal"></svg>
       <div class="legend" id="jobs-leg"></div>
       <h3 style="margin-top:20px">Ofertas que pasarían al agente de hoja de vida <span class="tagd">simulado</span></h3>
       <p class="sub">Mueva el puntaje mínimo de coincidencia (embeddings), sobre las 1.902 ofertas de mayo</p>
@@ -465,13 +469,15 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         <div class="ro"><small>Pasan al agente</small><span id="mpass">—</span></div>
         <div class="ro"><small>Revisión manual evitada</small><span id="msave">—</span></div>
       </div>
-      <h3 style="margin-top:20px">Flujo de datos de la siguiente versión</h3>
-      <ol class="flow" aria-label="Flujo de datos">
-        <li><b>Scraping</b><span>5 portales, intervalos aleatorios</span></li>
+      <h3 style="margin-top:20px">Flujo de datos del orquestador (RAG con LangChain)</h3>
+      <ol class="flow f6" aria-label="Flujo de datos">
+        <li><b>Scraping</b><span>5 portales, con espera entre búsquedas</span></li>
         <li class="db"><b>MongoDB: ofertas</b><span>todas las ofertas como documentos JSON</span></li>
-        <li><b>Match con embeddings</b><span>oferta frente a hoja de vida</span></li>
+        <li><b>Match con embeddings</b><span>oferta frente a hoja de vida, desde 50%</span></li>
+        <li><b>LLM con LangChain</b><span>evalúa requisito por requisito</span></li>
         <li class="db"><b>MongoDB: ofertas con match ≥ 80%</b><span>con puntaje y brechas detectadas</span></li>
-        <li class="hot"><b>Agente + Telegram</b><span>ajustes sugeridos a la hoja de vida</span></li>
+        <li class="hot"><b>Agente + Telegram</b><span>lo que cumple y las aptitudes que faltan</span></li>
+        <li class="par"><b>En paralelo: actualización del perfil profesional</b><span>en construcción · ajusta la hoja de vida solo con lo que el perfil respalda</span></li>
       </ol>
     </div>
   </article>
@@ -607,6 +613,8 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         <li>Se acaba la digitación manual de cada captura y sus errores.</li>
         <li>Con los datos centralizados se compara el alcance, las interacciones y el engagement rate de cada influencer por publicación.</li>
         <li>El diagrama de caja muestra quién es constante, quién depende de una publicación viral y cuáles son los valores atípicos.</li>
+        <li>Proyección de alcance por contenido de cada influencer, con escenario bajo (percentil 25) y medio (mediana) del histórico, ajustados por seguidores.</li>
+        <li>Proyección de seguidores de marca con regresión lineal, polinómica de grado 3 y mediana con banda MAD; los resultados reales superaron el escenario optimista.</li>
       </ul>
       <p class="value"><b>Valor:</b> decidir con quién seguir invirtiendo según su rendimiento típico, no según su mejor publicación.</p>
     </div>
@@ -634,6 +642,14 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       </div>
       <svg id="box" class="chart" viewBox="0 0 560 300" role="img" aria-label="Diagrama de caja por influencer"></svg>
       <p class="note">Datos simulados: 14 publicaciones por influencer.</p>
+      <h3 style="margin-top:20px">Alcance proyectado por contenido de cada influencer <span class="tagd">simulado</span></h3>
+      <p class="sub">Escenario bajo (percentil 25) y medio (mediana) del histórico, ajustados por seguidores</p>
+      <svg id="koi" class="chart" viewBox="0 0 560 220" role="img" aria-label="Alcance proyectado por influencer"></svg>
+      <div class="legend"><span><i style="background:var(--s2)"></i>Bajo</span><span><i style="background:var(--accent)"></i>Medio</span></div>
+      <h3 style="margin-top:20px">Seguidores de la marca al cierre de cada mes: histórico y proyección <span class="tagd">simulado</span></h3>
+      <p class="sub">Regresión lineal, polinómica de grado 3 y mediana con banda MAD que se abre con la raíz de los meses proyectados</p>
+      <svg id="proy" class="chart" viewBox="0 0 560 280" role="img" aria-label="Proyección de seguidores"></svg>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Histórico</span><span><i style="background:var(--s2)"></i>Regresión lineal</span><span><i style="background:var(--s4)"></i>Polinómica grado 3</span><span><i style="background:var(--s3)"></i>Mediana ± MAD·√meses</span></div>
     </div>
   </article>
 </section>
@@ -672,7 +688,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     </div></div>
     <div class="job" id="j-agente"><p class="when">03/2025 – hoy</p><div>
       <h3>Agente orquestador de búsqueda de empleo</h3><p class="org">Proyecto propio</p>
-      <ul><li>Scraping de cinco fuentes, puntaje por oferta, deduplicación y alertas por Telegram; más de 7.600 ofertas filtradas. En camino: matching con embeddings y agente de hoja de vida.</li></ul>
+      <ul><li>Scraping de cinco fuentes, puntaje por oferta, deduplicación y alertas por Telegram; más de 8.200 ofertas filtradas, match con embeddings y LLM locales y envío por perfil. En camino: hoja de vida ajustada por vacante.</li></ul>
       <p class="tech">Python · Selenium · BeautifulSoup · LangChain · RAG · Ollama · MongoDB</p>
     </div></div>
     <div class="job" id="j-scraper"><p class="when">2026 – hoy</p><div>
@@ -899,10 +915,54 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
   btns.forEach((b,i)=>b.addEventListener('click',()=>show(i))); show(0);
 })();
 
+/* influencers: alcance proyectado (simulado) */
+(function(){
+  const D=[{n:'Influencer A',b:212000,m:372000},{n:'Influencer B',b:61000,m:104000},{n:'Influencer C',b:23500,m:41800},{n:'Influencer D',b:14200,m:27600}];
+  const W=560,l=96,rr=70,bh=16,gap=18, svg=d3.select('#koi'), x=d3.scaleLinear([0,d3.max(D,d=>d.m)],[l,W-rr]);
+  const g=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(0,${10+i*(2*bh+gap)})`);
+  g.append('text').attr('x',0).attr('y',bh+4).attr('font-size',12).attr('fill','var(--ink)').text(d=>d.n);
+  [['b','var(--s2)',0],['m','var(--accent)',bh]].forEach(([k,c,dy])=>{
+    g.append('rect').attr('x',l).attr('y',dy).attr('height',bh-2).attr('width',d=>x(d[k])-l).attr('fill',c);
+    g.append('text').attr('x',d=>x(d[k])+5).attr('y',dy+bh-5).attr('font-size',11).attr('fill','var(--ink)').text(d=>f0(d[k]));
+  });
+})();
+
+/* proyección de seguidores (simulado): lineal, polinómica grado 3 y mediana ± MAD·√h */
+(function(){
+  const r=rng(27), H0=24000, hist=[]; let v=H0;
+  for(let i=0;i<22;i++){const g=150+70*Math.sin((i+2)/12*2*Math.PI)+(r()-.5)*420; v+=g; hist.push({i,v,g});}
+  const n=hist.length, xs=hist.map(d=>d.i), ys=hist.map(d=>d.v);
+  function fit(deg){ // mínimos cuadrados con ecuaciones normales
+    const k=deg+1, A=Array.from({length:k},()=>Array(k+1).fill(0));
+    xs.forEach((x,j)=>{for(let a=0;a<k;a++){for(let b=0;b<k;b++)A[a][b]+=Math.pow(x,a+b);A[a][k]+=Math.pow(x,a)*ys[j];}});
+    for(let c=0;c<k;c++){let p=c;for(let q=c+1;q<k;q++)if(Math.abs(A[q][c])>Math.abs(A[p][c]))p=q;[A[c],A[p]]=[A[p],A[c]];
+      for(let q=0;q<k;q++)if(q!==c){const f=A[q][c]/A[c][c];for(let w=c;w<=k;w++)A[q][w]-=f*A[c][w];}}
+    const co=A.map((row,c)=>row[k]/row[c]); return x=>co.reduce((s,c,a)=>s+c*Math.pow(x,a),0);
+  }
+  const lin=fit(1), pol=fit(3), gains=hist.map(d=>d.g), med=d3.median(gains), mad=d3.median(gains.map(g=>Math.abs(g-med)));
+  const fut=d3.range(1,14).map(h=>({i:n-1+h,h,lin:lin(n-1+h),pol:pol(n-1+h),med:ys[n-1]+med*h,lo:ys[n-1]+med*h-mad*Math.sqrt(h),hi:ys[n-1]+med*h+mad*Math.sqrt(h)}));
+  const W=560,H=280,m={l:56,r:74,t:12,b:28}, svg=d3.select('#proy');
+  const x=d3.scaleLinear([0,n-1+13],[m.l,W-m.r]);
+  const all=[...ys,...fut.flatMap(d=>[d.lin,d.pol,d.lo,d.hi])], y=d3.scaleLinear([d3.min(all)*0.98,d3.max(all)*1.01],[H-m.b,m.t]);
+  const mes=i=>{const d=new Date(2025,i,1);return ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]+' '+String(d.getFullYear()).slice(2)};
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([0,6,12,18,24,30,34]).tickFormat(mes)).call(axisStyle);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(f0)).call(axisStyle);
+  const f=[{i:n-1,h:0,lin:ys[n-1],pol:ys[n-1],med:ys[n-1],lo:ys[n-1],hi:ys[n-1]},...fut];
+  svg.append('path').datum(f).attr('fill','var(--s3)').attr('opacity',.22).attr('d',d3.area().x(d=>x(d.i)).y0(d=>y(d.lo)).y1(d=>y(d.hi)));
+  const line=(k,c,dash)=>svg.append('path').datum(f).attr('fill','none').attr('stroke',c).attr('stroke-width',2).attr('stroke-dasharray',dash||null).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d[k])));
+  svg.append('path').datum(hist).attr('fill','none').attr('stroke','var(--ink)').attr('stroke-width',2).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d.v)));
+  line('lin','var(--s2)','5 3'); line('pol','var(--s4)'); line('med','var(--s3)','2 3');
+  const last=fut[fut.length-1], labs=[['lin','var(--s2)'],['pol','var(--s4)'],['med','var(--s3)']].map(([k,c])=>({k,c,v:last[k],y:y(last[k])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<labs.length;i++) if(labs[i].y-labs[i-1].y<13) labs[i].y=labs[i-1].y+13;
+  labs.forEach(d=>svg.append('text').attr('x',x(last.i)+5).attr('y',d.y+4).attr('font-size',11).attr('font-weight',600).attr('fill',d.c).text(f0(d.v)));
+  svg.append('line').attr('x1',x(n-1)).attr('x2',x(n-1)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--rule)').attr('stroke-dasharray','3 3');
+  svg.append('text').attr('x',x(n-1)+4).attr('y',m.t+10).attr('font-size',10.5).attr('fill','var(--muted)').text('proyección →');
+})();
+
 /* job agent: real monthly counts */
 (function(){
   const S=['LinkedIn','Computrabajo','Elempleo','Magneto'], col={LinkedIn:'var(--accent)',Computrabajo:'var(--s2)',Elempleo:'var(--s3)',Magneto:'var(--s4)'};
-  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Abr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38}];
+  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Abr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38},{m:'Nov 2026',LinkedIn:532,Computrabajo:43,Elempleo:41,Magneto:43}];
   D.forEach(d=>d.tot=d3.sum(S,s=>d[s]));
   const W=560,l=72,rr=56, x=d3.scaleLinear([0,d3.max(D,d=>d.tot)],[l,W-rr]), svg=d3.select('#jobs'), bh=30, gap=12;
   const rows=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(0,${8+i*(bh+gap)})`);
@@ -1076,7 +1136,7 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
   const J=[
     {id:'j-asylum',t:'Business Analyst – BI',o:'Asylum marketing',a:new Date(2026,6,1),b:now,k:'Empleo',d:['BI para Novo Nordisk, DKT, Rimax, Rayovac, entre otras','Migración de dashboards a Snowflake','Reportes de 16 h a 3 h (81% menos)','Gobernanza de datos y proyecciones']},
     {id:'j-delta',t:'Analista de Datos',o:'BSSC · Delta Air Lines',a:new Date(2025,3,1),b:new Date(2026,2,31),k:'Empleo',d:['Validación multinivel: 200+ casos diarios','App de 1,2 millones de bancos','45 intentos de fraude detectados a tiempo','Fotos con IA para 200 personas']},
-    {id:'j-agente',t:'Agente de búsqueda de empleo',o:'Proyecto propio',a:new Date(2025,2,1),b:now,k:'Proyecto',d:['5 fuentes, puntaje y alertas por Telegram','7.600+ ofertas filtradas']},
+    {id:'j-agente',t:'Agente de búsqueda de empleo',o:'Proyecto propio',a:new Date(2025,2,1),b:now,k:'Proyecto',d:['5 fuentes, puntaje y alertas por Telegram','8.200+ ofertas filtradas']},
     {id:'j-scraper',t:'Extractor de comentarios',o:'Proyecto propio',a:new Date(2026,0,1),b:now,k:'Proyecto',d:['Playwright, JSON y análisis agéntico']},
     {id:'j-tfm',t:'Investigador · TFM',o:'UNIR',a:new Date(2024,0,1),b:new Date(2024,8,30),k:'Proyecto',d:['Ranking de delanteros en tres ligas europeas']},
     {id:'j-esap',t:'Instructor de Ciencia de Datos',o:'ESAP',a:new Date(2022,0,1),b:new Date(2023,11,31),k:'Empleo',d:['150+ participantes formados']},

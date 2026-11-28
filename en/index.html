@@ -145,6 +145,9 @@ svg text{font-family:var(--mono)}
 .flow span{color:var(--muted)}
 .flow li.db{border-color:var(--s2)} .flow li.db b{color:var(--s2)}
 .flow li.hot{border-color:var(--accent);background:var(--accent-soft)}
+.flow.f6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow li.par{grid-column:1/-1;border-style:dashed}
+.flow li.par::before{content:"∥"}
 .shot{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .phone-shot{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;width:170px;font-size:.8rem;background:var(--bg)}
 .phone-shot p{display:flex;justify-content:space-between;gap:8px;padding-block:3px;border-bottom:1px dashed var(--rule)}
@@ -267,7 +270,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
   <span class="stat"><b>81%</b>less time to build a report (16 h to 3 h)</span>
   <span class="stat"><b>200+</b>cases validated per day</span>
   <span class="stat"><b>20,000+</b>comments analyzed</span>
-  <span class="stat"><b>7,600+</b>job postings filtered by my agent</span>
+  <span class="stat"><b>8,200+</b>job postings filtered by my agent</span>
   <span class="stat"><b>150+</b>public servants and individuals trained</span>
 </div>
 
@@ -443,10 +446,11 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     <div class="txt">
       <p class="lbl">Automation · personal project</p>
       <h3>Job search orchestrator agent</h3>
-      <p>A Python bot with Selenium and BeautifulSoup checks LinkedIn (public and logged in), Elempleo, Magneto and Computrabajo at random intervals. It filters by Spanish and English keywords, scores each posting, drops the month’s duplicates and sends the best ones via Telegram, each profile to its own bot.</p>
+      <p>A Python bot with Selenium and BeautifulSoup checks LinkedIn (public and logged in), Elempleo, Magneto and Computrabajo with waits between searches. It filters by Spanish and English keywords, scores each posting by profile, drops the month’s duplicates, stores everything in MongoDB and sends each posting via Telegram to its profile’s bot.</p>
       <ul>
-        <li>Next version: a LangChain orchestrator model that compares each posting with the resume using embeddings.</li>
-        <li>The best-matching postings go to an agent that says what to add or adjust in the resume for that opening.</li>
+        <li>RAG orchestrator with LangChain and local models (Ollama): each posting is compared with the resume using embeddings and, from 50%, an LLM evaluates it requirement by requirement.</li>
+        <li>Those at 80% or more arrive as a match, with what is met and the missing skills; a minimum salary per profile filters out the ones that don’t fit.</li>
+        <li>In progress: a resume tailored to each opening, using only what the profile already supports (for example, Tableau when the visualization experience backs it up).</li>
         <li>The basis for a recruiter tool: read resumes against a profile and prepare interview questions.</li>
       </ul>
       <p class="value"><b>Value:</b> no relevant posting is missed, and every application is tailored to the opening.</p>
@@ -454,8 +458,8 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     </div>
     <div class="inst">
       <h3>Postings sent via Telegram, by month and job board <span class="tagd real">real data</span></h3>
-      <p class="sub">The bot was paused July to September; October is in progress</p>
-      <svg id="jobs" class="chart" viewBox="0 0 560 230" role="img" aria-label="Postings sent by month and job board"></svg>
+      <p class="sub">The bot was paused July to September; November is in progress</p>
+      <svg id="jobs" class="chart" viewBox="0 0 560 270" role="img" aria-label="Postings sent by month and job board"></svg>
       <div class="legend" id="jobs-leg"></div>
       <h3 style="margin-top:20px">Postings that would go to the resume agent <span class="tagd">simulated</span></h3>
       <p class="sub">Move the minimum match score (embeddings) over May’s 1,902 postings</p>
@@ -465,13 +469,15 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         <div class="ro"><small>Go to the agent</small><span id="mpass">—</span></div>
         <div class="ro"><small>Manual review avoided</small><span id="msave">—</span></div>
       </div>
-      <h3 style="margin-top:20px">Data flow of the next version</h3>
-      <ol class="flow" aria-label="Data flow">
-        <li><b>Scraping</b><span>5 job boards, random intervals</span></li>
+      <h3 style="margin-top:20px">Orchestrator data flow (RAG with LangChain)</h3>
+      <ol class="flow f6" aria-label="Data flow">
+        <li><b>Scraping</b><span>5 job boards, with waits between searches</span></li>
         <li class="db"><b>MongoDB: postings</b><span>every posting as a JSON document</span></li>
-        <li><b>Embedding match</b><span>posting vs. resume</span></li>
+        <li><b>Embedding match</b><span>posting vs. resume, from 50%</span></li>
+        <li><b>LLM with LangChain</b><span>evaluates requirement by requirement</span></li>
         <li class="db"><b>MongoDB: postings with match ≥ 80%</b><span>with score and detected gaps</span></li>
-        <li class="hot"><b>Agent + Telegram</b><span>suggested resume adjustments</span></li>
+        <li class="hot"><b>Agent + Telegram</b><span>what is met and the missing skills</span></li>
+        <li class="par"><b>In parallel: professional profile update</b><span>in progress · tailors the resume only with what the profile supports</span></li>
       </ol>
     </div>
   </article>
@@ -607,6 +613,8 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         <li>No more typing each screenshot by hand, or its errors.</li>
         <li>With centralized data, each influencer’s reach, interactions and engagement rate can be compared per post.</li>
         <li>The box plot shows who is consistent, who depends on a viral post and which values are outliers.</li>
+        <li>Reach forecast per piece of content for each influencer, with low (25th percentile) and medium (median) scenarios from history, adjusted for followers.</li>
+        <li>Brand follower forecasts with linear regression, degree-3 polynomial regression and the median with a MAD band; actual results beat the optimistic scenario.</li>
       </ul>
       <p class="value"><b>Value:</b> deciding who to keep investing in based on typical performance, not their best post.</p>
     </div>
@@ -634,6 +642,14 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       </div>
       <svg id="box" class="chart" viewBox="0 0 560 300" role="img" aria-label="Box plot by influencer"></svg>
       <p class="note">Simulated data: 14 posts per influencer.</p>
+      <h3 style="margin-top:20px">Forecast reach per piece of content for each influencer <span class="tagd">simulated</span></h3>
+      <p class="sub">Low (25th percentile) and medium (median) scenarios from history, adjusted for followers</p>
+      <svg id="koi" class="chart" viewBox="0 0 560 220" role="img" aria-label="Forecast reach by influencer"></svg>
+      <div class="legend"><span><i style="background:var(--s2)"></i>Low</span><span><i style="background:var(--accent)"></i>Medium</span></div>
+      <h3 style="margin-top:20px">Brand followers at month end: history and forecast <span class="tagd">simulated</span></h3>
+      <p class="sub">Linear regression, degree-3 polynomial and the median with a MAD band that widens with the square root of the months forecast</p>
+      <svg id="proy" class="chart" viewBox="0 0 560 280" role="img" aria-label="Follower forecast"></svg>
+      <div class="legend"><span><i style="background:var(--ink)"></i>History</span><span><i style="background:var(--s2)"></i>Linear regression</span><span><i style="background:var(--s4)"></i>Degree-3 polynomial</span><span><i style="background:var(--s3)"></i>Median ± MAD·√months</span></div>
     </div>
   </article>
 </section>
@@ -672,7 +688,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     </div></div>
     <div class="job" id="j-agente"><p class="when">03/2025 – present</p><div>
       <h3>Job search orchestrator agent</h3><p class="org">Personal project</p>
-      <ul><li>Scraping of five sources, per-posting score, de-duplication and Telegram alerts; more than 7,600 postings filtered. Coming: embedding matching and a resume agent.</li></ul>
+      <ul><li>Scraping of five sources, per-posting score, de-duplication and Telegram alerts; more than 8,200 postings filtered, matching with local embeddings and LLMs, and delivery by profile. Coming: resume tailored to each opening.</li></ul>
       <p class="tech">Python · Selenium · BeautifulSoup · LangChain · RAG · Ollama · MongoDB</p>
     </div></div>
     <div class="job" id="j-scraper"><p class="when">2026 – present</p><div>
@@ -899,10 +915,54 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
   btns.forEach((b,i)=>b.addEventListener('click',()=>show(i))); show(0);
 })();
 
+/* influencers: alcance proyectado (simulado) */
+(function(){
+  const D=[{n:'Influencer A',b:212000,m:372000},{n:'Influencer B',b:61000,m:104000},{n:'Influencer C',b:23500,m:41800},{n:'Influencer D',b:14200,m:27600}];
+  const W=560,l=96,rr=70,bh=16,gap=18, svg=d3.select('#koi'), x=d3.scaleLinear([0,d3.max(D,d=>d.m)],[l,W-rr]);
+  const g=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(0,${10+i*(2*bh+gap)})`);
+  g.append('text').attr('x',0).attr('y',bh+4).attr('font-size',12).attr('fill','var(--ink)').text(d=>d.n);
+  [['b','var(--s2)',0],['m','var(--accent)',bh]].forEach(([k,c,dy])=>{
+    g.append('rect').attr('x',l).attr('y',dy).attr('height',bh-2).attr('width',d=>x(d[k])-l).attr('fill',c);
+    g.append('text').attr('x',d=>x(d[k])+5).attr('y',dy+bh-5).attr('font-size',11).attr('fill','var(--ink)').text(d=>f0(d[k]));
+  });
+})();
+
+/* proyección de seguidores (simulado): lineal, polinómica grado 3 y mediana ± MAD·√h */
+(function(){
+  const r=rng(27), H0=24000, hist=[]; let v=H0;
+  for(let i=0;i<22;i++){const g=150+70*Math.sin((i+2)/12*2*Math.PI)+(r()-.5)*420; v+=g; hist.push({i,v,g});}
+  const n=hist.length, xs=hist.map(d=>d.i), ys=hist.map(d=>d.v);
+  function fit(deg){ // mínimos cuadrados con ecuaciones normales
+    const k=deg+1, A=Array.from({length:k},()=>Array(k+1).fill(0));
+    xs.forEach((x,j)=>{for(let a=0;a<k;a++){for(let b=0;b<k;b++)A[a][b]+=Math.pow(x,a+b);A[a][k]+=Math.pow(x,a)*ys[j];}});
+    for(let c=0;c<k;c++){let p=c;for(let q=c+1;q<k;q++)if(Math.abs(A[q][c])>Math.abs(A[p][c]))p=q;[A[c],A[p]]=[A[p],A[c]];
+      for(let q=0;q<k;q++)if(q!==c){const f=A[q][c]/A[c][c];for(let w=c;w<=k;w++)A[q][w]-=f*A[c][w];}}
+    const co=A.map((row,c)=>row[k]/row[c]); return x=>co.reduce((s,c,a)=>s+c*Math.pow(x,a),0);
+  }
+  const lin=fit(1), pol=fit(3), gains=hist.map(d=>d.g), med=d3.median(gains), mad=d3.median(gains.map(g=>Math.abs(g-med)));
+  const fut=d3.range(1,14).map(h=>({i:n-1+h,h,lin:lin(n-1+h),pol:pol(n-1+h),med:ys[n-1]+med*h,lo:ys[n-1]+med*h-mad*Math.sqrt(h),hi:ys[n-1]+med*h+mad*Math.sqrt(h)}));
+  const W=560,H=280,m={l:56,r:74,t:12,b:28}, svg=d3.select('#proy');
+  const x=d3.scaleLinear([0,n-1+13],[m.l,W-m.r]);
+  const all=[...ys,...fut.flatMap(d=>[d.lin,d.pol,d.lo,d.hi])], y=d3.scaleLinear([d3.min(all)*0.98,d3.max(all)*1.01],[H-m.b,m.t]);
+  const mes=i=>{const d=new Date(2025,i,1);return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+String(d.getFullYear()).slice(2)};
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([0,6,12,18,24,30,34]).tickFormat(mes)).call(axisStyle);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(f0)).call(axisStyle);
+  const f=[{i:n-1,h:0,lin:ys[n-1],pol:ys[n-1],med:ys[n-1],lo:ys[n-1],hi:ys[n-1]},...fut];
+  svg.append('path').datum(f).attr('fill','var(--s3)').attr('opacity',.22).attr('d',d3.area().x(d=>x(d.i)).y0(d=>y(d.lo)).y1(d=>y(d.hi)));
+  const line=(k,c,dash)=>svg.append('path').datum(f).attr('fill','none').attr('stroke',c).attr('stroke-width',2).attr('stroke-dasharray',dash||null).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d[k])));
+  svg.append('path').datum(hist).attr('fill','none').attr('stroke','var(--ink)').attr('stroke-width',2).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d.v)));
+  line('lin','var(--s2)','5 3'); line('pol','var(--s4)'); line('med','var(--s3)','2 3');
+  const last=fut[fut.length-1], labs=[['lin','var(--s2)'],['pol','var(--s4)'],['med','var(--s3)']].map(([k,c])=>({k,c,v:last[k],y:y(last[k])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<labs.length;i++) if(labs[i].y-labs[i-1].y<13) labs[i].y=labs[i-1].y+13;
+  labs.forEach(d=>svg.append('text').attr('x',x(last.i)+5).attr('y',d.y+4).attr('font-size',11).attr('font-weight',600).attr('fill',d.c).text(f0(d.v)));
+  svg.append('line').attr('x1',x(n-1)).attr('x2',x(n-1)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--rule)').attr('stroke-dasharray','3 3');
+  svg.append('text').attr('x',x(n-1)+4).attr('y',m.t+10).attr('font-size',10.5).attr('fill','var(--muted)').text('forecast →');
+})();
+
 /* job agent: real monthly counts */
 (function(){
   const S=['LinkedIn','Computrabajo','Elempleo','Magneto'], col={LinkedIn:'var(--accent)',Computrabajo:'var(--s2)',Elempleo:'var(--s3)',Magneto:'var(--s4)'};
-  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Apr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38}];
+  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Apr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38},{m:'Nov 2026',LinkedIn:532,Computrabajo:43,Elempleo:41,Magneto:43}];
   D.forEach(d=>d.tot=d3.sum(S,s=>d[s]));
   const W=560,l=72,rr=56, x=d3.scaleLinear([0,d3.max(D,d=>d.tot)],[l,W-rr]), svg=d3.select('#jobs'), bh=30, gap=12;
   const rows=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(0,${8+i*(bh+gap)})`);
@@ -1076,7 +1136,7 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
   const J=[
     {id:'j-asylum',t:'Business Analyst – BI',o:'Asylum marketing',a:new Date(2026,6,1),b:now,k:'Job',d:['BI for Novo Nordisk, DKT, Rimax, Rayovac and others','Dashboard migration to Snowflake','Reports from 16 h to 3 h (81% less)','Data governance and projections']},
     {id:'j-delta',t:'Data Analyst',o:'BSSC · Delta Air Lines',a:new Date(2025,3,1),b:new Date(2026,2,31),k:'Job',d:['Multi-level validation: 200+ cases per day','App with 1.2 million banks','45 fraud attempts caught in time','AI photos for 200 people']},
-    {id:'j-agente',t:'Job search agent',o:'Personal project',a:new Date(2025,2,1),b:now,k:'Project',d:['5 sources, scoring and Telegram alerts','7,600+ postings filtered']},
+    {id:'j-agente',t:'Job search agent',o:'Personal project',a:new Date(2025,2,1),b:now,k:'Project',d:['5 sources, scoring and Telegram alerts','8,200+ postings filtered']},
     {id:'j-scraper',t:'Comment extractor',o:'Personal project',a:new Date(2026,0,1),b:now,k:'Project',d:['Playwright, JSON and agentic analysis']},
     {id:'j-tfm',t:'Researcher · Master’s thesis',o:'UNIR',a:new Date(2024,0,1),b:new Date(2024,8,30),k:'Project',d:['Striker ranking in three European leagues']},
     {id:'j-esap',t:'Data Science Instructor',o:'ESAP',a:new Date(2022,0,1),b:new Date(2023,11,31),k:'Job',d:['150+ participants trained']},
