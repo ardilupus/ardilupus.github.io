@@ -613,7 +613,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         <li>No more typing each screenshot by hand, or its errors.</li>
         <li>With centralized data, each influencer’s reach, interactions and engagement rate can be compared per post.</li>
         <li>The box plot shows who is consistent, who depends on a viral post and which values are outliers.</li>
-        <li>Reach forecast per piece of content for each influencer, with low (25th percentile) and medium (median) scenarios from history, adjusted for followers.</li>
+        <li>Per-content reach forecast for each influencer against their real history, with low (25th percentile) and medium (median) scenarios, adjusted for followers.</li>
         <li>Brand follower forecasts with linear regression, degree-3 polynomial regression and the median with a MAD band; actual results beat the optimistic scenario.</li>
       </ul>
       <p class="value"><b>Value:</b> deciding who to keep investing in based on typical performance, not their best post.</p>
@@ -642,10 +642,17 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       </div>
       <svg id="box" class="chart" viewBox="0 0 560 300" role="img" aria-label="Box plot by influencer"></svg>
       <p class="note">Simulated data: 14 posts per influencer.</p>
-      <h3 style="margin-top:20px">Forecast reach per piece of content for each influencer <span class="tagd">simulated</span></h3>
-      <p class="sub">Low (25th percentile) and medium (median) scenarios from history, adjusted for followers</p>
-      <svg id="koi" class="chart" viewBox="0 0 560 220" role="img" aria-label="Forecast reach by influencer"></svg>
-      <div class="legend"><span><i style="background:var(--s2)"></i>Low</span><span><i style="background:var(--accent)"></i>Medium</span></div>
+      <h3 style="margin-top:20px">Reach per Instagram reel: history and per-content forecast <span class="tagd real">real data · anonymized</span></h3>
+      <p class="sub" id="koi-sub">Dots: actual reach of each reel · dotted line: historical median · bar: per-content forecast, from low to medium · log scale</p>
+      <div class="tabs" role="group" aria-label="Influencer" id="koi-tabs">
+        <button type="button" data-k="0" aria-pressed="true">Influencer A</button>
+        <button type="button" data-k="1" aria-pressed="false">Influencer B</button>
+        <button type="button" data-k="2" aria-pressed="false">Influencer C</button>
+        <button type="button" data-k="3" aria-pressed="false">Influencer D</button>
+      </div>
+      <svg id="koi" class="chart" viewBox="0 0 560 280" role="img" aria-label="Reach per reel: history and forecast"></svg>
+      <p class="note" id="koi-note"></p>
+      <p class="note">The forecast blends each influencer’s history with the group’s, adjusted for followers, and averages branded and organic content. Low = 25th percentile; medium = median.</p>
       <h3 style="margin-top:20px">Brand followers at month end: history and forecast <span class="tagd">simulated</span></h3>
       <p class="sub">Linear regression, degree-3 polynomial and the median with a MAD band that widens with the square root of the months forecast</p>
       <svg id="proy" class="chart" viewBox="0 0 560 280" role="img" aria-label="Follower forecast"></svg>
@@ -915,16 +922,38 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
   btns.forEach((b,i)=>b.addEventListener('click',()=>show(i))); show(0);
 })();
 
-/* influencers: alcance proyectado (simulado) */
+/* influencers: histórico y proyección por contenido (datos reales anónimos) */
 (function(){
-  const D=[{n:'Influencer A',b:212000,m:372000},{n:'Influencer B',b:61000,m:104000},{n:'Influencer C',b:23500,m:41800},{n:'Influencer D',b:14200,m:27600}];
-  const W=560,l=96,rr=70,bh=16,gap=18, svg=d3.select('#koi'), x=d3.scaleLinear([0,d3.max(D,d=>d.m)],[l,W-rr]);
-  const g=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(0,${10+i*(2*bh+gap)})`);
-  g.append('text').attr('x',0).attr('y',bh+4).attr('font-size',12).attr('fill','var(--ink)').text(d=>d.n);
-  [['b','var(--s2)',0],['m','var(--accent)',bh]].forEach(([k,c,dy])=>{
-    g.append('rect').attr('x',l).attr('y',dy).attr('height',bh-2).attr('width',d=>x(d[k])-l).attr('fill',c);
-    g.append('text').attr('x',d=>x(d[k])+5).attr('y',dy+bh-5).attr('font-size',11).attr('fill','var(--ink)').text(d=>f0(d[k]));
-  });
+  const K=[
+   {seg:2898202,lo:189742,me:372848,h:[['2026-09-14',96500],['2026-09-21',51780],['2026-09-24',1251382],['2026-09-28',217715],['2026-09-30',843567],['2026-10-01',125678],['2026-10-07',38934],['2026-10-09',1138599]]},
+   {seg:1632460,lo:115321,me:210821,h:[['2026-08-21',59223],['2026-08-23',302749],['2026-08-25',56271],['2026-09-03',70795]]},
+   {seg:697924,lo:83288,me:174782,h:[['2026-09-10',528030],['2026-09-18',127788],['2026-09-18',4634279],['2026-09-29',154392],['2026-09-30',168416],['2026-10-01',86125],['2026-10-08',166290],['2026-10-19',115690]]},
+   {seg:707871,lo:63444,me:106213,h:[['2026-09-04',197146],['2026-09-24',112143],['2026-09-25',98763],['2026-09-30',82966],['2026-10-01',74673],['2026-10-09',99805]]}];
+  const W=560,H=280,m={l:56,r:96,t:14,b:28}, svg=d3.select('#koi'), pd=d3.timeParse('%Y-%m-%d');
+  const x=d3.scaleTime([new Date(2026,7,15),new Date(2026,11,20)],[m.l,W-m.r]);
+  const y=d3.scaleLog([20000,6000000],[H-m.b,m.t]);
+  const fk=v=>v>=1e6?f1(v/1e6)+' M':f0(Math.round(v/1000))+' k';
+  const mesC=d=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(d3.timeMonth.every(1)).tickFormat(mesC)).call(axisStyle);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([5e4,1e5,2e5,5e5,1e6,2e6,5e6]).tickFormat(fk)).call(axisStyle);
+  const xp=x(new Date(2026,11,1));
+  svg.append('line').attr('x1',xp-22).attr('x2',xp-22).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--rule)').attr('stroke-dasharray','3 3');
+  svg.append('text').attr('x',xp-18).attr('y',m.t+10).attr('font-size',10.5).attr('fill','var(--muted)').text('forecast');
+  const g=svg.append('g');
+  function show(i){
+    const k=K[i], pts=k.h.map(([d,v])=>({d:pd(d),v})), med=d3.median(pts,p=>p.v);
+    d3.selectAll('#koi-tabs button').attr('aria-pressed',function(){return this.dataset.k==i});
+    g.selectAll('*').remove();
+    g.append('line').attr('x1',m.l).attr('x2',xp-30).attr('y1',y(med)).attr('y2',y(med)).attr('stroke','var(--ink)').attr('stroke-dasharray','4 4');
+    g.append('text').attr('x',m.l+4).attr('y',y(med)-5).attr('font-size',10.5).attr('fill','var(--ink)').text('median '+fk(med));
+    g.selectAll('circle').data(pts).join('circle').attr('cx',p=>x(p.d)).attr('cy',p=>y(p.v)).attr('r',5).attr('fill','var(--s2)').attr('opacity',.85);
+    g.selectAll('text.pv').data(pts).join('text').attr('class','pv').attr('x',p=>x(p.d)+7).attr('y',(p,j)=>y(p.v)+(j%2?11:-6)).attr('font-size',10).attr('fill','var(--muted)').text(p=>fk(p.v));
+    g.append('rect').attr('x',xp-6).attr('width',12).attr('y',y(k.me)).attr('height',y(k.lo)-y(k.me)).attr('rx',3).attr('fill','var(--accent)').attr('opacity',.85);
+    g.append('text').attr('x',xp+10).attr('y',y(k.me)+4).attr('font-size',11).attr('font-weight',600).attr('fill','var(--accent)').text('Medium '+f0(k.me));
+    g.append('text').attr('x',xp+10).attr('y',y(k.lo)+4).attr('font-size',11).attr('fill','var(--ink)').text('Low '+f0(k.lo));
+    document.getElementById('koi-note').textContent=`${f2(k.seg/1e6)} M followers · ${pts.length} reels in the history`;
+  }
+  d3.selectAll('#koi-tabs button').on('click',function(){show(+this.dataset.k)}); show(0);
 })();
 
 /* proyección de seguidores (simulado): lineal, polinómica grado 3 y mediana ± MAD·√h */
