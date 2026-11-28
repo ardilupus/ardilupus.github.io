@@ -991,7 +991,7 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
 /* job agent: real monthly counts */
 (function(){
   const S=['LinkedIn','Computrabajo','Elempleo','Magneto'], col={LinkedIn:'var(--accent)',Computrabajo:'var(--s2)',Elempleo:'var(--s3)',Magneto:'var(--s4)'};
-  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Apr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38},{m:'Nov 2026',LinkedIn:532,Computrabajo:43,Elempleo:41,Magneto:43}];
+  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Apr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38},{m:'Nov 2026',LinkedIn:572,Computrabajo:56,Elempleo:43,Magneto:46}];
   D.forEach(d=>d.tot=d3.sum(S,s=>d[s]));
   const W=560,l=72,rr=56, x=d3.scaleLinear([0,d3.max(D,d=>d.tot)],[l,W-rr]), svg=d3.select('#jobs'), bh=30, gap=12;
   const rows=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(0,${8+i*(bh+gap)})`);
