@@ -247,10 +247,11 @@ let cur=CATS[0], cart={};
 try{cart=JSON.parse(localStorage.getItem('pedido')||'{}')||{}}catch(e){cart={}}
 let byKey={};
 const hk=str=>{let h=5381;for(const ch of str)h=((h<<5)+h+ch.charCodeAt(0))|0;return 'p'+(h>>>0).toString(36);};
-/* Combos navideños: editar aquí nombre, precio, contenido y foto (f: nombre del archivo en fotos/) */
+/* Combos navideños. El precio, el estado y la foto salen de la hoja (Catálogo, categoría "Combos y promos navideñas");
+   aquí solo va el contenido de cada combo y un precio de respaldo por si la hoja no carga. */
 const COMBOS=[
- {n:'Ancheta navideña',p:40000,f:null,inc:['Vino tinto Gato Negro','Duraznos en almíbar','Caja de galletas'],d:'Lista para regalar, empacada y con moño.'},
- {n:'Matrimonio',p:32000,f:null,inc:['Vino tinto','Caja de galletas'],d:'La pareja clásica: vino y galletas para compartir.'}
+ {n:'Ancheta navideña',p:45000,f:null,inc:['Vino tinto Gato Negro','Duraznos en almíbar','Caja de galletas'],d:'Lista para regalar, empacada y con moño.'},
+ {n:'Matrimonio',p:34000,f:null,inc:['Vino tinto','Caja de galletas'],d:'La pareja clásica: vino y galletas para compartir.'}
 ];
 COMBOS.forEach(x=>{x.c='Combos y promos navideñas'; x.ml=null; x.e='Disponible'; x.combo=1;});
 function index(){byKey={}; DATA.items.concat(COMBOS).forEach(it=>{it.k=hk(it.c+'|'+it.n+'|'+it.ml); byKey[it.k]=it;});}
@@ -270,7 +271,10 @@ async function loadSheet(){
       const est=(r[ix('estado')]||'Disponible').trim(); const p=num(r[ix('precio')]);
       let v=parseFloat(String(r[ix('vol')]||'').replace(',','.').replace(/[^\d.]/g,'')); if(v&&v<=1) v=v*100;
       return {c:r[ix('categoria')].trim(),n:pretty(r[ix('producto')].trim()),ml:num(r[ix('ml')]),v:v?Math.round(v*10)/10:null,p:est==='Disponible'?p:null,e:est,f:(r[ix('foto')]||'').trim()||null,d:(r[ix('descripcion')]||'').trim()};});
-    if(items.length>20){DATA.items=items; index(); Object.keys(cart).forEach(k=>{if(!byKey[k]||!byKey[k].p) delete cart[k];}); show(); renderCart();}
+    if(items.length>20){
+      const XC='Combos y promos navideñas', norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      items.filter(i=>i.c===XC).forEach(i=>{const x=COMBOS.find(x=>norm(x.n)===norm(i.n)); if(x){x.p=i.p; x.e=i.e; if(i.f) x.f=i.f;}});
+      DATA.items=items.filter(i=>i.c!==XC); index(); Object.keys(cart).forEach(k=>{if(!byKey[k]||!byKey[k].p) delete cart[k];}); show(); renderCart();}
   }catch(e){}
 }
 
@@ -293,7 +297,7 @@ function poster(c,list){
    <div class="ptitle"><span class="script">${c.s}</span><h1>${c.xmas?'Navidad':esc(c.c)}</h1></div>
    <div class="side l">${c.xmas?'<span>Combos</span><span>y anchetas</span>':`<span>Selección</span><b>${new Set(list.map(i=>i.n)).size} referencias</b>`}</div>
    <div class="hero-bottle"><div class="smoke"><i></i><i></i><i></i></div>${hero?`<img src="${IMGH(hero.f)}" alt="${esc(hero.n)}">`:`<span style="font:400 6rem/1 var(--f-script);color:var(--tint);position:relative;z-index:2;align-self:center">✦</span>`}<div class="plinth"></div></div>
-   <div class="side r">${c.xmas?`<span>Desde</span><b>${cop(Math.min(...COMBOS.map(x=>x.p)))}</b>`:(min?`<span>Desde</span><b>${cop(min)}</b>`:'<span>Por</span><b>confirmar</b>')}</div>
+   <div class="side r">${c.xmas?`<span>Desde</span><b>${cop(Math.min(...COMBOS.filter(x=>x.p).map(x=>x.p).concat([9e9])))}</b>`:(min?`<span>Desde</span><b>${cop(min)}</b>`:'<span>Por</span><b>confirmar</b>')}</div>
    <div class="pfoot">${c.xmas?'<button class="pill" id="go">Ver anchetas</button>':'<button class="pill" id="go">Ver la carta</button>'}<small>${hero?esc(hero.n)+' · '+(hero.ml||'')+' ml':'Pedidos bajo encargo por WhatsApp'}</small></div>`;
   const g=$('#go'); if(g) g.onclick=()=>$('#shelf').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
@@ -330,7 +334,7 @@ function shelf(c,list){
       return `<article class="card combo"><div class="shot">${img?`<img loading="lazy" src="${img}" alt="${esc(x.n)}">`:'<span class="gift" aria-hidden="true">✦</span>'}</div>
       <div class="info"><h3>${esc(x.n)}</h3><div class="meta">Incluye:</div><ul class="inc">${x.inc.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
       ${x.d?`<p class="desc">${esc(x.d)}</p>`:''}
-      <div class="buy"><span class="price">${cop(x.p)}</span><button class="add${q?' inc':''}" data-k="${x.k}">${q?'En pedido · '+q:'Agregar'}</button></div></div></article>`;};
+      <div class="buy">${x.p?`<span class="price">${cop(x.p)}</span><button class="add${q?' inc':''}" data-k="${x.k}">${q?'En pedido · '+q:'Agregar'}</button>`:`<span class="meta">${x.e==='En camino'?'Próximamente':'Agotado'}</span>`}</div></div></article>`;};
     const wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero una ancheta personalizada. ¿Me ayudas a armarla?');
     const draw=()=>{$('#grid').innerHTML=COMBOS.map(ccard).join('')+`<article class="card combo"><div class="shot"><span class="gift" aria-hidden="true">✦</span></div>
       <div class="info"><h3>Ancheta personalizada</h3><p class="desc">Elige las botellas y los detalles que quieras de la carta y la armamos a tu gusto.</p>
