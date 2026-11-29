@@ -336,7 +336,7 @@ function shelf(c,list){
       return `<article class="card combo"><div class="shot">${img?`<img loading="lazy" src="${img}" alt="${esc(x.n)}">`:'<span class="gift" aria-hidden="true">✦</span>'}</div>
       <div class="info"><h3>${esc(x.n)}</h3><div class="meta">Incluye:</div><ul class="inc">${x.inc.map(([t,v])=>`<li><span>${esc(t)}</span><span>${cop(v)}</span></li>`).join('')}</ul>
       ${x.d?`<p class="desc">${esc(x.d)}</p>`:''}
-      ${x.p?`<p class="bulk">Por 10 unidades: <b>${cop(x.p*10)}</b></p>`:''}
+      ${x.p?`<p class="bulk"><b>Descuentos desde 10 unidades</b></p>`:''}
       <div class="buy">${x.p?`<span class="price">${cop(x.p)}</span><button class="add${q?' inc':''}" data-k="${x.k}">${q?'En pedido · '+q:'Agregar'}</button>`:`<span class="meta">${x.e==='En camino'?'Próximamente':'Agotado'}</span>`}</div></div></article>`;};
     const wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero una ancheta personalizada. ¿Me ayudas a armarla?');
     const draw=()=>{$('#grid').innerHTML=COMBOS.map(ccard).join('')+`<article class="card combo"><div class="shot"><span class="gift" aria-hidden="true">✦</span></div>
