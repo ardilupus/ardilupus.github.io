@@ -128,6 +128,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .xmas-empty p{max-width:34em;margin:0;color:#e6d6c2;font-weight:300}
 .combo .shot{align-items:center}
 .combo .gift{font:400 4.5rem/1 var(--f-script);color:var(--tint);opacity:.85}
+.combo .inc li{display:flex;justify-content:space-between;gap:8px}
+.combo .bulk{margin:4px 0 0;font-size:.86rem;color:#cdbda8}.combo .bulk b{color:var(--tint);font-weight:600}
 .combo .inc{margin:2px 0 6px;padding-left:1.1em;color:#e6d6c2;font-weight:300;font-size:.92rem;line-height:1.45}
 .combo .desc{margin:0 0 4px;color:#cdbda8;font-weight:300;font-size:.88rem;line-height:1.4}
 .combo a.add{text-decoration:none;display:inline-flex;align-items:center}
@@ -250,8 +252,8 @@ const hk=str=>{let h=5381;for(const ch of str)h=((h<<5)+h+ch.charCodeAt(0))|0;re
 /* Combos navideños. El precio, el estado y la foto salen de la hoja (Catálogo, categoría "Combos y promos navideñas");
    aquí solo va el contenido de cada combo y un precio de respaldo por si la hoja no carga. */
 const COMBOS=[
- {n:'Ancheta navideña',p:45000,f:null,inc:['Vino tinto Gato Negro','Duraznos en almíbar','Caja de galletas'],d:'Lista para regalar, empacada y con moño.'},
- {n:'Matrimonio',p:34000,f:null,inc:['Vino tinto','Caja de galletas'],d:'La pareja clásica: vino y galletas para compartir.'}
+ {n:'Ancheta navideña',p:45000,f:null,inc:[['Vino tinto Gato Negro 375 ml',26000],['Duraznos en almíbar',5000],['Caja de galletas',10000]],d:'Lista para regalar, empacada y con moño.'},
+ {n:'Matrimonio',p:32000,f:null,inc:[['Vino tinto',17000],['Caja de galletas',10000]],d:'La pareja clásica: vino y galletas para compartir.'}
 ];
 COMBOS.forEach(x=>{x.c='Combos y promos navideñas'; x.ml=null; x.e='Disponible'; x.combo=1;});
 function index(){byKey={}; DATA.items.concat(COMBOS).forEach(it=>{it.k=hk(it.c+'|'+it.n+'|'+it.ml); byKey[it.k]=it;});}
@@ -332,8 +334,9 @@ function shelf(c,list){
   if(c.xmas){
     const ccard=x=>{const q=cart[x.k]||0, img=IMG(x.f);
       return `<article class="card combo"><div class="shot">${img?`<img loading="lazy" src="${img}" alt="${esc(x.n)}">`:'<span class="gift" aria-hidden="true">✦</span>'}</div>
-      <div class="info"><h3>${esc(x.n)}</h3><div class="meta">Incluye:</div><ul class="inc">${x.inc.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="info"><h3>${esc(x.n)}</h3><div class="meta">Incluye:</div><ul class="inc">${x.inc.map(([t,v])=>`<li><span>${esc(t)}</span><span>${cop(v)}</span></li>`).join('')}</ul>
       ${x.d?`<p class="desc">${esc(x.d)}</p>`:''}
+      ${x.p?`<p class="bulk">Por 10 unidades: <b>${cop(x.p*10)}</b></p>`:''}
       <div class="buy">${x.p?`<span class="price">${cop(x.p)}</span><button class="add${q?' inc':''}" data-k="${x.k}">${q?'En pedido · '+q:'Agregar'}</button>`:`<span class="meta">${x.e==='En camino'?'Próximamente':'Agotado'}</span>`}</div></div></article>`;};
     const wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero una ancheta personalizada. ¿Me ayudas a armarla?');
     const draw=()=>{$('#grid').innerHTML=COMBOS.map(ccard).join('')+`<article class="card combo"><div class="shot"><span class="gift" aria-hidden="true">✦</span></div>
