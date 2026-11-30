@@ -289,6 +289,41 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
 .vtip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font:400 .8rem/1.45 var(--body);box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:280px}
 .vtip b{font-weight:700} .vtip .k{color:var(--muted)} .vtip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
 @media (max-width:860px){.case.mk{grid-template-columns:1fr}}
+
+#etl{display:block;width:100%;min-width:940px;height:auto}
+#etl .ah{font:600 10.5px var(--mono);letter-spacing:.08em;fill:var(--muted)}
+#etl .lane{fill:var(--bg);fill-opacity:.45;stroke:var(--rule);stroke-dasharray:4 4}
+#etl .loop{fill:var(--accent-soft);fill-opacity:.35;stroke:var(--accent);stroke-dasharray:7 5}
+#etl .ae{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.75;stroke-dasharray:5 7;animation:archflow 1.1s linear infinite;transition:opacity .2s}
+#etl .ae.m{stroke:var(--accent)}
+#etl .ae.dim,#etl .el.dim{opacity:.08}
+@media (prefers-reduced-motion:reduce){#etl .ae{animation:none}}
+#etl .am0{fill:var(--muted)} #etl .am1{fill:var(--accent)}
+#etl .el rect{fill:var(--surface);stroke:var(--rule)} #etl .el text{font:500 10.5px var(--mono);fill:var(--ink)}
+#etl .an{cursor:pointer;transition:opacity .2s}
+#etl .an rect{fill:var(--bg);stroke:var(--rule);stroke-width:1.5}
+#etl .an .at{font:600 13px var(--display);fill:var(--ink)}
+#etl .an .as{font:400 11px var(--mono);fill:var(--muted)}
+#etl .k-db rect{stroke:var(--s2)} #etl .k-db .at{fill:var(--s2)}
+#etl .k-code rect{stroke:var(--ok)} #etl .k-code .at{fill:var(--ok)}
+#etl .k-xl rect{stroke-dasharray:4 3}
+#etl .k-out rect{fill:var(--accent-soft);stroke:var(--accent)}
+#etl .k-ms rect{stroke:var(--s4)} #etl .k-ms .at{fill:var(--s4)}
+#etl .an:hover rect,#etl .an:focus-visible rect{stroke-width:2.6}
+#etl .an:focus{outline:none}
+#etl .an.sel rect{stroke:var(--ink);stroke-width:2.6}
+#etl .an.dim{opacity:.22}
+.archleg b.ms{border-color:var(--s4)} .archleg b.xls{border-style:dashed}
+#delta .rule{font-size:.86rem;color:var(--muted);margin:12px 0 0}
+#delta .pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#delta .pick button{font:500 .8rem var(--body);padding:6px 10px;border-radius:8px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;min-height:34px}
+#delta .pick button[aria-pressed="true"]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+#delta .res{margin-top:10px;border:1.5px solid var(--ok);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+#delta .res small{font:500 .72rem var(--mono);color:var(--muted)}
+#delta .res b{font:600 1.02rem var(--mono);overflow-wrap:anywhere}
+#delta .iban{overflow-wrap:anywhere}
+#delta .norm .raw span{display:flex;justify-content:space-between;gap:8px}
+#delta .norm .raw span em{font-style:normal;color:var(--accent)}
 nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px solid var(--rule);border-radius:999px;font-weight:600;font-size:.85rem;color:var(--ink)}nav.top .lang a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
@@ -417,9 +452,28 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" id="delta">
+    <div class="arch" id="etlwrap">
+      <div class="archhead">
+        <div>
+          <p class="lbl">Treasury · Delta Air Lines (BSSC)</p>
+          <h3>The full ETL: extract, transform, load and maintain</h3>
+          <p class="sub">Click a step to see what it did. The lines show where the data travels.</p>
+        </div>
+        <div class="archbtn" role="group" aria-label="Path to highlight">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="ini" aria-pressed="false">Initial load</button>
+          <button type="button" data-f="mes" aria-pressed="false">Monthly continuous improvement</button>
+          <button type="button" data-f="prod" aria-pressed="false">Production</button>
+        </div>
+      </div>
+      <div class="archscroll"><svg id="etl" viewBox="0 0 1262 506" role="img" aria-label="Bank ETL flow from SAP to Power Apps"></svg></div>
+      <p class="archswipe">Swipe to see the whole flow →</p>
+      <div class="archleg" aria-hidden="true"><span><b class="ms"></b>SAP / Microsoft</span><span><b class="ai"></b>Python</span><span><b class="xls"></b>Excel</span><span><b class="db"></b>SharePoint List</span><span><b class="out"></b>App and users</span></div>
+      <p class="archcred">Archify skill + custom interactive SVG</p>
+      <div class="archinfo" id="etlinfo" aria-live="polite"></div>
+    </div>
     <div class="txt">
-      <p class="lbl">Treasury · Delta Air Lines (BSSC)</p>
       <h3>1.2 million banks in one app</h3>
       <p>Banks lived in SAP and the team looked them up in Excel files with macros, where one mistyped digit broke a payment. I designed and led the replacement: Python pulls the banks from SAP, Power Automate loads them and a Power Apps app guides the search.</p>
       <ul>
@@ -433,18 +487,13 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       <p class="value"><b>Result:</b> the Excel files and their digit errors are gone, and finding the right bank now takes seconds.</p>
     </div>
     <div class="inst">
-      <h3>How the app identifies the bank in each region <span class="tagd">example</span></h3>
-      <p class="sub">Pick a region, then a country</p>
+      <h3>How the app identifies the bank in each country <span class="tagd">example</span></h3>
+      <p class="sub">Pick a region and a country. Sample banks and codes.</p>
       <div class="tabs" role="group" aria-label="Regions" id="bk-reg"></div>
       <div class="tabs sm" role="group" aria-label="Countries" id="bk-tabs"></div>
       <div class="steps" id="bk-steps"></div>
+      <p class="rule" id="bk-rule"></p>
       <div id="bk-extra"></div>
-      <h3 style="margin-top:20px">Name normalization by Bank Key <span class="tagd">example</span></h3>
-      <div class="norm" aria-label="Normalization example">
-        <div class="raw"><span>Itaú Bank</span><span>Itaú Unibanco S.A.</span><span>ITAU BANK SAO PAULO</span><span>Banco Itaú S.A.</span></div>
-        <span class="arrow" aria-hidden="true">→</span>
-        <div class="clean"><small>Bank Key 341</small><b>Itaú Unibanco S.A.</b></div>
-      </div>
       <h3 style="margin-top:20px">Loading 1,200,000 banks in batches of 5,000</h3>
       <p class="sub">Each square is a batch. In orange, the cut of each 100,000 block</p>
       <div class="batches" id="bk-batches" aria-label="240 load batches"></div>
@@ -986,35 +1035,119 @@ const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden
 
 /* banks */
 (function(){
-  const S='The case is reviewed and sent by email';
+  /* --- ETL map (Archify style) --- */
+  {
+  const svg=document.getElementById('etl'),NS='http://www.w3.org/2000/svg';
+  const X={a:12,b:262,c:512,d:762,e:1012},W=220;
+  const N=[
+   {id:'sap',c:'a',y:56,h:84,k:'ms',n:TT('SAP · maestro de bancos','SAP · bank master'),s:TT('1,2 M, como se ingresaron','1.2 M, as entered'),d:TT('Cada banco estaba guardado tal como alguien lo escribió el día que lo creó: en minúsculas, con o sin tildes, con o sin «S.A.». Un mismo banco podía aparecer con muchos nombres.','Each bank was stored exactly as someone typed it the day it was created: lowercase, with or without accents, with or without “S.A.”. The same bank could appear under many names.'),t:['SAP']},
+   {id:'pyd',c:'a',y:196,h:84,k:'code',n:TT('Python · descarga','Python · export'),s:TT('por región y por país','by region and country'),d:TT('Un script en Python descargaba todos los bancos de SAP y los repartía en un archivo por región, con una hoja por cada código de país.','A Python script exported every bank from SAP into one file per region, with one sheet per country code.'),t:['Python','pandas']},
+   {id:'x1',c:'b',y:48,h:66,k:'xl',n:'Excel · LATAM',s:'AR … CO (28) · BR (~70.000)',d:TT('Una hoja por país, en orden de código: Argentina, Brasil, Colombia y el resto de LATAM. Colombia traía 28 bancos; Brasil, cerca de 70.000, uno por agencia.','One sheet per country, in code order: Argentina, Brazil, Colombia and the rest of LATAM. Colombia had 28 banks; Brazil, about 70,000, one per branch.'),t:['Excel']},
+   {id:'x2',c:'b',y:130,h:66,k:'xl',n:'Excel · EMEA',s:TT('una hoja por país','one sheet per country'),d:TT('Europa, Medio Oriente y África: países con IBAN como Francia, España e Italia.','Europe, Middle East and Africa: IBAN countries such as France, Spain and Italy.'),t:['Excel']},
+   {id:'x3',c:'b',y:212,h:66,k:'xl',n:'Excel · APAC',s:'JP (+40.000) · CN (+140.000)',d:TT('Asia y Pacífico: los países con más registros, porque cada sucursal es un banco distinto.','Asia-Pacific: the countries with the most records, because each branch is a separate bank.'),t:['Excel']},
+   {id:'pyn',c:'c',y:56,h:112,k:'code',n:TT('Python · supernormalización','Python · deep normalization'),s:TT('nombres + Bank Key + reglas','names + Bank Key + rules'),d:TT('Normalizaba los nombres (mayúscula inicial, sin tildes, sin «S.A.»); a todos los registros de una misma Bank Key les ponía el nombre más frecuente (Itaú: 341); armaba el código completo del banco (Bank Key + sucursal); extraía el código del banco del IBAN o del SWIFT y aplicaba la regla propia de cada país.','Normalized names (initial capital, no accents, no “S.A.”); gave every record with the same Bank Key its most frequent name (Itaú: 341); built the full bank code (Bank Key + branch); extracted the bank code from the IBAN or SWIFT and applied each country’s own rule.'),t:['Python','pandas','regex']},
+   {id:'xt',c:'c',y:200,h:80,k:'xl',n:TT('3 Excel transformados','3 transformed Excel files'),s:TT('mismos campos + campos nuevos','same fields + new fields'),d:TT('Los mismos campos de SAP más los nuevos: nombre normalizado, Bank Key normalizada, código completo del banco, código extraído del IBAN o SWIFT y la regla del país. Los campos originales nunca se borraban: son la base para comparar cada mes.','The same SAP fields plus new ones: normalized name, normalized Bank Key, full bank code, code extracted from the IBAN or SWIFT and the country rule. Original fields were never deleted: they are the baseline for the monthly comparison.'),t:['Excel']},
+   {id:'pa',c:'d',y:56,h:96,k:'ms',n:TT('Power Automate · carga','Power Automate · load'),s:TT('lotes de 5.000, por región','batches of 5,000, by region'),d:TT('Subía los bancos al List por lotes de 5.000 con paginación, región por región, sin pasar de 100.000 filas por archivo para no generar rechazos.','Uploaded banks to the List in paginated batches of 5,000, region by region, never above 100,000 rows per file to avoid rejections.'),t:['Power Automate']},
+   {id:'lst',c:'d',y:196,h:84,k:'db',n:'SharePoint List',s:TT('1,2 M bancos · hasta 30 M','1.2 M banks · up to 30 M'),d:TT('Una lista general con todos los campos mapeados. SharePoint admite hasta 30 millones de registros por lista: aquí vivía el maestro limpio que consulta la app.','One general list with every field mapped. SharePoint supports up to 30 million items per list: this held the clean master the app reads.'),t:['SharePoint']},
+   {id:'app',c:'e',y:56,h:96,k:'out',n:TT('Power Apps · 5 pasos','Power Apps · 5 steps'),s:TT('región → país → banco','region → country → bank'),d:TT('La app guía la búsqueda: región, país y datos, banco, validación y resumen. El banco se elige de la lista, no se escribe, así que no hay dígitos mal digitados.','The app guides the search: region, country and data, bank, validation and summary. The bank is picked from the list, not typed, so there are no mistyped digits.'),t:['Power Apps']},
+   {id:'usr',c:'e',y:196,h:84,k:'out',n:TT('Usuarios','Users'),s:TT('solo lectura','read only'),d:TT('Filtran y buscan, pero no pueden editar ni borrar bancos.','They filter and search, but cannot edit or delete banks.'),t:['SharePoint']},
+   {id:'m1',c:'a',y:400,h:84,k:'ms',n:TT('SAP · nueva descarga','SAP · new export'),s:TT('cada mes, mes vencido','monthly, after month end'),d:TT('Cada mes se volvía a descargar SAP por región. No se sabía cuándo ni quién creaba o borraba un banco: la descarga lo revelaba.','Each month SAP was exported again by region. Nobody knew when or who created or deleted a bank: the export revealed it.'),t:['SAP','Python']},
+   {id:'m2',c:'b',y:400,h:84,k:'xl',n:TT('3 Excel nuevos','3 new Excel files'),s:TT('sin transformar','untransformed'),d:TT('Reemplazan los tres archivos originales del mes anterior. Hay seis listas: tres nuevas sin transformar y tres transformadas del run anterior.','They replace last month’s three original files. There are six lists: three new untransformed ones and three transformed ones from the previous run.'),t:['Excel']},
+   {id:'m3',c:'c',y:400,h:84,k:'code',n:TT('Python · compara 6 listas','Python · compares 6 lists'),s:TT('fila por fila, por país y fecha','row by row, by country and date'),d:TT('Cruza banco por banco los campos originales: si un banco ya no está, se borró; si aparece con una fecha que no estaba mapeada, es nuevo. Solo transforma los nuevos.','Matches the original fields bank by bank: if a bank is gone, it was deleted; if it appears with a date not yet mapped, it is new. Only new banks are transformed.'),t:['Python','pandas']},
+   {id:'m4',c:'d',y:400,h:84,k:'xl',n:TT('3 Excel de cambios','3 change files'),s:TT('nuevos + hoja «eliminar»','new + “delete” sheet'),d:TT('Un archivo por región solo con los bancos nuevos, por código de país, y una hoja «eliminar» con los que ya no existen. Normalmente unos 10 bancos al mes.','One file per region with only the new banks, by country code, and a “delete” sheet with those that no longer exist. Usually about 10 banks a month.'),t:['Excel']},
+   {id:'m5',c:'e',y:400,h:84,k:'ms',n:'Power Automate',s:TT('agrega y elimina en el List','adds and deletes in the List'),d:TT('El mismo flujo carga los nuevos y, en las hojas «eliminar», borra esos bancos del List. Así la app queda al día mes a mes.','The same flow loads new banks and, from the “delete” sheets, removes those banks from the List. That keeps the app current month after month.'),t:['Power Automate']}
+  ];
+  const E=[['sap','pyd','i'],['pyd','x1','i'],['pyd','x2','i'],['pyd','x3','i'],['x1','pyn','i'],['x2','pyn','i'],['x3','pyn','i'],['pyn','xt','i'],['xt','pa','i'],['pa','lst','i'],['lst','app','b'],['app','usr','b'],
+   ['m1','m2','m'],['m2','m3','m'],['xt','m3','m',TT('run anterior','previous run')],['m3','m4','m'],['m4','m5','m'],['m5','lst','m',TT('mantiene','maintains')]];
+  const H={a:TT('01 · EXTRAER DE SAP','01 · EXTRACT FROM SAP'),b:TT('02 · EXCEL POR REGIÓN','02 · EXCEL BY REGION'),c:TT('03 · TRANSFORMAR','03 · TRANSFORM'),d:TT('04 · CARGAR','04 · LOAD'),e:TT('05 · USAR','05 · USE')};
+  const by={};N.forEach(n=>{n.x=X[n.c];n.w=W;by[n.id]=n;});
+  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+  const defs=el('defs',{});[['m0','am0'],['m1','am1']].forEach(([id,c])=>{const m=el('marker',{id:'etl-'+id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',class:c},m);});
+  Object.keys(H).forEach(c=>{el('rect',{x:X[c]-6,y:34,width:W+12,height:262,rx:12,class:'lane'});const t=el('text',{x:X[c],y:24,class:'ah'});t.textContent=H[c];});
+  el('rect',{x:6,y:346,width:1250,height:154,rx:14,class:'loop'});
+  const lt=el('text',{x:18,y:370,class:'ah'});lt.textContent=TT('06 · MEJORA CONTINUA · CADA MES, MES VENCIDO','06 · CONTINUOUS IMPROVEMENT · MONTHLY, AFTER MONTH END');
+  const gE=el('g',{}),gL=el('g',{}),gN=el('g',{});
+  const outs={},ins={};E.forEach((e,i)=>{(outs[e[0]]=outs[e[0]]||[]).push(i);(ins[e[1]]=ins[e[1]]||[]).push(i);});
+  const port=(L,i,n,key)=>{L=L.filter(j=>by[E[j][0]].c!==by[E[j][1]].c&&by[E[j][1]].x>by[E[j][0]].x).sort((p,q)=>by[E[p][key]].y-by[E[q][key]].y);const k=L.indexOf(i),m=L.length;return n.y+n.h/2+(m>1&&k>=0?(k-(m-1)/2)*Math.min(12,(n.h-20)/(m-1)):0);};
+  function route(i){const [f,t]=E[i],a=by[f],b=by[t];
+    if(a.c===b.c){const x=a.x+a.w/2+(b.y>a.y+a.h+60?-40:0);return{d:`M${x},${a.y+a.h} L${x},${b.y}`,lx:x+8,ly:(a.y+a.h+b.y)/2,an:'start'};}
+    if(b.x<a.x){const x1=a.x+a.w/2,y1=a.y,yc=318,x2=b.x+b.w/2+40;return{d:`M${x1},${y1} L${x1},${yc} L${x2},${yc} L${x2},${b.y+b.h}`,lx:(x1+x2)/2,ly:yc-6,an:'middle'};}
+    const x1=a.x+a.w,y1=port(outs[f],i,a,1),x2=b.x,y2=port(ins[t],i,b,0),cx=(x1+x2)/2;
+    if(Math.abs(y2-y1)<2)return{d:`M${x1},${y1} L${x2},${y2}`,lx:cx,ly:y1-6,an:'middle'};
+    const s=y2>y1?1:-1,r=Math.min(7,Math.abs(y2-y1)/2);
+    return{d:`M${x1},${y1} L${cx-r},${y1} Q${cx},${y1} ${cx},${y1+s*r} L${cx},${y2-s*r} Q${cx},${y2} ${cx+r},${y2} L${x2},${y2}`,lx:cx,ly:(y1+y2)/2,an:'middle'};}
+  const edges=E.map((e,i)=>{const r=route(i),p=el('path',{d:r.d,class:'ae'+(e[2]==='m'?' m':''),'marker-end':'url(#etl-'+(e[2]==='m'?'m1':'m0')+')'},gE);let lb=null;
+    if(e[3]){lb=el('g',{class:'el'},gL);const t=el('text',{x:r.lx,y:r.ly+4,'text-anchor':r.an},lb);t.textContent=e[3];const bb=t.getBBox();const bg=el('rect',{x:bb.x-4,y:bb.y-1,width:bb.width+8,height:bb.height+2,rx:4},lb);lb.insertBefore(bg,t);}
+    return{f:e[0],t:e[1],g:e[2],p,lb};});
+  const nodes=N.map(n=>{const g=el('g',{class:'an k-'+n.k,tabindex:0,role:'button','aria-label':n.n+'. '+n.s},gN);
+    el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:10},g);
+    const a=el('text',{x:n.x+12,y:n.y+n.h/2-4,class:'at'},g);a.textContent=n.n;
+    const b=el('text',{x:n.x+12,y:n.y+n.h/2+14,class:'as'},g);b.textContent=n.s;n.el=g;return n;});
+  nodes.forEach(n=>n.el.querySelectorAll('text').forEach(t=>{let s=t.textContent;while(t.getComputedTextLength&&t.getComputedTextLength()>n.w-20&&s.length>4){s=s.slice(0,-2);t.textContent=s+'…';}}));
+  const info=document.getElementById('etlinfo');let sel=null,flt='all';
+  const KN={ms:'SAP / Microsoft',code:'Python',xl:'Excel',db:'SharePoint',out:'App'};
+  function show(n){info.innerHTML=n?`<p class="ak">${KN[n.k]}</p><h4>${n.n} <span>${n.s}</span></h4><p>${n.d}</p><div class="chips">${n.t.map(x=>'<span>'+x+'</span>').join('')}</div>`
+    :`<p class="ak">${TT('Summary','Summary')}</p><h4>${TT('Extraer, transformar, cargar y mantener','Extract, transform, load and maintain')}</h4><p>${TT('Python saca los bancos de SAP en tres Excel por región, los normaliza con las reglas de cada país, Power Automate los carga por lotes en un SharePoint List y Power Apps guía la búsqueda. Cada mes, un segundo ciclo compara SAP con lo cargado y solo sube los bancos nuevos y borra los eliminados.','Python exports the banks from SAP into three Excel files by region, normalizes them with each country’s rules, Power Automate loads them in batches into a SharePoint List and Power Apps guides the search. Each month a second cycle compares SAP with what was loaded and only uploads new banks and removes deleted ones.')}</p>`;}
+  const reach=id=>{const up=new Set([id]),dn=new Set([id]);let ch=true;while(ch){ch=false;edges.forEach(e=>{if(dn.has(e.f)&&!dn.has(e.t)){dn.add(e.t);ch=true;}if(up.has(e.t)&&!up.has(e.f)){up.add(e.f);ch=true;}});}return new Set([...up,...dn]);};
+  const F={ini:['sap','pyd','x1','x2','x3','pyn','xt','pa','lst','app','usr'],mes:['m1','m2','m3','m4','m5','xt','lst','app','usr'],prod:['app','usr','lst']};
+  function paint(){let on=null;if(sel)on=reach(sel);else if(flt!=='all')on=new Set(F[flt]);
+    nodes.forEach(n=>{n.el.classList.toggle('dim',!!on&&!on.has(n.id));n.el.classList.toggle('sel',n.id===sel);});
+    edges.forEach(e=>{const lit=!on||(on.has(e.f)&&on.has(e.t));e.p.classList.toggle('dim',!lit);if(e.lb)e.lb.classList.toggle('dim',!lit);});}
+  nodes.forEach(n=>{const pick=()=>{sel=sel===n.id?null:n.id;show(sel?n:null);paint();};n.el.addEventListener('click',pick);n.el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();}});});
+  document.querySelectorAll('#etlwrap [data-f]').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;sel=null;show(null);document.querySelectorAll('#etlwrap [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();}));
+  show(null);paint();
+  }
+
+  /* --- app demo by region and country --- */
+  const S=TT('The case is reviewed and sent by email','The case is reviewed and sent by email');
   const R={
-    LATAM:{n:'Latin American banks. The key is the SWIFT code or the bank’s local code.',c:{
-      Colombia:{steps:[['Region','LATAM'],['Country and data','Colombia: ID number, address and email'],['Bank','Picks their bank from the list, e.g. Nu'],['Validation','The SWIFT code fills in automatically'],['Summary',S]]},
-      Brazil:{steps:[['Region','LATAM'],['Country and data','Brazil: CPF and contact details'],['Bank','More than 70,000 records: search by name or code, e.g. Itaú 341'],['Validation','Picks the branch and the app confirms it exists in the list'],['Summary',S]]}}},
-    EMEA:{n:'Europe uses IBAN: the app reads it, extracts the bank code and matches it with the Bank Key, which is unique per country.',c:{
-      France:{steps:[['Region','EMEA'],['Country and data','France: postal code required'],['Bank','Types their 27-character IBAN'],['Validation','Bank and branch are extracted and matched with the Bank Key'],['Summary',S]],iban:['FR76',[['3000 6','bank'],['000 01','branch']],'12 3456 7890 189','Positions 5 to 14: bank (5) and branch (5).']},
-      Spain:{steps:[['Region','EMEA'],['Country and data','Spain: ID document and postal code'],['Bank','Types their 24-character IBAN, which contains the 20-digit account'],['Validation','Bank and office are extracted and matched with the Bank Key'],['Summary',S]],iban:['ES91 ',[['2100','bank'],[' 0418','office']],' 4502 0005 1332','Positions 5 to 12: bank (4) and office (4).']},
-      Italy:{steps:[['Region','EMEA'],['Country and data','Italy: tax code and postal code'],['Bank','Types their 27-character IBAN'],['Validation','ABI and CAB are extracted and matched with the Bank Key'],['Summary',S]],iban:['IT60 X',[['054 28','ABI'],['11 101','CAB']],'0 0000 0123 456','Positions 6 to 15: bank ABI (5) and branch CAB (5).']}}},
-    APAC:{n:'Asia Pacific: each country has its own bank code, which the customer knows.',c:{
-      Japan:{steps:[['Region','APAC'],['Country and data','Japan: the postal code is key'],['Bank','More than 40,000 records: bank code'],['Validation','The branch code is added and the app finds the exact bank'],['Summary',S]]},
-      China:{steps:[['Region','APAC'],['Country and data','China: contact details'],['Bank','More than 170,000 records: the customer types their bank code'],['Validation','The code finds the exact bank instantly'],['Summary',S]]}}}
+   LATAM:{
+    Colombia:{steps:[[TT('Region','Region'),'LATAM'],[TT('Country and data','Country and data'),TT('Colombia: ID number, address and email','Colombia: ID, address and email')],[TT('Bank','Bank'),TT('Elige su banco en la lista: 28 bancos','Picks the bank from the list: 28 banks')],[TT('Validation','Validation'),TT('La Bank Key es el código del banco: no hay sucursales','The Bank Key is the bank code: no branches')],[TT('Summary','Summary'),S]],
+     rule:TT('Colombia no necesitaba normalización: cada banco tiene un solo código. Seleccione un banco:','Colombia needed no normalization: each bank has a single code. Pick a bank:'),
+     pick:[['Banco de Bogotá','001'],['Bancolombia','007'],['Banco Caja Social','032'],['Davivienda','051']],out:b=>[['Bank Key',b[1]],[TT('Bank','Bank'),b[0]]]},
+    [TT('Brasil','Brazil')]:{steps:[[TT('Region','Region'),'LATAM'],[TT('Country and data','Country and data'),TT('Brazil: CPF and contact details','Brazil: CPF and contact data')],[TT('Bank','Bank'),TT('Más de 70.000 registros: busca por nombre o código','70,000+ records: search by name or code')],[TT('Validation','Validation'),TT('Elige la agencia: Bank Key = código del banco + agencia','Picks the branch: Bank Key = bank code + branch')],[TT('Summary','Summary'),S]],
+     rule:TT('Cada agencia es un registro. Seleccione un banco y la app pide la agencia:','Each branch is a record. Pick a bank and the app asks for the branch:'),
+     pick:[['Itaú Unibanco','341','0350'],['Bradesco','237','1234'],['Banco do Brasil','001','3064'],['Caixa Econômica Federal','104','0647']],out:b=>[['Bank Key',b[1]+'-'+b[2]],[TT('Bank','Bank'),b[0]],[TT('Agencia (ejemplo)','Branch (example)'),b[2]]],norm:true},
+    Argentina:{steps:[[TT('Region','Region'),'LATAM'],[TT('Country and data','Country and data'),TT('Argentina: CUIT y datos de contacto','Argentina: CUIT and contact data')],[TT('Bank','Bank'),TT('El cliente escribe su CBU de 22 dígitos','The customer types a 22-digit CBU')],[TT('Validation','Validation'),TT('Se extraen entidad (3) y sucursal (4) del CBU','Bank (3) and branch (4) are extracted from the CBU')],[TT('Summary','Summary'),S]],
+     rule:TT('El CBU trae el banco adentro: los primeros 3 dígitos son la entidad y los 4 siguientes, la sucursal. Seleccione un banco:','The CBU carries the bank inside: the first 3 digits are the bank and the next 4 the branch. Pick a bank:'),
+     pick:[['Banco de la Nación Argentina','011','0599'],['Banco Galicia','007','0123'],['BBVA Argentina','017','0456'],['Banco Santander Argentina','072','0789']],out:b=>[['Bank Key',b[1]+'-'+b[2]],[TT('Bank','Bank'),b[0]]],cbu:true}},
+   EMEA:{
+    [TT('Francia','France')]:{steps:[[TT('Region','Region'),'EMEA'],[TT('Country and data','Country and data'),TT('France: postal code required','France: postcode required')],[TT('Bank','Bank'),TT('Types their 27-character IBAN','Types a 27-character IBAN')],[TT('Validation','Validation'),TT('Bank and branch are extracted and matched with the Bank Key','Bank and branch are extracted and matched to the Bank Key')],[TT('Summary','Summary'),S]],iban:['FR76',[['3000 6',TT('bank','bank')],['000 01',TT('branch','branch')]],'12 3456 7890 189',TT('Positions 5 to 14: bank (5) and branch (5).','Positions 5 to 14: bank (5) and branch (5).')]},
+    [TT('España','Spain')]:{steps:[[TT('Region','Region'),'EMEA'],[TT('Country and data','Country and data'),TT('Spain: ID document and postal code','Spain: ID and postcode')],[TT('Bank','Bank'),TT('Escribe su IBAN de 24 caracteres','Types a 24-character IBAN')],[TT('Validation','Validation'),TT('Bank and office are extracted and matched with the Bank Key','Bank and branch are extracted and matched to the Bank Key')],[TT('Summary','Summary'),S]],iban:['ES91 ',[['2100',TT('bank','bank')],[' 0418',TT('office','branch')]],' 4502 0005 1332',TT('Positions 5 to 12: bank (4) and office (4).','Positions 5 to 12: bank (4) and branch (4).')]},
+    [TT('Italia','Italy')]:{steps:[[TT('Region','Region'),'EMEA'],[TT('Country and data','Country and data'),TT('Italy: tax code and postal code','Italy: tax code and postcode')],[TT('Bank','Bank'),TT('Types their 27-character IBAN','Types a 27-character IBAN')],[TT('Validation','Validation'),TT('ABI and CAB are extracted and matched with the Bank Key','ABI and CAB are extracted and matched to the Bank Key')],[TT('Summary','Summary'),S]],iban:['IT60 X',[['054 28','ABI'],['11 101','CAB']],'0 0000 0123 456',TT('Positions 6 to 15: bank ABI (5) and branch CAB (5).','Positions 6 to 15: bank ABI (5) and branch CAB (5).')]}},
+   APAC:{
+    [TT('Japón','Japan')]:{steps:[[TT('Region','Region'),'APAC'],[TT('Country and data','Country and data'),TT('Japan: the postal code is key','Japan: the postcode is key')],[TT('Bank','Bank'),TT('Más de 40.000 registros: código del banco (4 dígitos)','40,000+ records: bank code (4 digits)')],[TT('Validation','Validation'),TT('Se agrega el código de sucursal (3 dígitos) y la app encuentra el banco exacto','The branch code (3 digits) is added and the app finds the exact bank')],[TT('Summary','Summary'),S]],
+     rule:TT('Japón usa el código Zengin: banco (4 dígitos) + sucursal (3 dígitos). Seleccione un banco:','Japan uses the Zengin code: bank (4 digits) + branch (3 digits). Pick a bank:'),
+     pick:[['Mizuho Bank','0001','100'],['MUFG Bank','0005','001'],['Sumitomo Mitsui Banking Corp.','0009','210'],['Resona Bank','0010','101']],out:b=>[['Bank code',b[1]],[TT('Branch (ejemplo)','Branch (example)'),b[2]],['Bank Key',b[1]+'-'+b[2]],[TT('Bank','Bank'),b[0]]]},
+    China:{steps:[[TT('Region','Region'),'APAC'],[TT('Country and data','Country and data'),TT('China: contact details','China: contact data')],[TT('Bank','Bank'),TT('Más de 140.000 registros: el cliente digita su código CNAPS','140,000+ records: the customer types the CNAPS code')],[TT('Validation','Validation'),TT('El código de 12 dígitos encuentra la sucursal exacta','The 12-digit code finds the exact branch')],[TT('Summary','Summary'),S]],
+     rule:TT('China identifica cada sucursal con el código CNAPS de 12 dígitos, que el cliente conoce. Seleccione un código:','China identifies each branch with a 12-digit CNAPS code that the customer knows. Pick a code:'),
+     pick:[['102100099996','Industrial and Commercial Bank of China (ICBC)'],['103100000026','Agricultural Bank of China'],['104100000004','Bank of China'],['105100000017','China Construction Bank']],out:b=>[['CNAPS',b[0]],[TT('Bank','Bank'),b[1]]]},
+    India:{steps:[[TT('Region','Region'),'APAC'],[TT('Country and data','Country and data'),TT('India: PAN y datos de contacto','India: PAN and contact data')],[TT('Bank','Bank'),TT('El cliente escribe su código IFSC de 11 caracteres','The customer types an 11-character IFSC')],[TT('Validation','Validation'),TT('Banco (4 letras) + 0 + sucursal (6) encuentran el banco exacto','Bank (4 letters) + 0 + branch (6) find the exact bank')],[TT('Summary','Summary'),S]],
+     rule:TT('India usa el IFSC: 4 letras del banco, un cero y 6 caracteres de la sucursal. Seleccione un banco:','India uses the IFSC: 4 bank letters, a zero and 6 branch characters. Pick a bank:'),
+     pick:[['State Bank of India','SBIN','000691'],['HDFC Bank','HDFC','000240'],['ICICI Bank','ICIC','000104'],['Axis Bank','UTIB','000009']],out:b=>[['IFSC',b[1]+'0'+b[2]],[TT('Bank','Bank'),b[0]]]}}
   };
-  const reg=document.getElementById('bk-reg'), tabs=document.getElementById('bk-tabs');
+  const reg=document.getElementById('bk-reg'),pais=document.getElementById('bk-tabs'),extra=document.getElementById('bk-extra');
   function country(r,k){
-    [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
-    const c=R[r].c[k];
+    [...pais.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+    const c=R[r][k];
     document.getElementById('bk-steps').innerHTML=c.steps.map((s,i)=>`<div class="step${i===2||i===3?' hot':''}"><b>${s[0]}</b>${s[1]}</div>`).join('');
-    document.getElementById('bk-extra').innerHTML=`<p class="note" style="font-size:.8rem">${R[r].n}</p>`+(c.iban?`<p class="iban" aria-label="Sample IBAN">${c.iban[0]}${c.iban[1].map(p=>`<mark title="${p[1]}">${p[0]}</mark>`).join('')}${c.iban[2]}</p><p class="note">Public sample IBAN. ${c.iban[3]}</p>`:'');
+    document.getElementById('bk-rule').textContent=c.rule||(c.iban?TT('Europa usa IBAN: la app lo lee, extrae el código del banco y lo cruza con la Bank Key. Aquí no hacía falta normalizar nombres.','Europe uses IBAN: the app reads it, extracts the bank code and matches it to the Bank Key. No name normalization was needed here.'):'');
+    let h='';
+    if(c.iban)h=`<p class="iban" aria-label="IBAN">${c.iban[0]}${c.iban[1].map(p=>`<mark title="${p[1]}">${p[0]}</mark>`).join('')}${c.iban[2]}</p><p class="note">${TT('Public sample IBAN.','Public sample IBAN.')} ${c.iban[3]}</p>`;
+    if(c.pick)h+=`<div class="pick" role="group">${c.pick.map((b,i)=>`<button type="button" aria-pressed="${i===0}">${b[0]}</button>`).join('')}</div><div class="res" id="bk-res"></div>`+(c.cbu?`<p class="iban" id="bk-cbu"></p><p class="note">${TT('CBU de ejemplo: los dígitos de cuenta son ficticios.','Sample CBU: the account digits are fictitious.')}</p>`:'');
+    if(c.norm)h+=`<h3 style="margin-top:18px">${TT('Normalización de nombres por Bank Key','Name normalization by Bank Key')}</h3><p class="note">${TT('En SAP el mismo banco tenía varios nombres. Todos los registros con Bank Key 341 quedaron con el nombre más frecuente; lo que cambia es la agencia.','In SAP the same bank had several names. Every record with Bank Key 341 got the most frequent name; only the branch changes.')}</p>
+     <div class="norm"><div class="raw"><span>Itaú Bank<em>341-0350</em></span><span>Itaú Unibanco S.A.<em>341-1500</em></span><span>ITAU BANK SAO PAULO<em>341-0912</em></span><span>itau unibanco<em>341-2271</em></span></div><span class="arrow" aria-hidden="true">→</span><div class="clean"><small>Bank Key 341 · ${TT('agencia aparte','branch apart')}</small><b>Itau Unibanco</b></div></div>`;
+    extra.innerHTML=h;
+    if(c.pick){const res=document.getElementById('bk-res'),bs=[...extra.querySelectorAll('.pick button')];
+      const pk=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));res.innerHTML=c.out(c.pick[i]).map(([a,v])=>`<small>${a}</small><b>${v}</b>`).join('');
+        if(c.cbu){const b=c.pick[i];document.getElementById('bk-cbu').innerHTML=`<mark title="bank">${b[1]}</mark><mark title="sucursal">${b[2]}</mark>2 0000000000123456`;}};
+      bs.forEach((b,i)=>b.addEventListener('click',()=>pk(i)));pk(0);}
   }
-  function region(r){
-    [...reg.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===r));
-    tabs.innerHTML=Object.keys(R[r].c).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');
-    [...tabs.children].forEach(b=>b.addEventListener('click',()=>country(r,b.textContent)));
-    country(r,Object.keys(R[r].c)[0]);
-  }
+  function region(r){[...reg.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===r));
+    pais.innerHTML=Object.keys(R[r]).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');
+    [...pais.children].forEach(b=>b.addEventListener('click',()=>country(r,b.textContent)));country(r,Object.keys(R[r])[0]);}
   reg.innerHTML=Object.keys(R).map(r=>`<button type="button" aria-pressed="false">${r}</button>`).join('');
-  [...reg.children].forEach(b=>b.addEventListener('click',()=>region(b.textContent)));
-  region('LATAM');
+  [...reg.children].forEach(b=>b.addEventListener('click',()=>region(b.textContent)));region('LATAM');
   const box=document.getElementById('bk-batches'), N=240;
   box.innerHTML=d3.range(N).map(i=>`<i class="on${(i+1)%20===0?' cut':''}"></i>`).join('');
   const cells=[...box.children], out=document.getElementById('bk-count');
