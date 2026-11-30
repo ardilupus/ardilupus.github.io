@@ -244,6 +244,9 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
 #archsvg .ae.dim{opacity:.08}
 .arch.paused #archsvg .ae{animation:none}
 @keyframes archflow{to{stroke-dashoffset:-24}}
+#archsvg .lcf rect{fill:var(--accent-soft);fill-opacity:.35;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:7 5}
+#archsvg .lcf{cursor:pointer} #archsvg .lct{font:700 11.5px var(--mono);fill:var(--accent);letter-spacing:.04em}
+.archcred{margin:6px 0 0;font:400 .7rem var(--mono);color:var(--muted)}
 #archsvg .lane{fill:var(--bg);fill-opacity:.45;stroke:var(--rule);stroke-dasharray:4 4}
 #archsvg .am0{fill:var(--muted)} #archsvg .amd{fill:var(--accent)} #archsvg .ami{fill:var(--s4)}
 #archsvg .el rect{fill:var(--surface);stroke:var(--rule)} #archsvg .el text{font:500 10.5px var(--mono);fill:var(--ink)}
@@ -253,7 +256,7 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
 .archleg i{display:inline-block;width:22px;height:0;border-top:2px dashed var(--muted)}
 .archleg i.d{border-color:var(--accent)} .archleg i.i{border-color:var(--s4)}
 .archleg b{display:inline-block;width:14px;height:10px;border-radius:3px;border:1.5px solid var(--rule);background:var(--bg)}
-.archleg b.db{border-color:var(--s2)} .archleg b.ai{border-color:var(--ok)} .archleg b.out{border-color:var(--accent);background:var(--accent-soft)} .archleg b.wip{border:1.5px dashed var(--s3)}
+.archleg b.db{border-color:var(--s2)} .archleg b.ai{border-color:var(--ok)} .archleg b.out{border-color:var(--accent);background:var(--accent-soft)} .archleg b.wip{border:1.5px dashed var(--s3)} .archleg b.lc{border:1.5px dashed var(--accent);background:var(--accent-soft)}
 #archsvg .an{cursor:pointer;transition:opacity .2s}
 #archsvg .an rect{fill:var(--bg);stroke:var(--rule);stroke-width:1.5;transition:stroke .2s,fill .2s}
 #archsvg .an .at{font:600 13px var(--display);fill:var(--ink)}
@@ -511,7 +514,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       <ul>
         <li>RAG orchestrator with LangChain and local models (Ollama): each posting is compared with the resume using embeddings and, from 50%, an LLM evaluates it requirement by requirement.</li>
         <li>Those at 80% or more arrive as a match, with what is met and the missing skills; a minimum salary per profile filters out the ones that don’t fit.</li>
-        <li>In progress: a resume tailored to each opening, using only what the profile already supports (for example, Tableau when the visualization experience backs it up).</li>
+        <li>For each match, LangChain chains two more steps: a profile tailored to the role, using only what the experience backs up, and a cover letter, saved to a Drive folder with the offer ID.</li>
         <li>The basis for a recruiter tool: read resumes against a profile and prepare interview questions.</li>
       </ul>
       <p class="value"><b>Value:</b> no relevant posting is missed, and every application is tailored to the opening.</p>
@@ -534,7 +537,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
     <div class="arch" id="arch">
       <div class="archhead">
         <div>
-          <h3>Agent architecture: how each posting travels <span class="tagd real">v6.2 in production</span></h3>
+          <h3>Agent architecture: how each posting travels <span class="tagd real">v7.1 · LangChain + Ollama</span></h3>
           <p class="sub">Job boards run in parallel and each profile has its own queue and thread. Click a node to see what it does.</p>
         </div>
         <div class="archbtn" role="group" aria-label="Path to highlight">
@@ -546,7 +549,8 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       </div>
       <p class="archswipe">Swipe the map sideways →</p>
       <div class="archscroll"><svg id="archsvg" viewBox="0 0 1264 520" role="img" aria-label="Job agent architecture map"></svg></div>
-      <div class="archleg" aria-hidden="true"><span><i class="d"></i>Data profile</span><span><i class="i"></i>Innovation profile</span><span><i></i>Shared</span><span><b class="db"></b>Database</span><span><b class="ai"></b>Local AI</span><span><b class="out"></b>Output</span><span><b class="wip"></b>In progress</span></div>
+      <div class="archleg" aria-hidden="true"><span><i class="d"></i>Data profile</span><span><i class="i"></i>Innovation profile</span><span><i></i>Shared</span><span><b class="db"></b>Database</span><span><b class="ai"></b>Local AI</span><span><b class="out"></b>Output</span><span><b class="wip"></b>In progress</span><span><b class="lc"></b>LangChain</span></div>
+      <p class="archcred">Diagram style inspired by Archify (interactive architecture diagrams).</p>
       <div class="archinfo" id="archinfo" aria-live="polite"></div>
     </div>
   </article>
@@ -1161,7 +1165,8 @@ const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden
         hl.attr('x1',x(i)).attr('x2',x(i)).attr('opacity',.5);
         let html=`<b>${lab(i)}</b>`;
         S[net].forEach(s=>{const p=se[s.k].find(q=>q.i===i); if(!p||(s.k!=='h'&&i===LAST))return;
-          html+=`<br><i style="background:${s.c}"></i><span class="k">${s.k==='h'?s.n:TT('Proyección · ','Forecast · ')+s.n.replace(/ \(.*\)/,'')}:</span> <b>${f0(p.v)}</b>${s.k!=='h'?` <span class="k">(${f0(p.lo)}–${f0(p.hi)})</span>`:''}`;});
+          html+=`<br><i style="background:${s.c}"></i><span class="k">${s.k==='h'?s.n:TT('Proyección · ','Forecast · ')+s.n.replace(/ \(.*\)/,'')}:</span> <b>${f0(p.v)}</b>${s.k!=='h'?`<br><span class="k" style="margin-left:15px">${TT('máx','max')} ${f0(p.hi)} · ${TT('mín','min')} ${f0(p.lo)}</span>`:''}`;});
+        if(i>LAST) html+=`<br><span class="k" style="font-size:.74rem">${TT('Máx y mín: proyección basada en MAD (± MAD·√meses)','Max and min: MAD-based forecast (± MAD·√months)')}</span>`;
         VT.show(e,html);})
       .on('mouseleave',()=>{hl.attr('opacity',0);VT.hide();});
   }
@@ -1498,11 +1503,11 @@ document.getElementById('copy').addEventListener('click',function(){
     {id:'qi',c:'c',y:284,h:72,k:'proc',l:'i',n:t('Cola · innovación','Queue · innovation'),s:t('hilo propio','own thread'),d:t('Segundo perfil, con sus propias búsquedas, palabras clave y salario mínimo.','Second profile, with its own searches, keywords and salary floor.'),tech:['threading','queue']},
     {id:'cvi',c:'c',y:380,h:60,k:'doc',l:'i',n:t('Perfil .md','Profile .md'),s:t('perfil innovación','innovation profile'),d:t('Perfil en Markdown del segundo perfil, usado igual que la hoja de vida.','Markdown profile of the second profile, used the same way as the résumé.'),tech:['Markdown']},
     {id:'ed',c:'d',y:52,h:72,k:'ai',l:'d',n:'Embeddings',s:t('similitud coseno ≥ 50%','cosine similarity ≥ 50%'),d:t('Compara la oferta con la hoja de vida con un modelo de embeddings local. Solo las que superan 50% pasan al LLM: así el modelo grande trabaja menos.','Compares posting and résumé with a local embedding model. Only those above 50% reach the LLM, so the big model does less work.'),tech:['Ollama','qwen3-embedding','coseno']},
-    {id:'ld',c:'d',y:148,h:84,k:'ai',l:'d',n:t('LLM local con LangChain','Local LLM with LangChain'),s:t('requisito a requisito','per requirement'),d:t('Un LLM local actúa como reclutador: devuelve un JSON con puntaje, lo que cumple, lo que falta, salario y resumen. Todo corre en el computador, gratis y sin enviar datos afuera.','A local LLM acts as a recruiter: it returns JSON with a score, what matches, what is missing, salary and a summary. Everything runs on the laptop, free and without sending data out.'),tech:['LangChain','Ollama','gemma','JSON']},
+    {id:'ld',c:'d',y:148,h:84,k:'ai',l:'d',n:t('LLM local (Ollama)','Local LLM (Ollama)'),s:t('requisito a requisito','per requirement'),d:t('Un LLM local actúa como reclutador: devuelve un JSON con puntaje, lo que cumple, lo que falta, salario y resumen. Todo corre en el computador, gratis y sin enviar datos afuera.','A local LLM acts as a recruiter: it returns JSON with a score, what matches, what is missing, salary and a summary. Everything runs on the laptop, free and without sending data out.'),tech:['LangChain','Ollama','gemma','JSON']},
     {id:'ei',c:'d',y:284,h:72,k:'ai',l:'i',n:'Embeddings',s:t('similitud coseno ≥ 50%','cosine similarity ≥ 50%'),d:t('El mismo filtro semántico, contra el perfil de innovación.','The same semantic filter, against the innovation profile.'),tech:['Ollama','qwen3-embedding']},
-    {id:'li',c:'d',y:380,h:84,k:'ai',l:'i',n:t('LLM local con LangChain','Local LLM with LangChain'),s:t('requisito a requisito','per requirement'),d:t('Evaluación del LLM contra el perfil de innovación.','LLM evaluation against the innovation profile.'),tech:['LangChain','Ollama']},
+    {id:'li',c:'d',y:380,h:84,k:'ai',l:'i',n:t('LLM local (Ollama)','Local LLM (Ollama)'),s:t('requisito a requisito','per requirement'),d:t('Evaluación del LLM contra el perfil de innovación.','LLM evaluation against the innovation profile.'),tech:['LangChain','Ollama']},
     {id:'tgd',c:'e',y:40,h:80,k:'out',l:'d',n:t('Telegram · bot datos','Telegram · data bot'),s:t('puntajes + cumple + falta','scores + matches + gaps'),d:t('Cada oferta llega con el puntaje de embeddings y del LLM. Desde 80% dice «MATCH DE ACUERDO A MI PERFIL» y lista lo que cumple y lo que falta.','Each posting arrives with its embedding and LLM scores. From 80% it is flagged as a profile match and lists what matches and what is missing.'),tech:['Telegram Bot API']},
-    {id:'prf',c:'e',y:140,h:84,k:'wip',l:'d',n:t('Perfil ajustado a la vacante','Profile tailored to the role'),s:t('v7 · en desarrollo','v7 · in progress'),d:t('Para los match de 80% o más: ajusta el perfil profesional a la vacante solo con lo que la experiencia respalda, prepara carta y deja anotado en Telegram lo que hace falta.','For matches of 80% or more: tailors the professional profile to the role using only what the experience backs up, drafts a cover letter and notes the gaps in Telegram.'),tech:['python-docx','LangChain']},
+    {id:'prf',c:'e',y:140,h:84,k:'out',l:'d',n:t('Perfil ajustado + carta','Tailored profile + letter'),s:t('carpeta en Drive con ID','Drive folder with ID'),d:t('Para los match de 80% o más, LangChain encadena dos pasos más: ajusta el perfil profesional a la vacante solo con lo que la experiencia respalda y escribe la carta de presentación. Los dos Word quedan en una carpeta de Drive con la fecha y el ID de la oferta; el detalle queda en MongoDB, y Telegram avisa lo que falta. Cada mes, las carpetas del mes anterior pasan al disco local.','For matches of 80% or more, LangChain chains two more steps: it tailors the professional profile using only what the experience backs up and writes the cover letter. Both Word files go to a Drive folder named with the date and offer ID; the details stay in MongoDB, and Telegram flags the gaps. Each month, last month’s folders move to the local disk.'),tech:['LangChain','python-docx','Google Drive']},
     {id:'mm',c:'e',y:246,h:72,k:'db',l:'b',n:'MongoDB · match',s:t('ofertas ≥ 80%','postings ≥ 80%'),d:t('Colección aparte con las ofertas que hicieron match, su puntaje y sus brechas.','Separate collection with matching postings, their score and gaps.'),tech:['MongoDB']},
     {id:'tgi',c:'e',y:340,h:80,k:'out',l:'i',n:t('Telegram · bot innovación','Telegram · innovation bot'),s:t('+ copia al bot de datos','+ copy to the data bot'),d:t('Las ofertas del segundo perfil van a su bot, con copia al bot principal para seguimiento.','Second-profile postings go to its bot, with a copy to the main bot for follow-up.'),tech:['Telegram Bot API']},
   ];
@@ -1515,6 +1520,11 @@ document.getElementById('copy').addEventListener('click',function(){
   const defs=el('defs',{});
   [['m0','am0'],['md','amd'],['mi','ami']].forEach(([id,c])=>{const m=el('marker',{id:'arch-'+id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',class:c},m);});
   Object.keys(H).forEach(c=>{el('rect',{x:X[c]-6,y:34,width:WD[c]+12,height:478,rx:12,class:'lane'});const tx=el('text',{x:X[c],y:24,class:'ah'});tx.textContent=H[c];});
+  const gF=el('g',{class:'lcf',tabindex:0,role:'button','aria-label':'LangChain'});
+  const fx=X.c-4, fw=X.d+WD.d+4-fx;
+  el('rect',{x:fx,y:42,width:fw,height:466,rx:14},gF);
+  const ft=el('text',{x:fx+fw/2,y:500,'text-anchor':'middle',class:'lct'},gF); ft.textContent=t('LangChain · orquesta los perfiles de datos e innovación','LangChain · orchestrates the data and innovation profiles');
+  const LCN={id:'lc',k:'ai',n:'LangChain',s:t('orquestador','orchestrator'),d:t('Organiza el trabajo alrededor de los modelos locales: llena la plantilla del prompt con la hoja de vida y la oferta, la pasa al modelo en Ollama, revisa que la respuesta llegue con la forma correcta (puntaje de 0 a 100, lo que cumple, lo que falta) y la repite si viene mal. En los match encadena dos pasos más: perfil ajustado y carta.','Organizes the work around the local models: fills the prompt template with the résumé and the posting, sends it to the model in Ollama, checks the answer has the right shape (0–100 score, matches, gaps) and retries if not. For matches it chains two more steps: tailored profile and cover letter.'),tech:['LangChain','ChatOllama','OllamaEmbeddings','Pydantic']};
   const gE=el('g',{}), gL=el('g',{}), gN=el('g',{});
   // puertos: reparte las salidas y entradas a lo largo del lado del nodo
   const outs={},ins={};
@@ -1571,6 +1581,8 @@ document.getElementById('copy').addEventListener('click',function(){
     document.querySelectorAll('#arch [data-lane]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();}));
   const play=document.getElementById('archplay'),arch=document.getElementById('arch');
   play.addEventListener('click',()=>{const p=arch.classList.toggle('paused');play.setAttribute('aria-pressed',p);play.textContent=p?t('Reanudar animación','Resume animation'):t('Pausar animación','Pause animation');});
+  const pickLC=()=>{sel=null;lane='all';show(LCN);paint();};
+  gF.addEventListener('click',pickLC);gF.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pickLC();}});
   show(null);paint();
 })();
 </script>
