@@ -225,6 +225,45 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
   nav.top ul{gap:12px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.arch{grid-column:1/-1;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;min-width:0}
+.archhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-start}
+.archhead h3{font-size:1.05rem}
+.archbtn{display:flex;flex-wrap:wrap;gap:6px}
+.archbtn button{font:500 .8rem var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.archbtn button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.archbtn #archplay{background:transparent;color:var(--muted)}
+.archscroll{overflow-x:auto;margin-top:10px}
+.archswipe{display:none;font:400 .78rem var(--mono);color:var(--muted);margin:10px 0 0}
+@media (max-width:860px){.archswipe{display:block}}
+#archsvg{display:block;width:100%;min-width:860px;height:auto}
+#archsvg .ah{font:600 10.5px var(--mono);letter-spacing:.1em;fill:var(--muted)}
+#archsvg .ae{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.55;stroke-dasharray:5 7;animation:archflow 1.1s linear infinite;transition:opacity .2s}
+#archsvg .ae.ld{stroke:var(--accent);opacity:.8}
+#archsvg .ae.li{stroke:var(--s4);opacity:.8}
+#archsvg .ae.wip{stroke-dasharray:2 6;opacity:.6}
+#archsvg .ae.dim{opacity:.08}
+.arch.paused #archsvg .ae{animation:none}
+@keyframes archflow{to{stroke-dashoffset:-24}}
+#archsvg .an{cursor:pointer;transition:opacity .2s}
+#archsvg .an rect{fill:var(--bg);stroke:var(--rule);stroke-width:1.5;transition:stroke .2s,fill .2s}
+#archsvg .an .at{font:600 13px var(--display);fill:var(--ink)}
+#archsvg .an .as{font:400 11px var(--mono);fill:var(--muted)}
+#archsvg .k-db rect{stroke:var(--s2)} #archsvg .k-db .at{fill:var(--s2)}
+#archsvg .k-ai rect{stroke:var(--ok)} #archsvg .k-ai .at{fill:var(--ok)}
+#archsvg .k-doc rect{stroke-dasharray:4 3}
+#archsvg .k-out rect{fill:var(--accent-soft);stroke:var(--accent)}
+#archsvg .k-wip rect{stroke:var(--s3);stroke-dasharray:6 4} #archsvg .k-wip .as{fill:var(--s3)}
+#archsvg .an:hover rect,#archsvg .an:focus-visible rect{stroke-width:2.6}
+#archsvg .an:focus{outline:none}
+#archsvg .an.sel rect{stroke:var(--ink);stroke-width:2.6}
+#archsvg .an.dim{opacity:.22}
+.archinfo{margin-top:12px;border-top:1px dashed var(--rule);padding-top:12px;min-height:92px}
+.archinfo .ai0{color:var(--muted);margin:0}
+.archinfo .ak{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0}
+.archinfo h4{font:700 1.05rem var(--display);margin:2px 0 6px}
+.archinfo h4 span{font:400 .8rem var(--mono);color:var(--muted);margin-left:6px}
+.archinfo p{margin:0 0 8px;max-width:75ch}
+@media (prefers-reduced-motion:reduce){#archsvg .ae{animation:none}}
 nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px solid var(--rule);border-radius:999px;font-weight:600;font-size:.85rem;color:var(--ink)}nav.top .lang a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
@@ -469,16 +508,23 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         <div class="ro"><small>Pasan al agente</small><span id="mpass">—</span></div>
         <div class="ro"><small>Revisión manual evitada</small><span id="msave">—</span></div>
       </div>
-      <h3 style="margin-top:20px">Flujo de datos del orquestador (RAG con LangChain)</h3>
-      <ol class="flow f6" aria-label="Flujo de datos">
-        <li><b>Scraping</b><span>5 portales, con espera entre búsquedas</span></li>
-        <li class="db"><b>MongoDB: ofertas</b><span>todas las ofertas como documentos JSON</span></li>
-        <li><b>Match con embeddings</b><span>oferta frente a hoja de vida, desde 50%</span></li>
-        <li><b>LLM con LangChain</b><span>evalúa requisito por requisito</span></li>
-        <li class="db"><b>MongoDB: ofertas con match ≥ 80%</b><span>con puntaje y brechas detectadas</span></li>
-        <li class="hot"><b>Agente + Telegram</b><span>lo que cumple y las aptitudes que faltan</span></li>
-        <li class="par"><b>En paralelo: actualización del perfil profesional</b><span>en construcción · ajusta la hoja de vida solo con lo que el perfil respalda</span></li>
-      </ol>
+    </div>
+    <div class="arch" id="arch">
+      <div class="archhead">
+        <div>
+          <h3>Arquitectura del agente: cómo viaja cada oferta <span class="tagd real">v6.2 en producción</span></h3>
+          <p class="sub">Los portales corren en paralelo y cada perfil tiene su propia cola y su propio hilo. Haga clic en un nodo para ver qué hace.</p>
+        </div>
+        <div class="archbtn" role="group" aria-label="Ruta a resaltar">
+          <button type="button" data-lane="all" aria-pressed="true">Todo el flujo</button>
+          <button type="button" data-lane="d" aria-pressed="false">Perfil datos</button>
+          <button type="button" data-lane="i" aria-pressed="false">Perfil innovación</button>
+          <button type="button" id="archplay" aria-pressed="false">Pausar animación</button>
+        </div>
+      </div>
+      <p class="archswipe">Deslice el mapa hacia los lados →</p>
+      <div class="archscroll"><svg id="archsvg" viewBox="0 0 1120 520" role="img" aria-label="Mapa de arquitectura del agente de empleo"></svg></div>
+      <div class="archinfo" id="archinfo" aria-live="polite"></div>
     </div>
   </article>
 
@@ -1286,6 +1332,95 @@ document.getElementById('copy').addEventListener('click',function(){
   const b=this; const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Correo seleccionado'};
   try{navigator.clipboard.writeText('ardilupus@gmail.com').then(()=>{b.textContent='Correo copiado';setTimeout(()=>b.textContent='Copiar correo',2000)},sel)}catch(e){sel()}
 });
+})();
+// ===== Mapa de arquitectura del agente (interactivo) =====
+(function(){
+  const svg=document.getElementById('archsvg'); if(!svg) return;
+  const EN=location.pathname.indexOf('/en/')>=0;
+  const t=(es,en)=>EN?en:es;
+  const NS='http://www.w3.org/2000/svg';
+  // columnas
+  const X={a:16,b:236,c:456,d:676,e:906}, WD={a:180,b:180,c:180,d:190,e:198};
+  // tipo: src, proc, db, doc, ai, out, wip · lane: b (ambos), d (datos), i (innovación)
+  const N=[
+    {id:'lip',c:'a',y:52,h:64,k:'src',l:'b',n:t('LinkedIn público','LinkedIn public'),s:t('cada 61 s · rotación','every 61 s · rotation'),
+     d:t('Búsqueda pública sin sesión, la mayor parte del tiempo. Rota las búsquedas: en una vuelta van todas las de innovación y la mitad prioritaria de datos, y en la siguiente al revés. Espera 10 s entre búsquedas para no ser bloqueado.','Public search without login, most of the time. Searches rotate: one round runs every innovation query plus the top half of data queries, the next round the other way round. Waits 10 s between searches to avoid blocks.'),tech:['Selenium','BeautifulSoup','schedule']},
+    {id:'lil',c:'a',y:140,h:64,k:'src',l:'b',n:t('LinkedIn con sesión','LinkedIn (logged in)'),s:t('cada 13 min','every 13 min'),
+     d:t('Inicia sesión para ver ofertas que no aparecen en la búsqueda pública. Corre con menos frecuencia para cuidar la cuenta.','Logs in to reach postings that do not show in public search. Runs less often to protect the account.'),tech:['Selenium','cookies']},
+    {id:'ct',c:'a',y:228,h:64,k:'src',l:'b',n:'Computrabajo',s:t('cada 11 min','every 11 min'),d:t('Scraping de resultados y descripción completa de cada oferta.','Scrapes results and the full description of each posting.'),tech:['BeautifulSoup']},
+    {id:'ee',c:'a',y:316,h:64,k:'src',l:'b',n:'Elempleo',s:t('cada 8 min','every 8 min'),d:t('Scraping de resultados con salario publicado cuando existe.','Scrapes results, with the posted salary when there is one.'),tech:['Selenium']},
+    {id:'mg',c:'a',y:404,h:64,k:'src',l:'b',n:'Magneto',s:t('cada 19 min','every 19 min'),d:t('Scraping de resultados de Magneto.','Scrapes Magneto results.'),tech:['Selenium']},
+    {id:'flt',c:'b',y:150,h:116,k:'proc',l:'b',n:t('Filtro y clasificación','Filter and routing'),s:t('duplicados · puntaje','dedupe · score'),
+     d:t('Descarta las ofertas ya vistas en el mes, normaliza tildes y mayúsculas, busca palabras completas y calcula un puntaje por perfil. Una oferta puede ir a los dos perfiles. Aplica el salario mínimo de cada perfil.','Drops postings already seen this month, normalizes accents and case, matches whole words and scores each posting per profile. A posting can go to both profiles. Applies each profile’s salary floor.'),tech:['Python','regex',t('set en memoria','in-memory set')]},
+    {id:'mdb',c:'b',y:380,h:80,k:'db',l:'b',n:t('MongoDB · ofertas','MongoDB · postings'),s:t('todas, en JSON','all, as JSON'),
+     d:t('Guarda todas las ofertas, también las que no pasan el salario mínimo: sirven para analizar el mercado.','Stores every posting, including the ones below the salary floor: they feed market analysis.'),tech:['MongoDB','pymongo','JSON']},
+    {id:'qd',c:'c',y:52,h:72,k:'proc',l:'d',n:t('Cola · perfil datos','Queue · data profile'),s:t('hilo propio','own thread'),d:t('Cada perfil tiene su cola y su hilo: una evaluación lenta de un perfil no frena al otro.','Each profile has its own queue and thread: a slow evaluation on one profile never blocks the other.'),tech:['threading','queue']},
+    {id:'cvd',c:'c',y:148,h:60,k:'doc',l:'d',n:t('Hoja de vida .md','Résumé .md'),s:t('perfil datos','data profile'),d:t('La hoja de vida en Markdown es la base de conocimiento del RAG: se convierte en embedding al iniciar.','The Markdown résumé is the RAG knowledge base: it becomes an embedding at startup.'),tech:['Markdown']},
+    {id:'qi',c:'c',y:284,h:72,k:'proc',l:'i',n:t('Cola · innovación','Queue · innovation'),s:t('hilo propio','own thread'),d:t('Segundo perfil, con sus propias búsquedas, palabras clave y salario mínimo.','Second profile, with its own searches, keywords and salary floor.'),tech:['threading','queue']},
+    {id:'cvi',c:'c',y:380,h:60,k:'doc',l:'i',n:t('Perfil .md','Profile .md'),s:t('perfil innovación','innovation profile'),d:t('Perfil en Markdown del segundo perfil, usado igual que la hoja de vida.','Markdown profile of the second profile, used the same way as the résumé.'),tech:['Markdown']},
+    {id:'ed',c:'d',y:52,h:72,k:'ai',l:'d',n:'Embeddings',s:t('similitud coseno ≥ 50%','cosine similarity ≥ 50%'),d:t('Compara la oferta con la hoja de vida con un modelo de embeddings local. Solo las que superan 50% pasan al LLM: así el modelo grande trabaja menos.','Compares posting and résumé with a local embedding model. Only those above 50% reach the LLM, so the big model does less work.'),tech:['Ollama','qwen3-embedding','coseno']},
+    {id:'ld',c:'d',y:148,h:84,k:'ai',l:'d',n:t('LLM local con LangChain','Local LLM with LangChain'),s:t('requisito a requisito','per requirement'),d:t('Un LLM local actúa como reclutador: devuelve un JSON con puntaje, lo que cumple, lo que falta, salario y resumen. Todo corre en el computador, gratis y sin enviar datos afuera.','A local LLM acts as a recruiter: it returns JSON with a score, what matches, what is missing, salary and a summary. Everything runs on the laptop, free and without sending data out.'),tech:['LangChain','Ollama','gemma','JSON']},
+    {id:'ei',c:'d',y:284,h:72,k:'ai',l:'i',n:'Embeddings',s:t('similitud coseno ≥ 50%','cosine similarity ≥ 50%'),d:t('El mismo filtro semántico, contra el perfil de innovación.','The same semantic filter, against the innovation profile.'),tech:['Ollama','qwen3-embedding']},
+    {id:'li',c:'d',y:380,h:84,k:'ai',l:'i',n:t('LLM local con LangChain','Local LLM with LangChain'),s:t('requisito a requisito','per requirement'),d:t('Evaluación del LLM contra el perfil de innovación.','LLM evaluation against the innovation profile.'),tech:['LangChain','Ollama']},
+    {id:'tgd',c:'e',y:40,h:80,k:'out',l:'d',n:t('Telegram · bot datos','Telegram · data bot'),s:t('puntajes + cumple + falta','scores + matches + gaps'),d:t('Cada oferta llega con el puntaje de embeddings y del LLM. Desde 80% dice «MATCH DE ACUERDO A MI PERFIL» y lista lo que cumple y lo que falta.','Each posting arrives with its embedding and LLM scores. From 80% it is flagged as a profile match and lists what matches and what is missing.'),tech:['Telegram Bot API']},
+    {id:'prf',c:'e',y:140,h:84,k:'wip',l:'d',n:t('Perfil ajustado a la vacante','Profile tailored to the role'),s:t('v7 · en desarrollo','v7 · in progress'),d:t('Para los match de 80% o más: ajusta el perfil profesional a la vacante solo con lo que la experiencia respalda, prepara carta y deja anotado en Telegram lo que hace falta.','For matches of 80% or more: tailors the professional profile to the role using only what the experience backs up, drafts a cover letter and notes the gaps in Telegram.'),tech:['python-docx','LangChain']},
+    {id:'mm',c:'e',y:246,h:72,k:'db',l:'b',n:'MongoDB · match',s:t('ofertas ≥ 80%','postings ≥ 80%'),d:t('Colección aparte con las ofertas que hicieron match, su puntaje y sus brechas.','Separate collection with matching postings, their score and gaps.'),tech:['MongoDB']},
+    {id:'tgi',c:'e',y:340,h:80,k:'out',l:'i',n:t('Telegram · bot innovación','Telegram · innovation bot'),s:t('+ copia al bot de datos','+ copy to the data bot'),d:t('Las ofertas del segundo perfil van a su bot, con copia al bot principal para seguimiento.','Second-profile postings go to its bot, with a copy to the main bot for follow-up.'),tech:['Telegram Bot API']},
+  ];
+  const E=[['lip','flt'],['lil','flt'],['ct','flt'],['ee','flt'],['mg','flt'],['flt','mdb'],['flt','qd','d'],['flt','qi','i'],
+    ['qd','ed','d'],['cvd','ed','d'],['ed','ld','d'],['ld','tgd','d'],['ld','mm','d'],['ld','prf','d',1],['prf','tgd','d',1],
+    ['qi','ei','i'],['cvi','ei','i'],['ei','li','i'],['li','tgi','i'],['li','mm','i']];
+  const H={a:t('PORTALES · EN PARALELO','JOB BOARDS · IN PARALLEL'),b:t('FILTRO + ALMACÉN','FILTER + STORE'),c:t('UN HILO POR PERFIL','ONE THREAD PER PROFILE'),d:t('RAG LOCAL (OLLAMA)','LOCAL RAG (OLLAMA)'),e:t('SALIDAS','OUTPUTS')};
+  const byId={}; N.forEach(n=>{n.x=X[n.c];n.w=WD[n.c];byId[n.id]=n;});
+  const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+  Object.keys(H).forEach(c=>{const tx=el('text',{x:X[c],y:24,class:'ah'});tx.textContent=H[c];});
+  const gE=el('g',{}), gN=el('g',{});
+  const path=(a,b)=>{
+    if(a.c===b.c){const x=a.x+a.w/2;return `M${x},${a.y+a.h} L${x},${b.y}`;}
+    const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,m=(x2-x1)/2;
+    return `M${x1},${y1} C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`;
+  };
+  const edges=E.map(([f,to,l,w])=>{const a=byId[f],b=byId[to];
+    const p=el('path',{d:path(a,b),class:'ae'+(l==='d'?' ld':l==='i'?' li':'')+(w?' wip':'')},gE);
+    return {f,to,l:l||'b',p};});
+  const nodes=N.map(n=>{
+    const g=el('g',{class:'an k-'+n.k,tabindex:0,role:'button','aria-label':n.n+'. '+n.s},gN);
+    el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:10},g);
+    const t1=el('text',{x:n.x+12,y:n.y+n.h/2-4,class:'at'},g);t1.textContent=n.n;
+    const t2=el('text',{x:n.x+12,y:n.y+n.h/2+14,class:'as'},g);t2.textContent=n.s;
+    n.g=g; return n;});
+  // ajusta textos largos al ancho del nodo
+  nodes.forEach(n=>n.g.querySelectorAll('text').forEach(tx=>{let s=tx.textContent;while(tx.getComputedTextLength&&tx.getComputedTextLength()>n.w-20&&s.length>4){s=s.slice(0,-2);tx.textContent=s+'…';}}));
+  // vecinos (aguas arriba y abajo)
+  const reach=id=>{const s=new Set([id]);let ch=true;
+    const up=new Set([id]),dn=new Set([id]);
+    while(ch){ch=false;edges.forEach(e=>{if(dn.has(e.f)&&!dn.has(e.to)){dn.add(e.to);ch=true;}if(up.has(e.to)&&!up.has(e.f)){up.add(e.f);ch=true;}});}
+    up.forEach(x=>s.add(x));dn.forEach(x=>s.add(x));return s;};
+  const info=document.getElementById('archinfo');
+  let sel=null, lane='all';
+  const KN={src:t('Fuente','Source'),proc:t('Proceso','Process'),db:t('Base de datos','Database'),doc:t('Documento','Document'),ai:t('IA local','Local AI'),out:t('Salida','Output'),wip:t('En desarrollo','In progress')};
+  function show(n){
+    if(!n){info.innerHTML=`<p class="ai0">${t('Cada oferta sale de un portal, pasa por el filtro, se guarda en MongoDB y entra a la cola de su perfil. Allí el RAG local la compara con la hoja de vida y el resultado llega por Telegram.','Each posting leaves a job board, goes through the filter, is stored in MongoDB and enters its profile’s queue. There the local RAG compares it with the résumé and the result arrives on Telegram.')}</p>`;return;}
+    info.innerHTML=`<p class="ak">${KN[n.k]}</p><h4>${n.n} <span>${n.s}</span></h4><p>${n.d}</p><div class="chips">${n.tech.map(x=>'<span>'+x+'</span>').join('')}</div>`;
+  }
+  function paint(){
+    let on=null;
+    if(sel) on=reach(sel);
+    else if(lane!=='all') on=new Set(N.filter(n=>n.l==='b'||n.l===lane).map(n=>n.id));
+    nodes.forEach(n=>{n.g.classList.toggle('dim',!!on&&!on.has(n.id));n.g.classList.toggle('sel',n.id===sel);n.g.setAttribute('aria-pressed',n.id===sel);});
+    edges.forEach(e=>{const lit=on?(on.has(e.f)&&on.has(e.to)&&(lane==='all'||sel||e.l==='b'||e.l===lane)):true;e.p.classList.toggle('dim',!lit);});
+  }
+  nodes.forEach(n=>{
+    const pick=()=>{sel=sel===n.id?null:n.id;show(sel?n:null);paint();};
+    n.g.addEventListener('click',pick);
+    n.g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();}});
+  });
+  document.querySelectorAll('#arch [data-lane]').forEach(b=>b.addEventListener('click',()=>{
+    lane=b.dataset.lane;sel=null;show(null);
+    document.querySelectorAll('#arch [data-lane]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();}));
+  const play=document.getElementById('archplay'),arch=document.getElementById('arch');
+  play.addEventListener('click',()=>{const p=arch.classList.toggle('paused');play.setAttribute('aria-pressed',p);play.textContent=p?t('Reanudar animación','Resume animation'):t('Pausar animación','Pause animation');});
+  show(null);paint();
 })();
 </script>
 
