@@ -274,6 +274,18 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
 .archinfo h4 span{font:400 .8rem var(--mono);color:var(--muted);margin-left:6px}
 .archinfo p{margin:0 0 8px;max-width:75ch}
 @media (prefers-reduced-motion:reduce){#archsvg .ae{animation:none}}
+.case .wide{grid-column:1/-1;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;min-width:0}
+.case .wide h3{font-size:1rem}
+.case .wide .sub{font:400 .78rem var(--mono);color:var(--muted);margin-top:4px}
+.sdiv{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding-top:22px;border-top:2px solid var(--ink)}
+.sdiv .lbl{font-size:.86rem}
+.case.mk{grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}
+.meth{margin:4px 0 0;display:grid;gap:4px}
+.meth dt{font:700 .95rem var(--display);margin-top:8px}
+.meth dd{margin:0;color:var(--muted);font-size:.93rem}
+.vtip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font:400 .8rem/1.45 var(--body);box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:280px}
+.vtip b{font-weight:700} .vtip .k{color:var(--muted)} .vtip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media (max-width:860px){.case.mk{grid-template-columns:1fr}}
 nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px solid var(--rule);border-radius:999px;font-weight:600;font-size:.85rem;color:var(--ink)}nav.top .lang a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
@@ -319,7 +331,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
   <span class="stat"><b>81%</b>less time to build a report (16 h to 3 h)</span>
   <span class="stat"><b>200+</b>cases validated per day</span>
   <span class="stat"><b>20,000+</b>comments analyzed</span>
-  <span class="stat"><b>8,200+</b>job postings filtered by my agent</span>
+  <span class="stat"><b>8,300+</b>job postings filtered by my agent</span>
   <span class="stat"><b>150+</b>public servants and individuals trained</span>
 </div>
 
@@ -663,20 +675,19 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
   </article>
   <article class="case">
     <div class="txt">
-      <p class="lbl">Influencer marketing · Asylum marketing</p>
-      <h3>From screenshots to an influencer metrics pipeline</h3>
-      <p>Influencers reported their results as screenshots: reach, views, interactions. I built a Python pipeline that reads those images, extracts the figures and centralizes them in Excel, Google Sheets and Snowflake for analysis.</p>
+      <p class="lbl">Influencer marketing · Asylum marketing · “DOLs”</p>
+      <h3>From screenshots to a doctor metrics pipeline</h3>
+      <p>The doctors who post for the brand (DOLs) reported their results as screenshots: reach, views, interactions. I built a Python pipeline that reads those images, extracts the figures and centralizes them in Excel, Google Sheets and Snowflake for analysis.</p>
       <ul>
         <li>No more typing each screenshot by hand, or its errors.</li>
-        <li>With centralized data, each influencer’s reach, interactions and engagement rate can be compared per post.</li>
-        <li>The box plot shows who is consistent, who depends on a viral post and which values are outliers.</li>
-        <li>Per-content reach forecast for each influencer against their real history, with low (25th percentile) and medium (median) scenarios, adjusted for followers.</li>
-        <li>Brand follower forecasts with linear regression, degree-3 polynomial regression and the median with a MAD band; actual results beat the optimistic scenario.</li>
+        <li>With centralized data, reach, interactions and engagement rate are compared per doctor and per post.</li>
+        <li>The box plot shows who is consistent and who depends on a single post.</li>
+        <li>The reach vs. followers scatter for 21 doctors showed that a bigger community does not mean more reach: the correlation is not significant.</li>
       </ul>
-      <p class="value"><b>Value:</b> deciding who to keep investing in based on typical performance, not their best post.</p>
+      <p class="value"><b>Value:</b> choose doctors by their actual performance and topic, not by follower count.</p>
     </div>
     <div class="inst">
-      <h3>From screenshot to Excel <span class="tagd">example</span></h3>
+      <h3>From screenshot to Excel “DOLs” <span class="tagd">example</span></h3>
       <div class="shot">
         <div class="phone-shot" aria-label="Sample screenshot">
           <p class="ps-h">Post statistics</p>
@@ -686,21 +697,43 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         </div>
         <span class="arrow" aria-hidden="true">→</span>
         <div class="xl" role="table" aria-label="Extracted row">
-          <div role="row" class="xh"><span>Influencer</span><span>Reach</span><span>Views</span><span>Interact.</span><span>ER</span></div>
-          <div role="row"><span>Influencer 2</span><span>18,420</span><span>26,910</span><span>1,143</span><span>6.2%</span></div>
+          <div role="row" class="xh"><span>Doctor</span><span>Reach</span><span>Views</span><span>Interact.</span><span>ER</span></div>
+          <div role="row"><span>Doctor 2</span><span>18,420</span><span>26,910</span><span>1,143</span><span>6.2%</span></div>
         </div>
       </div>
-      <h3 style="margin-top:20px" id="bx-title">Reach per post for each influencer</h3>
-      <p class="sub">Box: middle 50% of posts · line: median · orange points: outliers</p>
+      <h3 style="margin-top:20px" id="bx-title">Reach per post by doctor <span class="tagd real">real data · anonymized</span></h3>
+      <p class="sub">Box: middle 50% of posts · line: median · dots: each post (hover to see the value)</p>
       <div class="tabs" role="group" aria-label="Metric" id="bx-tabs">
         <button type="button" data-k="a" aria-pressed="true">Reach</button>
         <button type="button" data-k="i" aria-pressed="false">Interactions</button>
         <button type="button" data-k="e" aria-pressed="false">Engagement rate</button>
       </div>
-      <svg id="box" class="chart" viewBox="0 0 560 300" role="img" aria-label="Box plot by influencer"></svg>
-      <p class="note">Simulated data: 14 posts per influencer.</p>
-      <h3 style="margin-top:20px">Reach per Instagram reel: history and per-content forecast <span class="tagd real">real data · anonymized</span></h3>
-      <p class="sub" id="koi-sub">Dots: actual reach of each reel · dotted line: historical median · bar: per-content forecast, from low to medium · log scale</p>
+      <svg id="box" class="chart" viewBox="0 0 560 300" role="img" aria-label="Box plot by doctor"></svg>
+      <p class="note">Four Instagram posts per doctor.</p>
+    </div>
+    <div class="wide">
+      <h3>Cumulative reach vs. followers, by doctor <span class="tagd real">real data</span></h3>
+      <p class="sub">Each bubble is a doctor · size and number: pieces of content · dark bubble: estimated count · both axes on a log scale · hover for details</p>
+      <svg id="dsc" class="chart" viewBox="0 0 1000 440" role="img" aria-label="Cumulative reach vs. followers for 21 doctors"></svg>
+      <p class="note">21 doctors with individual Instagram content, excluding conferences. Followers do not predict reach: doctors with fewer than 8,000 followers outperformed accounts with more than 100,000.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="txt">
+      <p class="lbl">Influencer marketing · Asylum marketing · “COIs”</p>
+      <h3>Reach forecast per influencer content</h3>
+      <p>To quote an influencer campaign (COIs) we needed to know how much reach each new piece could deliver. I forecast each influencer’s reach from their actual reel history.</p>
+      <ul>
+        <li>Each influencer’s history is combined with the group’s and adjusted to their followers.</li>
+        <li>Brand and organic content are averaged, because they perform differently.</li>
+        <li>Two scenarios: low (25th percentile) and medium (median), instead of a single optimistic number.</li>
+      </ul>
+      <p class="value"><b>Value:</b> the brand knows what to expect from each piece before paying for it.</p>
+    </div>
+    <div class="inst">
+      <h3>Instagram reach per reel: history and per-content forecast “COIs” <span class="tagd real">real data · anonymized</span></h3>
+      <p class="sub" id="koi-sub">Dots: actual reach of each reel · dashed line: historical median · bar: per-content forecast, low to medium · log scale · hover over a dot</p>
       <div class="tabs" role="group" aria-label="Influencer" id="koi-tabs">
         <button type="button" data-k="0" aria-pressed="true">Influencer A</button>
         <button type="button" data-k="1" aria-pressed="false">Influencer B</button>
@@ -710,10 +743,38 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       <svg id="koi" class="chart" viewBox="0 0 560 280" role="img" aria-label="Reach per reel: history and forecast"></svg>
       <p class="note" id="koi-note"></p>
       <p class="note">The forecast blends each influencer’s history with the group’s, adjusted for followers, and averages branded and organic content. Low = 25th percentile; medium = median.</p>
-      <h3 style="margin-top:20px">Brand followers at month end: history and forecast <span class="tagd">simulated</span></h3>
-      <p class="sub">Linear regression, degree-3 polynomial and the median with a MAD band that widens with the square root of the months forecast</p>
-      <svg id="proy" class="chart" viewBox="0 0 560 280" role="img" aria-label="Follower forecast"></svg>
-      <div class="legend"><span><i style="background:var(--ink)"></i>History</span><span><i style="background:var(--s2)"></i>Linear regression</span><span><i style="background:var(--s4)"></i>Degree-3 polynomial</span><span><i style="background:var(--s3)"></i>Median ± MAD·√months</span></div>
+    </div>
+  </article>
+
+  <div class="sdiv"><p class="lbl">Asylum marketing · Forecasts</p></div>
+
+  <article class="case mk">
+    <div class="txt">
+      <p class="lbl">Brand · social media followers</p>
+      <h3>How a brand’s followers are forecast</h3>
+      <p>Followers at each month end, January 2025 to November 2026, forecast to December 2027. Each network is forecast with the method that best describes its growth.</p>
+      <dl class="meth">
+        <dt>Median ± MAD (the “lantern”)</dt>
+        <dd>Each month’s gain is forecast with the median of historical monthly gains. The MAD (median absolute deviation) measures how far a typical month strays from that median. It is used because the data are uncertain and growth is not constant: a viral month or a drop does not distort it, as it would the mean. The band widens with the square root of months ahead (± MAD·√months) because uncertainty accumulates, which gives it its lantern shape.</dd>
+        <dt>Linear regression</dt>
+        <dd>Fits a straight line to 2026 daily followers. It is a pace reference (on LinkedIn, +22.8 followers per day), but it assumes growth stays the same and drifts away from the median over time.</dd>
+        <dt>Seasonal polynomial regression</dt>
+        <dd>Fits each month’s net gain by month of the year (degree 3 on LinkedIn, degree 2 on Facebook) to capture high and low seasons. On Facebook, where growth is almost flat with ups and downs, this is what produces the S-shaped curve.</dd>
+        <dt>Error</dt>
+        <dd>Each model’s error is the MAD of its residuals, in followers per month, which sets the minimum and maximum of each forecast month.</dd>
+      </dl>
+    </div>
+    <div class="inst">
+      <h3>Brand followers at month end: history and forecast <span class="tagd real">real data · anonymized</span></h3>
+      <div class="tabs" role="group" aria-label="Network" id="mk-tabs">
+        <button type="button" data-k="li" aria-pressed="true">LinkedIn</button>
+        <button type="button" data-k="fb" aria-pressed="false">FB</button>
+      </div>
+      <svg id="mk" class="chart" viewBox="0 0 640 380" role="img" aria-label="Brand followers: history and forecast"></svg>
+      <div class="ctrl"><label for="mkw">Window <input id="mkw" type="range" min="0" max="35" step="1" value="0"><output id="mkwv">ene 25 – dic 27</output></label>
+        <label for="mkz">Zoom <select id="mkz"><option value="36">All</option><option value="24">24 months</option><option value="15" selected>15 months</option><option value="9">9 months</option></select></label></div>
+      <div class="legend" id="mk-leg"></div>
+      <p class="note">Hover over the chart to see each method’s value for that month. Move the window to travel from history to the forecast.</p>
     </div>
   </article>
 </section>
@@ -756,7 +817,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       <p class="tech">Python · Selenium · BeautifulSoup · LangChain · RAG · Ollama · MongoDB</p>
     </div></div>
     <div class="job" id="j-scraper"><p class="when">2026 – present</p><div>
-      <h3>Comment extractor with agentic analysis</h3><p class="org">Personal project, applied at Asylum</p>
+      <h3>Comment extractor with agentic analysis</h3><p class="org">Asylum marketing</p>
       <ul><li>Playwright scraper for Instagram (and Facebook comments) with JSON output and period analysis with LLMs.</li></ul>
       <p class="tech">Python · Playwright · LangChain · Claude · JSON</p>
     </div></div>
@@ -838,6 +899,10 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const meses=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fd=d=>d.getDate()+' '+meses[d.getMonth()];
 const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll('line,path').attr('stroke','var(--rule)')};
+const ENG=location.pathname.indexOf('/en/')>=0, TT=(es,en)=>ENG?en:es;
+const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden=true;document.body.appendChild(d);
+  return {show(ev,html){d.innerHTML=html;d.hidden=false;const w=d.offsetWidth,h=d.offsetHeight;let x=ev.clientX+14,y=ev.clientY+14;
+    if(x+w>innerWidth-8)x=ev.clientX-w-14;if(y+h>innerHeight-8)y=ev.clientY-h-14;d.style.left=Math.max(4,x)+'px';d.style.top=Math.max(4,y)+'px';},hide(){d.hidden=true;}};})();
 
 /* hero signal */
 (function(){
@@ -1003,9 +1068,14 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
     g.selectAll('*').remove();
     g.append('line').attr('x1',m.l).attr('x2',xp-30).attr('y1',y(med)).attr('y2',y(med)).attr('stroke','var(--ink)').attr('stroke-dasharray','4 4');
     g.append('text').attr('x',m.l+4).attr('y',y(med)-5).attr('font-size',10.5).attr('fill','var(--ink)').text('median '+fk(med));
-    g.selectAll('circle').data(pts).join('circle').attr('cx',p=>x(p.d)).attr('cy',p=>y(p.v)).attr('r',5).attr('fill','var(--s2)').attr('opacity',.85);
+    g.selectAll('circle.pt').data(pts).join('circle').attr('class','pt').attr('cx',p=>x(p.d)).attr('cy',p=>y(p.v)).attr('r',5).attr('fill','var(--s2)').attr('opacity',.85);
+    const fd=d3.timeFormat('%d/%m/%Y');
+    g.selectAll('circle.hit').data(pts).join('circle').attr('class','hit').attr('cx',p=>x(p.d)).attr('cy',p=>y(p.v)).attr('r',11).attr('fill','transparent').style('cursor','pointer')
+      .on('mousemove',(e,p)=>VT.show(e,`<b>Influencer ${'ABCD'[i]}</b> · reel ${fd(p.d)}<br><span class="k">${TT('Alcance','Reach')}:</span> <b>${f0(p.v)}</b><br><span class="k">${TT('Frente a la mediana','Vs. median')}:</span> ${p.v>=med?'+':''}${f0(Math.round((p.v/med-1)*100))}%`)).on('mouseleave',VT.hide);
     g.selectAll('text.pv').data(pts).join('text').attr('class','pv').attr('x',p=>x(p.d)+7).attr('y',(p,j)=>y(p.v)+(j%2?11:-6)).attr('font-size',10).attr('fill','var(--muted)').text(p=>fk(p.v));
     g.append('rect').attr('x',xp-6).attr('width',12).attr('y',y(k.me)).attr('height',y(k.lo)-y(k.me)).attr('rx',3).attr('fill','var(--accent)').attr('opacity',.85);
+    g.append('rect').attr('x',xp-14).attr('width',28).attr('y',y(k.me)-6).attr('height',y(k.lo)-y(k.me)+12).attr('fill','transparent').style('cursor','pointer')
+      .on('mousemove',e=>VT.show(e,`<b>${TT('Proyección por contenido','Projection per content')}</b><br><span class="k">${TT('Medio (mediana)','Medium (median)')}:</span> <b>${f0(k.me)}</b><br><span class="k">${TT('Bajo (percentil 25)','Low (25th percentile)')}:</span> <b>${f0(k.lo)}</b>`)).on('mouseleave',VT.hide);
     g.append('text').attr('x',xp+10).attr('y',y(k.me)+4).attr('font-size',11).attr('font-weight',600).attr('fill','var(--accent)').text('Medium '+f0(k.me));
     g.append('text').attr('x',xp+10).attr('y',y(k.lo)+4).attr('font-size',11).attr('fill','var(--ink)').text('Low '+f0(k.lo));
     document.getElementById('koi-note').textContent=`${f2(k.seg/1e6)} M followers · ${pts.length} reels in the history`;
@@ -1013,42 +1083,101 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
   d3.selectAll('#koi-tabs button').on('click',function(){show(+this.dataset.k)}); show(0);
 })();
 
-/* proyección de seguidores (simulado): lineal, polinómica grado 3 y mediana ± MAD·√h */
+/* DOLs: alcance acumulado vs seguidores (datos reales, maestra) */
 (function(){
-  const r=rng(27), H0=24000, hist=[]; let v=H0;
-  for(let i=0;i<22;i++){const g=150+70*Math.sin((i+2)/12*2*Math.PI)+(r()-.5)*420; v+=g; hist.push({i,v,g});}
-  const n=hist.length, xs=hist.map(d=>d.i), ys=hist.map(d=>d.v);
-  function fit(deg){ // mínimos cuadrados con ecuaciones normales
-    const k=deg+1, A=Array.from({length:k},()=>Array(k+1).fill(0));
-    xs.forEach((x,j)=>{for(let a=0;a<k;a++){for(let b=0;b<k;b++)A[a][b]+=Math.pow(x,a+b);A[a][k]+=Math.pow(x,a)*ys[j];}});
-    for(let c=0;c<k;c++){let p=c;for(let q=c+1;q<k;q++)if(Math.abs(A[q][c])>Math.abs(A[p][c]))p=q;[A[c],A[p]]=[A[p],A[c]];
-      for(let q=0;q<k;q++)if(q!==c){const f=A[q][c]/A[c][c];for(let w=c;w<=k;w++)A[q][w]-=f*A[c][w];}}
-    const co=A.map((row,c)=>row[k]/row[c]); return x=>co.reduce((s,c,a)=>s+c*Math.pow(x,a),0);
+  const D=[["Dra. Tatiana Piña", 104000, 46589, 4, 0], ["Dr. Rodrigo Girón", 22500, 28357, 3, 0], ["Dr. Marco Sánchez", 51900, 28022, 4, 0], ["Dra. Mariana Canales", 4524, 17464, 4, 0], ["Dra. Berenice Román", 7570, 15608, 4, 0], ["Dr. Nicolás Mier", 118000, 14986, 2, 0], ["Dr. Edmundo Ávila", 29100, 12949, 3, 0], ["Dra. Coralys Abreu", 10200, 11812, 4, 0], ["Dr. Armando Quintanilla", 12900, 10020, 4, 0], ["Dr. Diego Araiza", 257000, 7908, 2, 1], ["Dra. Tania Navia", 3979, 6889, 4, 0], ["Dra. Gisela Noriega", 35900, 6686, 2, 0], ["Dra. Fernanda Carmona", 547000, 6535, 1, 0], ["Dr. Luis Dorado", 200000, 6290, 1, 0], ["Dr. Daniel Pascal", 15600, 4794, 1, 0], ["Dra. Carmina Flores", 22900, 4727, 4, 0], ["Dra. Joana Obregón", 38300, 4569, 3, 0], ["Dr. Carlos Parra", 52000, 3899, 3, 0], ["Dr. Sebastián Arana", 55200, 2855, 3, 0], ["Dra. Alma Durán", 31700, 1842, 3, 0], ["Dra. Fernanda Carballar", 22600, 1252, 3, 0]].map(([n,f,r,c,e])=>({n,f,r,c,e}));
+  const W=1000,H=440,m={l:70,r:24,t:16,b:52}, svg=d3.select('#dsc'); if(svg.empty())return;
+  const x=d3.scaleLog([2500,800000],[m.l,W-m.r]), y=d3.scaleLog([900,80000],[H-m.b,m.t]), rr=d3.scaleSqrt([0,4],[0,24]);
+  const fk=v=>v>=1000?f0(v):v;
+  [1e3,2e3,5e3,1e4,2e4,5e4].forEach(v=>svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v)).attr('stroke','var(--rule)').attr('stroke-dasharray','2 4'));
+  [5e3,1e4,2e4,5e4,1e5,2e5,5e5].forEach(v=>svg.append('line').attr('x1',x(v)).attr('x2',x(v)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--rule)').attr('stroke-dasharray','2 4'));
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([5e3,1e4,2e4,5e4,1e5,2e5,5e5]).tickFormat(f0)).call(axisStyle);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([1e3,2e3,5e3,1e4,2e4,5e4]).tickFormat(f0)).call(axisStyle);
+  svg.append('text').attr('x',(m.l+W-m.r)/2).attr('y',H-12).attr('text-anchor','middle').attr('font-size',12).attr('fill','var(--muted)').text(TT('Seguidores (escala logarítmica)','Followers (log scale)'));
+  svg.append('text').attr('transform',`translate(16,${(m.t+H-m.b)/2}) rotate(-90)`).attr('text-anchor','middle').attr('font-size',12).attr('fill','var(--muted)').text(TT('Alcance acumulado (escala logarítmica)','Cumulative reach (log scale)'));
+  const g=svg.append('g');
+  const node=g.selectAll('g').data(D.slice().sort((a,b)=>b.c-a.c)).join('g').attr('transform',d=>`translate(${x(d.f)},${y(d.r)})`).style('cursor','pointer');
+  node.append('circle').attr('r',d=>rr(d.c)).attr('fill',d=>d.e?'var(--ink)':'var(--accent)').attr('fill-opacity',d=>d.e?.85:.72).attr('stroke','var(--surface)').attr('stroke-width',1.5);
+  node.append('text').attr('text-anchor','middle').attr('dy','0.35em').attr('font-size',11).attr('font-weight',600).attr('fill','var(--bg)').text(d=>d.c);
+  const PL={'Dra. Mariana Canales':'l','Dra. Berenice Román':'t','Dra. Tania Navia':'r','Dra. Tatiana Piña':'r','Dr. Rodrigo Girón':'t','Dr. Marco Sánchez':'r','Dr. Nicolás Mier':'r','Dra. Fernanda Carmona':'t'};
+  node.filter(d=>PL[d.n]).append('text').attr('x',d=>PL[d.n]==='r'?rr(d.c)+5:PL[d.n]==='l'?-rr(d.c)-5:0).attr('y',d=>PL[d.n]==='t'?-rr(d.c)-6:0).attr('dy',d=>PL[d.n]==='t'?0:'0.35em')
+    .attr('text-anchor',d=>PL[d.n]==='l'?'end':PL[d.n]==='t'?'middle':'start').attr('font-size',11.5).attr('fill','var(--ink)').style('paint-order','stroke').attr('stroke','var(--surface)').attr('stroke-width',3).text(d=>d.n.replace(/^Dra?\. /,''));
+  node.on('mousemove',(e,d)=>{d3.select(e.currentTarget).select('circle').attr('stroke','var(--ink)');
+      VT.show(e,`<b>${d.n}</b><br><span class="k">${TT('Alcance acumulado','Cumulative reach')}:</span> <b>${f0(d.r)}</b><br><span class="k">${TT('Seguidores','Followers')}:</span> <b>${f0(d.f)}</b><br><span class="k">${TT('Contenidos','Pieces')}:</span> ${d.c}${d.e?TT(' (cantidad estimada)',' (estimated)'):''}<br><span class="k">${TT('Alcance por cada 100 seguidores','Reach per 100 followers')}:</span> ${f0(d.r/d.f*100)}`);})
+    .on('mouseleave',e=>{d3.select(e.currentTarget).select('circle').attr('stroke','var(--surface)');VT.hide();});
+  const lg=svg.append('g').attr('transform',`translate(${W-m.r-250},${m.t+6})`);
+  lg.append('text').attr('x',0).attr('y',10).attr('font-size',11).attr('fill','var(--muted)').text(TT('Contenidos:','Pieces:'));
+  [1,2,3,4].forEach((c,i)=>{lg.append('circle').attr('cx',82+i*44).attr('cy',6).attr('r',rr(c)*.6).attr('fill','var(--muted)').attr('fill-opacity',.4);lg.append('text').attr('x',82+i*44).attr('y',10).attr('text-anchor','middle').attr('font-size',10).attr('fill','var(--ink)').text(c);});
+})();
+
+/* Marca: seguidores al cierre de cada mes, histórico y proyección (datos reales anónimos) */
+(function(){
+  const svg=d3.select('#mk'); if(svg.empty())return;
+  const MK={"li": {"h": [46127, 46442, 46661, 46887, 47716, 48301, 49022, 50116, 50807, 51280, 51598, 52159, 53435, 54455, 55468, 55782, 56422, 57163, 58364, 58839, 59189, 59504, 59809], "lin": [[60607, 60235, 60979], [61314, 60803, 61825], [61952, 61342, 62562], [62659, 61955, 63362], [63343, 62559, 64126], [64049, 63191, 64907], [64733, 63809, 65658], [65440, 64451, 66429], [66147, 65098, 67196], [66831, 65727, 67935], [67538, 66379, 68696], [68222, 67013, 69430], [68928, 67670, 70187]], "med": [[60442, 60169, 60716], [61004, 60627, 61380], [61510, 61061, 61959], [62072, 61554, 62589], [62614, 62038, 63191], [63176, 62544, 63807], [63719, 63038, 64399], [64280, 63552, 65008], [64841, 64069, 65613], [65384, 64571, 66197], [65945, 65092, 66798], [66488, 65598, 67377], [67049, 66123, 67975]], "pol": [[60083, 59801, 60366], [60879, 60479, 61278], [61557, 61068, 62047], [62176, 61611, 62741], [62779, 62148, 63411], [63395, 62703, 64087], [64036, 63289, 64784], [64703, 63904, 65502], [65380, 64533, 66228], [66038, 65145, 66931], [66632, 65695, 67569], [67103, 66124, 68081], [67377, 66359, 68396]]}, "fb": {"h": [41757, 41842, 41890, 41901, 41861, 41846, 41834, 41860, 41862, 41885, 41896, 41912, 41944, 41973, 41964, 41935, 41952, 41940, 41939, 41964, 41950, 41989, 41964], "pol": [[41996, 41981, 42012], [42034, 42013, 42055], [42058, 42032, 42085], [42073, 42043, 42103], [42079, 42046, 42113], [42080, 42044, 42117], [42079, 42039, 42118], [42076, 42034, 42119], [42076, 42031, 42121], [42080, 42033, 42128], [42091, 42042, 42141], [42112, 42060, 42164], [42145, 42090, 42199]]}};
+  const W=640,H=380,m={l:64,r:92,t:16,b:30}, N=36, LAST=22;
+  const MES=ENG?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const lab=i=>MES[i%12]+' '+(25+Math.floor(i/12));
+  const S={li:[{k:'h',n:TT('Real','Actual'),c:'var(--ink)'},{k:'med',n:TT('Mediana ± MAD','Median ± MAD'),c:'var(--s3)',band:1},{k:'lin',n:TT('Regresión lineal 2026','Linear regression 2026'),c:'var(--s2)',dash:'6 4'},{k:'pol',n:TT('Polinómica grado 3','Polynomial, degree 3'),c:'var(--s4)',dots:1}],
+           fb:[{k:'h',n:TT('Real','Actual'),c:'var(--ink)'},{k:'pol',n:TT('Polinómica grado 2 (linterna ± MAD·√meses)','Polynomial, degree 2 (± MAD·√months)'),c:'var(--s4)',band:1,dots:1,dash:'6 4'}]};
+  let net='li', w0=0, zoom=36;
+  const clipId='mkclip'; svg.append('defs').append('clipPath').attr('id',clipId).append('rect').attr('x',m.l).attr('y',m.t-4).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b+8);
+  const gA=svg.append('g'), gP=svg.append('g').attr('clip-path',`url(#${clipId})`), gL=svg.append('g'), gH=svg.append('g'), ov=svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b).attr('fill','transparent').style('cursor','crosshair');
+  const series=()=>{const d=MK[net], out={};
+    out.h=d.h.map((v,i)=>({i,v}));
+    S[net].filter(s=>s.k!=='h').forEach(s=>{out[s.k]=[{i:LAST,v:d.h[LAST],lo:d.h[LAST],hi:d.h[LAST]}].concat(d[s.k].map((p,j)=>({i:LAST+1+j,v:p[0],lo:p[1],hi:p[2]})));});
+    return out;};
+  function draw(){
+    const se=series(), a=w0, b=Math.min(N-1,w0+zoom-1);
+    const x=d3.scaleLinear([a-0.4,b+0.4],[m.l,W-m.r]);
+    const vis=[]; Object.keys(se).forEach(k=>se[k].forEach(p=>{if(p.i>=a&&p.i<=b){vis.push(p.v);const st=S[net].find(s=>s.k===k);if(st&&st.band){vis.push(p.lo,p.hi);}}}));
+    const lo=d3.min(vis),hi=d3.max(vis),pad=(hi-lo)*.12||50;
+    const y=d3.scaleLinear([lo-pad,hi+pad],[H-m.b,m.t]).nice();
+    gA.selectAll('*').remove(); gP.selectAll('*').remove(); gL.selectAll('*').remove();
+    const step=zoom>24?3:zoom>12?2:1, tv=d3.range(Math.ceil(a/step)*step,b+1,step);
+    gA.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(tv).tickFormat(lab)).call(axisStyle);
+    gA.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(f0)).call(axisStyle);
+    y.ticks(6).forEach(t=>gA.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t)).attr('stroke','var(--rule)').attr('stroke-dasharray','2 4'));
+    if(LAST>=a&&LAST<=b){gA.append('line').attr('x1',x(LAST)).attr('x2',x(LAST)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--rule)').attr('stroke-dasharray','3 3');
+      gA.append('text').attr('x',x(LAST)+5).attr('y',m.t+10).attr('font-size',10.5).attr('fill','var(--muted)').text(TT('forecast →','forecast →'));}
+    S[net].filter(s=>s.band).forEach(s=>gP.append('path').datum(se[s.k]).attr('fill','var(--s3)').attr('opacity',.25).attr('d',d3.area().x(p=>x(p.i)).y0(p=>y(p.lo)).y1(p=>y(p.hi))));
+    S[net].forEach(s=>{
+      gP.append('path').datum(se[s.k]).attr('fill','none').attr('stroke',s.c).attr('stroke-width',s.k==='h'?2.4:2.2).attr('stroke-dasharray',s.dash||null).attr('d',d3.line().x(p=>x(p.i)).y(p=>y(p.v)));
+      if(s.k==='h'||s.dots) gP.selectAll(null).data(se[s.k].filter(p=>p.i>=a&&p.i<=b)).join('circle').attr('cx',p=>x(p.i)).attr('cy',p=>y(p.v)).attr('r',s.k==='h'?3.2:2.6).attr('fill',s.c);
+    });
+    // etiquetas de datos cuando hay espacio
+    const tl=(p,c)=>gP.append('text').attr('x',x(p.i)).attr('y',y(p.v)-9).attr('text-anchor',x(p.i)<m.l+24?'start':'middle').attr('font-size',10).attr('fill',c).style('paint-order','stroke').attr('stroke','var(--surface)').attr('stroke-width',3).text(f0(p.v));
+    if(zoom<=15) se.h.filter(p=>p.i>=a&&p.i<=b).forEach(p=>tl(p,'var(--ink)'));
+    if(zoom<=15) S[net].filter(s=>s.k!=='h'&&s.dots&&(net==='fb'||zoom<=9)).forEach(s=>se[s.k].filter(p=>p.i>LAST&&p.i>=a&&p.i<=b&&p.i<N-1&&(zoom<=9||(p.i-LAST)%2===1)).forEach(p=>tl(p,s.c)));
+    // etiquetas finales (dic 27)
+    if(b===N-1){const L=S[net].filter(s=>s.k!=='h').map(s=>{const p=se[s.k][se[s.k].length-1];return {c:s.c,v:p.v,y:y(p.v),t:f0(p.v)};});
+      const st=S[net].find(s=>s.band), pb=se[st.k][se[st.k].length-1];
+      L.push({c:'var(--muted)',v:pb.hi,y:y(pb.hi),t:TT('máx ','max ')+f0(pb.hi)},{c:'var(--muted)',v:pb.lo,y:y(pb.lo),t:TT('mín ','min ')+f0(pb.lo)});
+      L.sort((p,q)=>p.y-q.y); for(let i=1;i<L.length;i++) if(L[i].y-L[i-1].y<13) L[i].y=L[i-1].y+13;
+      L.forEach(d=>gL.append('text').attr('x',W-m.r+6).attr('y',d.y+4).attr('font-size',10.5).attr('font-weight',600).attr('fill',d.c).text(d.t));}
+    document.getElementById('mkwv').textContent=lab(a)+' – '+lab(b);
+    // hover
+    const hl=gL.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--ink)').attr('stroke-width',1).attr('opacity',0);
+    ov.on('mousemove',e=>{const [mx]=d3.pointer(e); const i=Math.max(a,Math.min(b,Math.round(x.invert(mx))));
+        hl.attr('x1',x(i)).attr('x2',x(i)).attr('opacity',.5);
+        let html=`<b>${lab(i)}</b>`;
+        S[net].forEach(s=>{const p=se[s.k].find(q=>q.i===i); if(!p||(s.k!=='h'&&i===LAST))return;
+          html+=`<br><i style="background:${s.c}"></i><span class="k">${s.k==='h'?s.n:TT('Proyección · ','Forecast · ')+s.n.replace(/ \(.*\)/,'')}:</span> <b>${f0(p.v)}</b>${s.k!=='h'?` <span class="k">(${f0(p.lo)}–${f0(p.hi)})</span>`:''}`;});
+        VT.show(e,html);})
+      .on('mouseleave',()=>{hl.attr('opacity',0);VT.hide();});
   }
-  const lin=fit(1), pol=fit(3), gains=hist.map(d=>d.g), med=d3.median(gains), mad=d3.median(gains.map(g=>Math.abs(g-med)));
-  const fut=d3.range(1,14).map(h=>({i:n-1+h,h,lin:lin(n-1+h),pol:pol(n-1+h),med:ys[n-1]+med*h,lo:ys[n-1]+med*h-mad*Math.sqrt(h),hi:ys[n-1]+med*h+mad*Math.sqrt(h)}));
-  const W=560,H=280,m={l:56,r:74,t:12,b:28}, svg=d3.select('#proy');
-  const x=d3.scaleLinear([0,n-1+13],[m.l,W-m.r]);
-  const all=[...ys,...fut.flatMap(d=>[d.lin,d.pol,d.lo,d.hi])], y=d3.scaleLinear([d3.min(all)*0.98,d3.max(all)*1.01],[H-m.b,m.t]);
-  const mes=i=>{const d=new Date(2025,i,1);return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+String(d.getFullYear()).slice(2)};
-  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([0,6,12,18,24,30,34]).tickFormat(mes)).call(axisStyle);
-  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(f0)).call(axisStyle);
-  const f=[{i:n-1,h:0,lin:ys[n-1],pol:ys[n-1],med:ys[n-1],lo:ys[n-1],hi:ys[n-1]},...fut];
-  svg.append('path').datum(f).attr('fill','var(--s3)').attr('opacity',.22).attr('d',d3.area().x(d=>x(d.i)).y0(d=>y(d.lo)).y1(d=>y(d.hi)));
-  const line=(k,c,dash)=>svg.append('path').datum(f).attr('fill','none').attr('stroke',c).attr('stroke-width',2).attr('stroke-dasharray',dash||null).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d[k])));
-  svg.append('path').datum(hist).attr('fill','none').attr('stroke','var(--ink)').attr('stroke-width',2).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d.v)));
-  line('lin','var(--s2)','5 3'); line('pol','var(--s4)'); line('med','var(--s3)','2 3');
-  const last=fut[fut.length-1], labs=[['lin','var(--s2)'],['pol','var(--s4)'],['med','var(--s3)']].map(([k,c])=>({k,c,v:last[k],y:y(last[k])})).sort((a,b)=>a.y-b.y);
-  for(let i=1;i<labs.length;i++) if(labs[i].y-labs[i-1].y<13) labs[i].y=labs[i-1].y+13;
-  labs.forEach(d=>svg.append('text').attr('x',x(last.i)+5).attr('y',d.y+4).attr('font-size',11).attr('font-weight',600).attr('fill',d.c).text(f0(d.v)));
-  svg.append('line').attr('x1',x(n-1)).attr('x2',x(n-1)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','var(--rule)').attr('stroke-dasharray','3 3');
-  svg.append('text').attr('x',x(n-1)+4).attr('y',m.t+10).attr('font-size',10.5).attr('fill','var(--muted)').text('forecast →');
+  function legend(){document.getElementById('mk-leg').innerHTML=S[net].map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')+`<span><i style="background:var(--s3);opacity:.4;border-radius:2px"></i>${TT('Banda mín–máx (linterna)','Min–max band (lantern)')}</span>`;}
+  const wi=document.getElementById('mkw'), zs=document.getElementById('mkz');
+  const sync=()=>{zoom=+zs.value; wi.max=N-zoom; if(w0>N-zoom)w0=N-zoom; wi.value=w0; wi.disabled=zoom>=N; draw();};
+  wi.addEventListener('input',()=>{w0=+wi.value;draw();});
+  zs.addEventListener('change',()=>{w0=Math.max(0,N-(+zs.value));sync();});
+  document.querySelectorAll('#mk-tabs button').forEach(bt=>bt.addEventListener('click',()=>{net=bt.dataset.k;document.querySelectorAll('#mk-tabs button').forEach(z=>z.setAttribute('aria-pressed',z===bt));legend();draw();}));
+  w0=N-(+zs.value); legend(); sync();
 })();
 
 /* job agent: real monthly counts */
 (function(){
   const S=['LinkedIn','Computrabajo','Elempleo','Magneto'], col={LinkedIn:'var(--accent)',Computrabajo:'var(--s2)',Elempleo:'var(--s3)',Magneto:'var(--s4)'};
-  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Apr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38},{m:'Nov 2026',LinkedIn:572,Computrabajo:56,Elempleo:43,Magneto:46}];
+  const D=[{m:'Mar 2026',LinkedIn:1365,Computrabajo:0,Elempleo:146,Magneto:52},{m:'Apr 2026',LinkedIn:1615,Computrabajo:75,Elempleo:50,Magneto:64},{m:'May 2026',LinkedIn:1628,Computrabajo:175,Elempleo:33,Magneto:66},{m:'Jun 2026',LinkedIn:1405,Computrabajo:108,Elempleo:113,Magneto:72},{m:'Oct 2026',LinkedIn:548,Computrabajo:30,Elempleo:41,Magneto:38},{m:'Nov 2026',LinkedIn:576,Computrabajo:57,Elempleo:48,Magneto:46}];
   D.forEach(d=>d.tot=d3.sum(S,s=>d[s]));
   const W=560,l=72,rr=56, x=d3.scaleLinear([0,d3.max(D,d=>d.tot)],[l,W-rr]), svg=d3.select('#jobs'), bh=30, gap=12;
   const rows=svg.selectAll('g').data(D).join('g').attr('transform',(d,i)=>`translate(0,${8+i*(bh+gap)})`);
@@ -1154,18 +1283,16 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
 
 /* influencer box plot */
 (function(){
-  const r=rng(21), names=['Influencer 1','Influencer 2','Influencer 3','Influencer 4'];
-  const prof=[{m:9000,s:.35,o:[31000]},{m:16000,s:.25,o:[4200,39000]},{m:6000,s:.6,o:[]},{m:22000,s:.2,o:[52000]}];
-  const gauss=()=>{let u=0;for(let k=0;k<6;k++)u+=r();return (u-3)/Math.sqrt(.5)};
-  const D=names.map((n,i)=>{const p=prof[i]; const a=d3.range(14-p.o.length).map(()=>Math.round(p.m*Math.exp(gauss()*p.s))).concat(p.o);
-    const er=a.map(()=>+(2.5+i*.8+gauss()*0.9+(i===2?1.5:0)).toFixed(1)); er[0]=+(er[0]+ (i===1?5:0)).toFixed(1);
-    return {n, a, i:a.map((v,k)=>Math.round(v*er[k]/100)), e:er};});
-  const M={a:['Reach per post for each influencer',f0],i:['Interactions per post for each influencer',f0],e:['Engagement rate per post for each influencer (%)',v=>f1(v)+'%']};
+  const names=['Doctor 1','Doctor 2','Doctor 3','Doctor 4'];
+  const R=[[[14041,1345,9.6],[13406,954,7.1],[11116,900,8.1],[8026,499,6.2]],[[11447,782,6.8],[5258,284,5.4],[4837,368,7.6],[6480,385,5.9]],
+    [[4902,139,2.8],[4895,287,5.9],[4024,219,5.4],[3643,311,8.5]],[[1497,92,6.2],[1339,99,7.4],[1008,61,6.0],[883,44,5.0]]];
+  const D=names.map((n,i)=>({n,a:R[i].map(p=>p[0]),i:R[i].map(p=>p[1]),e:R[i].map(p=>p[2])}));
+  const M={a:[TT('Alcance por publicación de cada doctor','Reach per post by doctor'),f0,TT('Alcance','Reach')],i:[TT('Interacciones por publicación de cada doctor','Interactions per post by doctor'),f0,TT('Interacciones','Interactions')],e:[TT('Engagement rate por publicación de cada doctor (%)','Engagement rate per post by doctor (%)'),v=>f1(v)+'%','Engagement rate']};
   const W=560,H=300,m={l:58,r:16,t:14,b:34}, svg=d3.select('#box');
   const x=d3.scaleBand(names,[m.l,W-m.r]).padding(.38);
   function show(k){
     [...document.querySelectorAll('#bx-tabs button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-    document.getElementById('bx-title').textContent=M[k][0]; svg.selectAll('*').remove();
+    document.getElementById('bx-title').firstChild.textContent=M[k][0]+' '; svg.selectAll('*').remove();
     const all=D.flatMap(d=>d[k]); const y=d3.scaleLinear([0,d3.max(all)*1.08],[H-m.b,m.t]).nice();
     svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(v=>k==='e'?v+'%':d3.format('~s')(v))).call(axisStyle);
     svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x)).call(axisStyle).call(g=>g.selectAll('text').attr('fill','var(--ink)').attr('font-size',11));
@@ -1178,7 +1305,8 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
       g.append('rect').attr('x',cx-bw/2).attr('width',bw).attr('y',y(q3)).attr('height',Math.max(1,y(q1)-y(q3))).attr('rx',3).attr('fill','var(--accent-soft)').attr('stroke','var(--accent)');
       g.append('line').attr('x1',cx-bw/2).attr('x2',cx+bw/2).attr('y1',y(q2)).attr('y2',y(q2)).attr('stroke','var(--accent)').attr('stroke-width',2.5);
       g.append('text').attr('x',cx+bw/2+4).attr('y',y(q2)+4).attr('font-size',10.5).attr('font-weight',600).attr('fill','var(--ink)').text(M[k][1](q2));
-      const j=rng(30+i); g.selectAll('circle.p').data(v.filter(t=>t>=lo&&t<=hi)).join('circle').attr('cx',()=>cx+(j()-.5)*bw*.6).attr('cy',t=>y(t)).attr('r',2.6).attr('fill','var(--ink)').attr('opacity',.35);
+      const j=rng(30+i); g.selectAll('circle.p').data(v.filter(t=>t>=lo&&t<=hi)).join('circle').attr('cx',()=>cx+(j()-.5)*bw*.6).attr('cy',t=>y(t)).attr('r',4).attr('fill','var(--ink)').attr('opacity',.45).style('cursor','pointer')
+        .on('mousemove',(e,t)=>VT.show(e,`<b>${d.n}</b><br><span class="k">${M[k][2]}:</span> <b>${M[k][1](t)}</b><br><span class="k">${TT('Mediana','Median')}:</span> ${M[k][1](q2)}`)).on('mouseleave',VT.hide);
       out.forEach(t=>{g.append('circle').attr('cx',cx).attr('cy',y(t)).attr('r',4.5).attr('fill','var(--alert)');
         g.append('text').attr('x',cx+8).attr('y',y(t)+4).attr('font-size',10.5).attr('fill','var(--alert)').text(M[k][1](t));});
     });
@@ -1222,8 +1350,8 @@ const axisStyle=g=>{g.selectAll('text').attr('fill','var(--muted)');g.selectAll(
   const J=[
     {id:'j-asylum',t:'Business Analyst – BI',o:'Asylum marketing',a:new Date(2026,6,1),b:now,k:'Job',d:['BI for Novo Nordisk, DKT, Rimax, Rayovac and others','Dashboard migration to Snowflake','Reports from 16 h to 3 h (81% less)','Data governance and projections']},
     {id:'j-delta',t:'Data Analyst',o:'BSSC · Delta Air Lines',a:new Date(2025,3,1),b:new Date(2026,2,31),k:'Job',d:['Multi-level validation: 200+ cases per day','App with 1.2 million banks','45 fraud attempts caught in time','AI photos for 200 people']},
-    {id:'j-agente',t:'Job search agent',o:'Personal project',a:new Date(2025,2,1),b:now,k:'Project',d:['5 sources, scoring and Telegram alerts','8,200+ postings filtered']},
-    {id:'j-scraper',t:'Comment extractor',o:'Personal project',a:new Date(2026,0,1),b:now,k:'Project',d:['Playwright, JSON and agentic analysis']},
+    {id:'j-agente',t:'Job search agent',o:'Personal project',a:new Date(2025,2,1),b:now,k:'Project',d:['5 sources, scoring and Telegram alerts','8,300+ postings filtered']},
+    {id:'j-scraper',t:'Comment extractor',o:'Asylum marketing',a:new Date(2026,0,1),b:now,k:'Project',d:['Playwright, JSON and agentic analysis']},
     {id:'j-tfm',t:'Researcher · Master’s thesis',o:'UNIR',a:new Date(2024,0,1),b:new Date(2024,8,30),k:'Project',d:['Striker ranking in three European leagues']},
     {id:'j-esap',t:'Data Science Instructor',o:'ESAP',a:new Date(2022,0,1),b:new Date(2023,11,31),k:'Job',d:['150+ participants trained']},
     {id:'j-cvr',t:'Database Administrator',o:'CVR Ingeniería',a:new Date(2021,0,1),b:new Date(2021,6,31),k:'Job',d:['Early alerts on a blueberry farm']},
