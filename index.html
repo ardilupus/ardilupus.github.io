@@ -235,15 +235,25 @@ footer{padding-block:28px;font-size:.85rem;color:var(--muted);border-top:1px sol
 .archscroll{overflow-x:auto;margin-top:10px}
 .archswipe{display:none;font:400 .78rem var(--mono);color:var(--muted);margin:10px 0 0}
 @media (max-width:860px){.archswipe{display:block}}
-#archsvg{display:block;width:100%;min-width:860px;height:auto}
+#archsvg{display:block;width:100%;min-width:940px;height:auto}
 #archsvg .ah{font:600 10.5px var(--mono);letter-spacing:.1em;fill:var(--muted)}
-#archsvg .ae{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.55;stroke-dasharray:5 7;animation:archflow 1.1s linear infinite;transition:opacity .2s}
+#archsvg .ae{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.7;stroke-dasharray:5 7;animation:archflow 1.1s linear infinite;transition:opacity .2s}
 #archsvg .ae.ld{stroke:var(--accent);opacity:.8}
 #archsvg .ae.li{stroke:var(--s4);opacity:.8}
 #archsvg .ae.wip{stroke-dasharray:2 6;opacity:.6}
 #archsvg .ae.dim{opacity:.08}
 .arch.paused #archsvg .ae{animation:none}
 @keyframes archflow{to{stroke-dashoffset:-24}}
+#archsvg .lane{fill:var(--bg);fill-opacity:.45;stroke:var(--rule);stroke-dasharray:4 4}
+#archsvg .am0{fill:var(--muted)} #archsvg .amd{fill:var(--accent)} #archsvg .ami{fill:var(--s4)}
+#archsvg .el rect{fill:var(--surface);stroke:var(--rule)} #archsvg .el text{font:500 10.5px var(--mono);fill:var(--ink)}
+#archsvg .el.dim{opacity:.1}
+.archleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font:400 .76rem var(--mono);color:var(--muted)}
+.archleg span{display:inline-flex;align-items:center;gap:6px}
+.archleg i{display:inline-block;width:22px;height:0;border-top:2px dashed var(--muted)}
+.archleg i.d{border-color:var(--accent)} .archleg i.i{border-color:var(--s4)}
+.archleg b{display:inline-block;width:14px;height:10px;border-radius:3px;border:1.5px solid var(--rule);background:var(--bg)}
+.archleg b.db{border-color:var(--s2)} .archleg b.ai{border-color:var(--ok)} .archleg b.out{border-color:var(--accent);background:var(--accent-soft)} .archleg b.wip{border:1.5px dashed var(--s3)}
 #archsvg .an{cursor:pointer;transition:opacity .2s}
 #archsvg .an rect{fill:var(--bg);stroke:var(--rule);stroke-width:1.5;transition:stroke .2s,fill .2s}
 #archsvg .an .at{font:600 13px var(--display);fill:var(--ink)}
@@ -523,7 +533,8 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
         </div>
       </div>
       <p class="archswipe">Deslice el mapa hacia los lados →</p>
-      <div class="archscroll"><svg id="archsvg" viewBox="0 0 1120 520" role="img" aria-label="Mapa de arquitectura del agente de empleo"></svg></div>
+      <div class="archscroll"><svg id="archsvg" viewBox="0 0 1264 520" role="img" aria-label="Mapa de arquitectura del agente de empleo"></svg></div>
+      <div class="archleg" aria-hidden="true"><span><i class="d"></i>Perfil datos</span><span><i class="i"></i>Perfil innovación</span><span><i></i>Común</span><span><b class="db"></b>Base de datos</span><span><b class="ai"></b>IA local</span><span><b class="out"></b>Salida</span><span><b class="wip"></b>En desarrollo</span></div>
       <div class="archinfo" id="archinfo" aria-live="polite"></div>
     </div>
   </article>
@@ -1340,7 +1351,7 @@ document.getElementById('copy').addEventListener('click',function(){
   const t=(es,en)=>EN?en:es;
   const NS='http://www.w3.org/2000/svg';
   // columnas
-  const X={a:16,b:236,c:456,d:676,e:906}, WD={a:180,b:180,c:180,d:190,e:198};
+  const X={a:12,b:272,c:532,d:792,e:1062}, WD={a:180,b:180,c:180,d:190,e:198};
   // tipo: src, proc, db, doc, ai, out, wip · lane: b (ambos), d (datos), i (innovación)
   const N=[
     {id:'lip',c:'a',y:52,h:64,k:'src',l:'b',n:t('LinkedIn público','LinkedIn public'),s:t('cada 61 s · rotación','every 61 s · rotation'),
@@ -1367,22 +1378,34 @@ document.getElementById('copy').addEventListener('click',function(){
     {id:'mm',c:'e',y:246,h:72,k:'db',l:'b',n:'MongoDB · match',s:t('ofertas ≥ 80%','postings ≥ 80%'),d:t('Colección aparte con las ofertas que hicieron match, su puntaje y sus brechas.','Separate collection with matching postings, their score and gaps.'),tech:['MongoDB']},
     {id:'tgi',c:'e',y:340,h:80,k:'out',l:'i',n:t('Telegram · bot innovación','Telegram · innovation bot'),s:t('+ copia al bot de datos','+ copy to the data bot'),d:t('Las ofertas del segundo perfil van a su bot, con copia al bot principal para seguimiento.','Second-profile postings go to its bot, with a copy to the main bot for follow-up.'),tech:['Telegram Bot API']},
   ];
-  const E=[['lip','flt'],['lil','flt'],['ct','flt'],['ee','flt'],['mg','flt'],['flt','mdb'],['flt','qd','d'],['flt','qi','i'],
-    ['qd','ed','d'],['cvd','ed','d'],['ed','ld','d'],['ld','tgd','d'],['ld','mm','d'],['ld','prf','d',1],['prf','tgd','d',1],
-    ['qi','ei','i'],['cvi','ei','i'],['ei','li','i'],['li','tgi','i'],['li','mm','i']];
-  const H={a:t('PORTALES · EN PARALELO','JOB BOARDS · IN PARALLEL'),b:t('FILTRO + ALMACÉN','FILTER + STORE'),c:t('UN HILO POR PERFIL','ONE THREAD PER PROFILE'),d:t('RAG LOCAL (OLLAMA)','LOCAL RAG (OLLAMA)'),e:t('SALIDAS','OUTPUTS')};
+  const E=[['lip','flt'],['lil','flt'],['ct','flt'],['ee','flt'],['mg','flt'],['flt','mdb',0,0,t('todas','all')],['flt','qd','d',0,t('datos','data')],['flt','qi','i',0,t('innovación','innovation')],
+    ['qd','ed','d'],['cvd','ed','d'],['ed','ld','d',0,'≥ 50%'],['ld','tgd','d',0,t('puntajes','scores')],['ld','mm','d',0,'≥ 80%'],['ld','prf','d',1],['prf','tgd','d',1],
+    ['qi','ei','i'],['cvi','ei','i'],['ei','li','i',0,'≥ 50%'],['li','tgi','i',0,t('puntajes','scores')],['li','mm','i',0,'≥ 80%']];
+  const H={a:t('01 · PORTALES EN PARALELO','01 · JOB BOARDS IN PARALLEL'),b:t('02 · FILTRO + ALMACÉN','02 · FILTER + STORE'),c:t('03 · UN HILO POR PERFIL','03 · ONE THREAD PER PROFILE'),d:t('04 · RAG LOCAL (OLLAMA)','04 · LOCAL RAG (OLLAMA)'),e:t('05 · SALIDAS','05 · OUTPUTS')};
   const byId={}; N.forEach(n=>{n.x=X[n.c];n.w=WD[n.c];byId[n.id]=n;});
   const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
-  Object.keys(H).forEach(c=>{const tx=el('text',{x:X[c],y:24,class:'ah'});tx.textContent=H[c];});
-  const gE=el('g',{}), gN=el('g',{});
-  const path=(a,b)=>{
-    if(a.c===b.c){const x=a.x+a.w/2;return `M${x},${a.y+a.h} L${x},${b.y}`;}
-    const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,m=(x2-x1)/2;
-    return `M${x1},${y1} C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`;
-  };
-  const edges=E.map(([f,to,l,w])=>{const a=byId[f],b=byId[to];
-    const p=el('path',{d:path(a,b),class:'ae'+(l==='d'?' ld':l==='i'?' li':'')+(w?' wip':'')},gE);
-    return {f,to,l:l||'b',p};});
+  const defs=el('defs',{});
+  [['m0','am0'],['md','amd'],['mi','ami']].forEach(([id,c])=>{const m=el('marker',{id:'arch-'+id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',class:c},m);});
+  Object.keys(H).forEach(c=>{el('rect',{x:X[c]-6,y:34,width:WD[c]+12,height:478,rx:12,class:'lane'});const tx=el('text',{x:X[c],y:24,class:'ah'});tx.textContent=H[c];});
+  const gE=el('g',{}), gL=el('g',{}), gN=el('g',{});
+  // puertos: reparte las salidas y entradas a lo largo del lado del nodo
+  const outs={},ins={};
+  E.forEach((e,i)=>{(outs[e[0]]=outs[e[0]]||[]).push(i);(ins[e[1]]=ins[e[1]]||[]).push(i);});
+  const port=(list,i,n,key)=>{const L=list.filter(j=>byId[E[j][0]].c!==byId[E[j][1]].c).sort((p,q)=>byId[E[p][key]].y-byId[E[q][key]].y);const k=L.indexOf(i),m=L.length;return n.y+n.h/2+(m>1?(k-(m-1)/2)*Math.min(12,(n.h-20)/(m-1)):0);};
+  const R=7;
+  const route=(i)=>{const [f,to]=E[i],a=byId[f],b=byId[to];
+    if(a.c===b.c){const x=a.x+a.w/2;return {d:`M${x},${a.y+a.h} L${x},${b.y}`,lx:x+8,ly:(a.y+a.h+b.y)/2,anchor:'start'};}
+    const x1=a.x+a.w,y1=port(outs[f],i,a,1),x2=b.x,y2=port(ins[to],i,b,0);
+    const cx=(x1+x2)/2;
+    if(Math.abs(y2-y1)<2) return {d:`M${x1},${y1} L${x2},${y2}`,lx:cx,ly:y1-6,anchor:'middle'};
+    const s=y2>y1?1:-1,r=Math.min(R,Math.abs(y2-y1)/2);
+    return {d:`M${x1},${y1} L${cx-r},${y1} Q${cx},${y1} ${cx},${y1+s*r} L${cx},${y2-s*r} Q${cx},${y2} ${cx+r},${y2} L${x2},${y2}`,lx:cx,ly:(y1+y2)/2,anchor:'middle'};};
+  const edges=E.map(([f,to,l,w,lab],i)=>{const r=route(i);
+    const p=el('path',{d:r.d,class:'ae'+(l==='d'?' ld':l==='i'?' li':'')+(w?' wip':''),'marker-end':'url(#arch-'+(l==='d'?'md':l==='i'?'mi':'m0')+')'},gE);
+    let lb=null;
+    if(lab){lb=el('g',{class:'el'},gL);const tx=el('text',{x:r.lx,y:r.ly+4,'text-anchor':r.anchor},lb);tx.textContent=lab;
+      const bb=tx.getBBox?tx.getBBox():null;if(bb&&bb.width){const bg=el('rect',{x:bb.x-4,y:bb.y-1,width:bb.width+8,height:bb.height+2,rx:4},lb);lb.insertBefore(bg,tx);}}
+    return {f,to,l:l||'b',p,lb};});
   const nodes=N.map(n=>{
     const g=el('g',{class:'an k-'+n.k,tabindex:0,role:'button','aria-label':n.n+'. '+n.s},gN);
     el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:10},g);
@@ -1408,7 +1431,7 @@ document.getElementById('copy').addEventListener('click',function(){
     if(sel) on=reach(sel);
     else if(lane!=='all') on=new Set(N.filter(n=>n.l==='b'||n.l===lane).map(n=>n.id));
     nodes.forEach(n=>{n.g.classList.toggle('dim',!!on&&!on.has(n.id));n.g.classList.toggle('sel',n.id===sel);n.g.setAttribute('aria-pressed',n.id===sel);});
-    edges.forEach(e=>{const lit=on?(on.has(e.f)&&on.has(e.to)&&(lane==='all'||sel||e.l==='b'||e.l===lane)):true;e.p.classList.toggle('dim',!lit);});
+    edges.forEach(e=>{const lit=on?(on.has(e.f)&&on.has(e.to)&&(lane==='all'||sel||e.l==='b'||e.l===lane)):true;e.p.classList.toggle('dim',!lit);if(e.lb)e.lb.classList.toggle('dim',!lit);});
   }
   nodes.forEach(n=>{
     const pick=()=>{sel=sel===n.id?null:n.id;show(sel?n:null);paint();};
