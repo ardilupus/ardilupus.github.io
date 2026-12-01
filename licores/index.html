@@ -47,6 +47,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* top bar */
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px 10px;flex-wrap:wrap}
 .top .brand{font:500 .82rem/1 var(--f-body);letter-spacing:.34em;text-transform:uppercase;color:var(--tint);transition:color .6s}
+.sharetop{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sharetop .mini{background:none;border:0;padding:2px 4px;color:var(--tint);font:500 .72rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}
+.sharetop .pillbtn{border:1px solid var(--tint);background:none;color:var(--cream);border-radius:999px;padding:9px 16px;font:500 .78rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:640px){.sharetop{align-items:flex-start}}
 .top .sub{font:300 .82rem/1.3 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
 /* category tabs */
@@ -207,6 +211,7 @@ footer .law{font:500 .8rem/1.4 var(--f-body);letter-spacing:.08em;text-transform
   <div class="top">
     <span class="brand">Nueva carta</span>
     <span class="sub">Cotiza tus bebidas · Pedidos para esta Navidad</span>
+    <div class="sharetop"><button type="button" id="shstory" class="mini">Compartir en historias</button><button type="button" id="shlink" class="pillbtn">Compartir carta</button></div>
   </div>
 </div>
 <nav class="tabs" aria-label="Categorías"><div class="wrap"><div class="tabrow" role="tablist" id="tabs"></div></div></nav>
@@ -437,6 +442,45 @@ async function shareItem(k,btn){
   }finally{btn&&(btn.disabled=false);}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.sharebtn'); if(!b) return; e.preventDefault(); e.stopPropagation(); shareItem(b.dataset.k,b);},true);
+
+/* --- compartir la carta completa --- */
+async function storyCarta(){
+  const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
+  const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  try{await Promise.all(["64px Italiana","500 40px Jost","300 40px Jost","64px 'Pinyon Script'"].map(f=>document.fonts.load(f)));}catch(e){}
+  const tint=v('--tint')||'#f2b63d', cream='#f3ece0', muted='#a89c8a';
+  x.fillStyle=v('--ink')||'#0d0b08'; x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,900,40,W/2,900,820); g.addColorStop(0,v('--glow')||'rgba(242,160,40,.28)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.textAlign='center'; x.fillStyle=tint; x.font="500 34px Jost,sans-serif"; x.letterSpacing='12px'; x.fillText('NUEVA CARTA',W/2,190); x.letterSpacing='0px';
+  x.fillStyle=cream; x.font="110px Italiana,serif"; x.fillText('Cotiza tus',W/2,330); x.fillText('bebidas',W/2,450);
+  x.fillStyle=tint; x.font="96px 'Pinyon Script',cursive"; x.fillText(cur&&cur.xmas?'Navidad':(cur&&cur.c)||'',W/2,580);
+  const h=document.querySelector('#poster .hero-bottle img');
+  if(h){try{const im=await loadImg(h.getAttribute('src')); const bw=900,bh=820,s=Math.min(bw/im.width,bh/im.height),w=im.width*s,hh=im.height*s;
+    x.save(); x.fillStyle='rgba(0,0,0,.45)'; x.filter='blur(18px)'; x.beginPath(); x.ellipse(W/2,1470,w*.42,26,0,0,Math.PI*2); x.fill(); x.restore();
+    x.drawImage(im,(W-w)/2,1460-hh,w,hh);}catch(e){}}
+  x.fillStyle=cream; x.font="300 40px Jost,sans-serif"; x.fillText('Tequila · Whisky · Ron · Vinos · Anchetas',W/2,1580);
+  x.fillStyle=tint; x.font="500 44px Jost,sans-serif"; x.fillText('Pedidos para esta Navidad',W/2,1660);
+  x.fillStyle=cream; x.font="500 34px Jost,sans-serif"; x.fillText('Mira la carta y pide por WhatsApp',W/2,1790);
+  x.fillStyle=muted; x.font="300 30px Jost,sans-serif"; x.fillText(PAGE.replace(/^https?:\/\//,'').replace(/index\.html$/,''),W/2,1842);
+  return new Promise(ok=>c.toBlob(ok,'image/png'));
+}
+function shareDialog(u,name,text,url){
+  const d=document.createElement('div'); d.className='sharedlg';
+  d.innerHTML=`<div class="box" role="dialog" aria-label="Compartir">${u?`<img src="${u}" alt="Imagen para compartir">`:''}
+    <div class="acts">${u?`<a class="pri" href="${u}" download="${name}">Descargar imagen</a>`:''}<a ${u?'':'class="pri" '}href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" data-copy>Copiar enlace</button><button type="button" data-x>Cerrar</button></div>
+    <small>Desde el celular se abre directo el menú para compartir en WhatsApp, Instagram Historias y las demás apps.</small></div>`;
+  document.body.appendChild(d);
+  d.onclick=async e=>{ if(e.target===d||e.target.closest('[data-x]')){d.remove(); if(u) URL.revokeObjectURL(u);}
+    const cp=e.target.closest('[data-copy]'); if(cp){try{await navigator.clipboard.writeText(url);cp.textContent='Enlace copiado';}catch(err){cp.textContent=url;}} };
+}
+const CARTA_TXT='Mira esta carta de licores y anchetas para Navidad: ';
+$('#shlink').onclick=async()=>{const url=PAGE, text=CARTA_TXT+url;
+  if(navigator.share){try{await navigator.share({title:'Cotiza tus bebidas',text:CARTA_TXT,url});}catch(e){} return;}
+  shareDialog(null,'',text,url);};
+$('#shstory').onclick=async e=>{const b=e.currentTarget; b.disabled=true; const url=PAGE, text=CARTA_TXT+url;
+  try{const blob=await storyCarta(), file=new File([blob],'carta-licores.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});}catch(err){} return;}
+    shareDialog(URL.createObjectURL(blob),'carta-licores.png',text,url);}finally{b.disabled=false;}};
 
 function save(){try{localStorage.setItem('pedido',JSON.stringify(cart))}catch(e){} renderCart();}
 let tt;
