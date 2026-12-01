@@ -187,6 +187,17 @@ footer .law{font:500 .8rem/1.4 var(--f-body);letter-spacing:.08em;text-transform
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .drawer{grid-template-columns:0 1fr}
 }
+
+.sharebtn{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(10,8,6,.72);color:var(--cream);backdrop-filter:blur(4px)}
+.sharebtn svg{width:18px;height:18px}
+.sharebtn:hover{border-color:var(--tint);color:var(--tint)}
+.sharedlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(0,0,0,.72);padding:16px}
+.sharedlg .box{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:380px;width:100%;display:grid;gap:12px}
+.sharedlg img{width:100%;max-height:52vh;object-fit:contain;border-radius:10px}
+.sharedlg .acts{display:grid;gap:8px}
+.sharedlg .acts a,.sharedlg .acts button{display:block;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:11px 14px;color:var(--cream);background:none;font:500 .85rem/1 var(--f-body);letter-spacing:.08em}
+.sharedlg .acts .pri{background:var(--pill);color:var(--pill-ink);border-color:var(--pill)}
+.sharedlg small{color:var(--muted);font-size:.78rem;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
@@ -334,7 +345,7 @@ function card(G){
   const any=G.av.length>0;
   const st=any?'':G.vs.some(v=>v.e==='En camino')?'<span class="badge way">En camino</span>':'<span class="badge">Agotado</span>';
   const chips=G.vs.length>1?`<div class="sizes" role="group" aria-label="Presentación">${G.vs.map(v=>`<button class="size${v.k===i.k?' on':''}${v.p?'':' off'}" data-g="${esc(G.g)}" data-k="${esc(v.k)}" aria-pressed="${v.k===i.k}">${v.ml?fmtMl(v.ml):'—'}</button>`).join('')}</div>`:'';
-  return `<article class="card${any?'':' out'}" data-g="${esc(G.g)}">${st}
+  return `<article class="card${any?'':' out'}" data-g="${esc(G.g)}">${st}${i.p?`<button type="button" class="sharebtn" data-k="${i.k}" aria-label="Compartir ${esc(G.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:''}
    <div class="shot">${img?`<img loading="lazy" src="${img}" alt="${esc(G.n)}">`:BOTTLE}</div>
    <div class="info"><h3>${esc(G.n)}</h3>${chips}<div class="meta">${i.ml?fmtMl(i.ml):''}${i.v?' · '+String(i.v).replace('.',',')+'% vol':''}</div>
    ${G.d?`<details class="notes"><summary>Notas de cata</summary><p>${esc(G.d)}</p></details>`:''}
@@ -344,7 +355,7 @@ const fmtMl=ml=>ml>=1000?(ml/1000).toLocaleString('es-CO',{maximumFractionDigits
 function shelf(c,list){
   if(c.xmas){
     const ccard=x=>{const q=cart[x.k]||0, img=IMG(x.f);
-      return `<article class="card combo"><div class="shot${x.ov?' oval':''}">${img?(x.f2?`<button type="button" class="flip" data-a="${img}" data-b="${IMG(x.f2)}" aria-label="Ver la otra foto de ${esc(x.n)}"><img loading="lazy" src="${img}" alt="${esc(x.n)}"></button><small class="fliphint">Toca para ver las galletas</small>`:`<img loading="lazy" src="${img}" alt="${esc(x.n)}">`):'<span class="gift" aria-hidden="true">✦</span>'}</div>
+      return `<article class="card combo">${x.p?`<button type="button" class="sharebtn" data-k="${x.k}" aria-label="Compartir ${esc(x.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>`:''}<div class="shot${x.ov?' oval':''}">${img?(x.f2?`<button type="button" class="flip" data-a="${img}" data-b="${IMG(x.f2)}" aria-label="Ver la otra foto de ${esc(x.n)}"><img loading="lazy" src="${img}" alt="${esc(x.n)}"></button><small class="fliphint">Toca para ver las galletas</small>`:`<img loading="lazy" src="${img}" alt="${esc(x.n)}">`):'<span class="gift" aria-hidden="true">✦</span>'}</div>
       <div class="info"><h3>${esc(x.n)}</h3><div class="meta">Incluye:</div><ul class="inc">${x.inc.map(([t])=>`<li><span>${esc(t)}</span></li>`).join('')}</ul>
       ${x.d?`<p class="desc">${esc(x.d)}</p>`:''}
       <div class="buy">${x.p?`<span class="price">${cop(x.p)}</span><button class="add${q?' inc':''}" data-k="${x.k}">${q?'En pedido · '+q:'Agregar'}</button>`:`<span class="meta">${x.e==='En camino'?'Próximamente':'Agotado'}</span>`}</div></div></article>`;};
@@ -384,6 +395,49 @@ function show(){
   poster(cur,list); shelf(cur,list);
   const t=$('#t-'+cur.id); if(t) t.scrollIntoView({block:'nearest',inline:'center'});
 }
+
+/* --- compartir: imagen tipo historia 1080x1920 + menú de compartir del celular --- */
+const PAGE=location.href.split('#')[0];
+function loadImg(src){return new Promise((ok,no)=>{const im=new Image(); im.onload=()=>ok(im); im.onerror=no; im.src=src;});}
+function wrapText(x,t,maxW){const w=t.split(' '),L=[];let l='';w.forEach(p=>{const n=l?l+' '+p:p; if(x.measureText(n).width>maxW&&l){L.push(l);l=p;}else l=n;}); if(l)L.push(l); return L;}
+async function story(it){
+  const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
+  const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  try{await Promise.all(["64px Italiana","500 40px Jost","300 40px Jost","64px 'Pinyon Script'"].map(f=>document.fonts.load(f)));}catch(e){}
+  x.fillStyle=v('--ink')||'#0d0b08'; x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,820,40,W/2,820,760); g.addColorStop(0,v('--glow')||'rgba(242,160,40,.28)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  const tint=v('--tint')||'#f2b63d', cream='#f3ece0', muted='#a89c8a';
+  x.textAlign='center'; x.fillStyle=tint; x.font="500 30px Jost,sans-serif"; x.letterSpacing='10px'; x.fillText('NUEVA CARTA',W/2,150); x.letterSpacing='0px';
+  x.font="84px 'Pinyon Script',cursive"; x.fillText(it.combo?'Navidad':(it.c||''),W/2,270);
+  if(it.f){try{const im=await loadImg(IMG(it.f)); const bw=860,bh=900,s=Math.min(bw/im.width,bh/im.height),w=im.width*s,h=im.height*s,y0=1260-h;
+    x.save(); x.fillStyle='rgba(0,0,0,.45)'; x.filter='blur(18px)'; x.beginPath(); x.ellipse(W/2,1268,w*.42,26,0,0,Math.PI*2); x.fill(); x.restore();
+    x.drawImage(im,(W-w)/2,y0,w,h);}catch(e){}}
+  x.fillStyle=cream; x.font="76px Italiana,serif"; const L=wrapText(x,it.n,900).slice(0,3); L.forEach((l,i)=>x.fillText(l,W/2,1390+i*86));
+  let y=1390+L.length*86+20; x.font="300 40px Jost,sans-serif"; x.fillStyle=muted;
+  const meta=[it.ml?fmtMl(it.ml):'',it.v?String(it.v).replace('.',',')+'% vol':''].filter(Boolean).join(' · '); if(meta){x.fillText(meta,W/2,y); y+=80;}
+  x.fillStyle=tint; x.font="500 72px Jost,sans-serif"; x.fillText(cop(it.p),W/2,y+20);
+  x.fillStyle=cream; x.font="500 34px Jost,sans-serif"; x.fillText('Pídelo por WhatsApp',W/2,1790);
+  x.fillStyle=muted; x.font="300 30px Jost,sans-serif"; x.fillText(PAGE.replace(/^https?:\/\//,'').replace(/index\.html$/,''),W/2,1842);
+  return new Promise(ok=>c.toBlob(ok,'image/png'));
+}
+async function shareItem(k,btn){
+  const it=byKey[k]; if(!it) return; btn&&(btn.disabled=true);
+  const url=PAGE+'#'+(cur&&cur.id||''), text=`${it.n}${it.ml?' '+fmtMl(it.ml):''} · ${cop(it.p)}\nPídelo aquí: ${url}`;
+  try{
+    const blob=await story(it), name=it.n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.png';
+    const file=new File([blob],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text,title:it.n});}catch(e){} return;}
+    const u=URL.createObjectURL(blob), d=document.createElement('div'); d.className='sharedlg';
+    d.innerHTML=`<div class="box" role="dialog" aria-label="Compartir ${esc(it.n)}"><img src="${u}" alt="Imagen para compartir de ${esc(it.n)}">
+      <div class="acts"><a class="pri" href="${u}" download="${name}">Descargar imagen</a><a href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" data-copy>Copiar enlace</button><button type="button" data-x>Cerrar</button></div>
+      <small>Desde el celular, el botón abre directo WhatsApp, Instagram Historias y las demás apps.</small></div>`;
+    document.body.appendChild(d);
+    d.onclick=async e=>{ if(e.target===d||e.target.closest('[data-x]')){d.remove();URL.revokeObjectURL(u);}
+      const cp=e.target.closest('[data-copy]'); if(cp){try{await navigator.clipboard.writeText(url);cp.textContent='Enlace copiado';}catch(err){cp.textContent=url;}} };
+  }finally{btn&&(btn.disabled=false);}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.sharebtn'); if(!b) return; e.preventDefault(); e.stopPropagation(); shareItem(b.dataset.k,b);},true);
+
 function save(){try{localStorage.setItem('pedido',JSON.stringify(cart))}catch(e){} renderCart();}
 let tt;
 function add(k){cart[k]=(cart[k]||0)+1; save();
@@ -396,6 +450,8 @@ function renderCart(){
   $('#lines').innerHTML=ks.length?ks.map(k=>{const i=byKey[k];const img=IMG(i.f);return `<div class="line">${img?`<img src="${img}" alt="">`:'<span></span>'}<div class="t">${esc(i.n)}<small>${i.ml?fmtMl(i.ml)+' · ':''}${cop(i.p)}</small></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p class="empty">Tu pedido está vacío.</p>';
   const msg='Hola, quiero cotizar este pedido:\n'+ks.map(k=>`• ${cart[k]} x ${byKey[k].n}${byKey[k].ml?' '+byKey[k].ml+' ml':''} (${cop(byKey[k].p)} c/u)`).join('\n')+`\nTotal estimado: ${cop(tot)}`;
   $('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  const gen=ks.length?msg:'Hola, me gustaría cotizar algún licor.';
+  document.querySelectorAll('a.wabtn').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(gen));
 }
 $('#lines').onclick=e=>{const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k; cart[k]=Math.max(0,(cart[k]||0)+ +b.dataset.d); if(!cart[k]) delete cart[k]; save(); if(!Object.keys(cart).length) $('#drawer').hidden=true; if(window._draw) window._draw();};
 $('#cartbtn').onclick=()=>{$('#drawer').hidden=false;};
