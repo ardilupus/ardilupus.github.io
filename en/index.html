@@ -930,7 +930,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
       </div>
     </div>
     <div class="links">
-      <button class="btn pri" id="copy" type="button">Copy email</button>
+      <button class="btn pri" id="copy" type="button">Email</button>
       <a class="btn" href="https://ardilupus.github.io/cv/Andres_Ardila_CV_ES.pdf" target="_blank" rel="noopener">CV (Spanish)</a>
       <a class="btn" href="https://ardilupus.github.io/cv/Andres_Ardila_Resume_EN.pdf" target="_blank" rel="noopener">Resume (English)</a>
       <a class="btn" href="https://wa.me/573017685097" target="_blank" rel="noopener">WhatsApp</a>
@@ -1607,7 +1607,7 @@ const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden
 
 document.getElementById('copy').addEventListener('click',function(){
   const b=this; const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Email selected'};
-  try{navigator.clipboard.writeText('ardilupus@gmail.com').then(()=>{b.textContent='Email copied';setTimeout(()=>b.textContent='Copy email',2000)},sel)}catch(e){sel()}
+  try{navigator.clipboard.writeText('ardilupus@gmail.com').then(()=>{b.textContent='Email copied';setTimeout(()=>b.textContent='Email',2000)},sel)}catch(e){sel()}
 });
 })();
 // ===== Mapa de arquitectura del agente (interactivo) =====
