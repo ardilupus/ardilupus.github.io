@@ -127,7 +127,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* christmas window */
 .xmas-empty{display:grid;justify-items:center;gap:14px;text-align:center;padding:30px 16px 70px;border-top:1px solid var(--line)}
 .xmas-empty p{max-width:34em;margin:0;color:#e6d6c2;font-weight:300}
-.combo .shot{align-items:center}
+.combo .shot{align-items:flex-end;height:250px}
+.poster.xmas{grid-template-columns:1fr minmax(0,600px) 1fr}
+.poster.xmas .hero-bottle{height:clamp(200px,30vw,320px)}
 .combo .gift{font:400 4.5rem/1 var(--f-script);color:var(--tint);opacity:.85}
 .combo .inc li{display:flex;justify-content:space-between;gap:8px}
 .combo .bulk{margin:4px 0 0;font-size:.86rem;color:#cdbda8}.combo .bulk b{color:var(--tint);font-weight:600}
@@ -175,6 +177,8 @@ footer .law{font:500 .8rem/1.4 var(--f-body);letter-spacing:.08em;text-transform
   .hero-bottle{grid-column:1/-1;grid-row:2}
   .side.l{grid-row:3}.side.r{grid-row:3}
   .shot{height:170px}
+  .poster.xmas{grid-template-columns:1fr 1fr}
+  .combo .shot{height:200px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .drawer{grid-template-columns:0 1fr}
 }
@@ -253,8 +257,8 @@ const hk=str=>{let h=5381;for(const ch of str)h=((h<<5)+h+ch.charCodeAt(0))|0;re
 /* Combos navideños. El precio, el estado y la foto salen de la hoja (Catálogo, categoría "Combos y promos navideñas");
    aquí solo va el contenido de cada combo y un precio de respaldo por si la hoja no carga. */
 const COMBOS=[
- {n:'Ancheta navideña',p:45000,f:null,inc:[['Vino tinto Gato Negro 375 ml',26000],['Duraznos en almíbar',5000],['Caja de galletas',10000]],d:'Lista para regalar, empacada y con moño.'},
- {n:'Matrimonio',p:32000,f:null,inc:[['Vino tinto',17000],['Caja de galletas',10000]],d:'La pareja clásica: vino y galletas para compartir.'}
+ {n:'Ancheta navideña',p:45000,f:'ancheta-navidena.webp',inc:[['Vino tinto Gato Negro 375 ml',26000],['Duraznos en almíbar',5000],['Caja de galletas',10000]],d:'Lista para regalar, empacada y con moño.'},
+ {n:'Matrimonio',p:32000,f:'matrimonio.webp',inc:[['Vino tinto',17000],['Caja de galletas',10000]],d:'La pareja clásica: vino y galletas para compartir.'}
 ];
 COMBOS.forEach(x=>{x.c='Combos y promos navideñas'; x.ml=null; x.e='Disponible'; x.combo=1;});
 function index(){byKey={}; DATA.items.concat(COMBOS).forEach(it=>{it.k=hk(it.c+'|'+it.n+'|'+it.ml); byKey[it.k]=it;});}
@@ -292,6 +296,7 @@ function theme(c){
   r.setProperty('--tint-soft',c.g.replace(/[\d.]+\)$/,'.14)'));
 }
 function poster(c,list){
+  $('#poster').classList.toggle('xmas',!!c.xmas);
   const avail=list.filter(i=>i.p);
   const pref=HERO[c.id], R=i=>(FRES[i.f]||300)+(i.p||0)/1e7;
   const hero=c.xmas?null:((pref&&avail.find(i=>i.f&&i.n.toLowerCase()===pref.toLowerCase()))||[...avail].filter(i=>i.f).sort((a,b)=>R(b)-R(a))[0]||list.find(i=>i.f));
@@ -299,7 +304,7 @@ function poster(c,list){
   $('#poster').innerHTML=`
    <div class="ptitle"><span class="script">${c.s}</span><h1>${c.xmas?'Navidad':esc(c.c)}</h1></div>
    <div class="side l">${c.xmas?'<span>Combos</span><span>y anchetas</span>':`<span>Selección</span><b>${new Set(list.map(i=>i.n)).size} referencias</b>`}</div>
-   <div class="hero-bottle"><div class="smoke"><i></i><i></i><i></i></div>${hero?`<img src="${IMGH(hero.f)}" alt="${esc(hero.n)}">`:`<span style="font:400 6rem/1 var(--f-script);color:var(--tint);position:relative;z-index:2;align-self:center">✦</span>`}<div class="plinth"></div></div>
+   <div class="hero-bottle"><div class="smoke"><i></i><i></i><i></i></div>${c.xmas?`<img src="${IMG('anchetas-navidad.webp')}" alt="Anchetas y matrimonios navideños">`:hero?`<img src="${IMGH(hero.f)}" alt="${esc(hero.n)}">`:`<span style="font:400 6rem/1 var(--f-script);color:var(--tint);position:relative;z-index:2;align-self:center">✦</span>`}<div class="plinth"></div></div>
    <div class="side r">${c.xmas?`<span>Desde</span><b>${cop(Math.min(...COMBOS.filter(x=>x.p).map(x=>x.p).concat([9e9])))}</b>`:(min?`<span>Desde</span><b>${cop(min)}</b>`:'<span>Por</span><b>confirmar</b>')}</div>
    <div class="pfoot">${c.xmas?'<button class="pill" id="go">Ver anchetas</button>':'<button class="pill" id="go">Ver la carta</button>'}<small>${hero?esc(hero.n)+' · '+(hero.ml||'')+' ml':'Pedidos bajo encargo por WhatsApp'}</small></div>`;
   const g=$('#go'); if(g) g.onclick=()=>$('#shelf').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
