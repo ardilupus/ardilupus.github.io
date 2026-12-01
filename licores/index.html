@@ -129,6 +129,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .xmas-empty p{max-width:34em;margin:0;color:#e6d6c2;font-weight:300}
 .combo .shot{align-items:flex-end;height:250px}
 .poster.xmas{grid-template-columns:1fr minmax(0,600px) 1fr}
+.combo .shot.oval{position:relative;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-bottom:6px}
+.combo .shot.oval img{filter:none}
+.flip{background:none;border:0;padding:0;cursor:pointer;height:calc(100% - 20px);display:flex;justify-content:center}
+.flip img{height:100%;width:auto;max-width:100%;object-fit:contain;transition:opacity .25s}
+.fliphint{font-size:.72rem;letter-spacing:.06em;color:#cdbda8}
 .poster.xmas .hero-bottle{height:clamp(200px,30vw,320px)}
 .combo .gift{font:400 4.5rem/1 var(--f-script);color:var(--tint);opacity:.85}
 .combo .inc li{display:flex;justify-content:space-between;gap:8px}
@@ -258,7 +263,7 @@ const hk=str=>{let h=5381;for(const ch of str)h=((h<<5)+h+ch.charCodeAt(0))|0;re
    aquí solo va el contenido de cada combo y un precio de respaldo por si la hoja no carga. */
 const COMBOS=[
  {n:'Ancheta navideña',p:45000,f:'ancheta-navidena.webp',inc:[['Vino tinto Gato Negro 375 ml',26000],['Duraznos en almíbar',5000],['Caja de galletas',10000]],d:'Lista para regalar, empacada y con moño.'},
- {n:'Matrimonio',p:32000,f:'matrimonio.webp',inc:[['Vino tinto',17000],['Caja de galletas',10000]],d:'La pareja clásica: vino y galletas para compartir.'}
+ {n:'Matrimonio',p:32000,f:'matrimonio.webp',f2:'matrimonio-galletas.webp',ov:1,inc:[['Vino tinto',17000],['Caja de galletas',10000]],d:'La pareja clásica: vino y galletas para compartir.'}
 ];
 COMBOS.forEach(x=>{x.c='Combos y promos navideñas'; x.ml=null; x.e='Disponible'; x.combo=1;});
 function index(){byKey={}; DATA.items.concat(COMBOS).forEach(it=>{it.k=hk(it.c+'|'+it.n+'|'+it.ml); byKey[it.k]=it;});}
@@ -339,7 +344,7 @@ const fmtMl=ml=>ml>=1000?(ml/1000).toLocaleString('es-CO',{maximumFractionDigits
 function shelf(c,list){
   if(c.xmas){
     const ccard=x=>{const q=cart[x.k]||0, img=IMG(x.f);
-      return `<article class="card combo"><div class="shot">${img?`<img loading="lazy" src="${img}" alt="${esc(x.n)}">`:'<span class="gift" aria-hidden="true">✦</span>'}</div>
+      return `<article class="card combo"><div class="shot${x.ov?' oval':''}">${img?(x.f2?`<button type="button" class="flip" data-a="${img}" data-b="${IMG(x.f2)}" aria-label="Ver la otra foto de ${esc(x.n)}"><img loading="lazy" src="${img}" alt="${esc(x.n)}"></button><small class="fliphint">Toca para ver las galletas</small>`:`<img loading="lazy" src="${img}" alt="${esc(x.n)}">`):'<span class="gift" aria-hidden="true">✦</span>'}</div>
       <div class="info"><h3>${esc(x.n)}</h3><div class="meta">Incluye:</div><ul class="inc">${x.inc.map(([t,v])=>`<li><span>${esc(t)}</span><span>${cop(v)}</span></li>`).join('')}</ul>
       ${x.d?`<p class="desc">${esc(x.d)}</p>`:''}
       ${x.p?`<p class="bulk"><b>Descuentos desde 10 unidades</b></p>`:''}
@@ -350,7 +355,8 @@ function shelf(c,list){
       <div class="buy"><span class="price">A tu medida</span><a class="add" href="${wa}" target="_blank" rel="noopener">Cotizar</a></div></div></article>`;};
     $('#shelf').innerHTML=`<div class="shelfhead"><h2>Anchetas y combos</h2></div><div class="grid" id="grid"></div>`;
     window._draw=draw; draw();
-    $('#grid').onclick=e=>{const b=e.target.closest('button.add'); if(!b) return; add(b.dataset.k); b.classList.add('inc'); b.textContent='En pedido · '+cart[b.dataset.k];};
+    $('#grid').onclick=e=>{const fl=e.target.closest('button.flip'); if(fl){const im=fl.querySelector('img'), b2=im.getAttribute('src')===fl.dataset.a; im.src=b2?fl.dataset.b:fl.dataset.a; fl.nextElementSibling.textContent=b2?'Toca para ver el vino':'Toca para ver las galletas'; return;}
+      const b=e.target.closest('button.add'); if(!b) return; add(b.dataset.k); b.classList.add('inc'); b.textContent='En pedido · '+cart[b.dataset.k];};
     return;
   }
   const GS=groups(list);
