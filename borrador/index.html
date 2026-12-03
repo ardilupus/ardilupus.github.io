@@ -329,7 +329,7 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
 
 /* ===== BORRADOR: fondo morado metalizado + bordes con luz ===== */
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-:root{--mint:#5ff2c9;--mint2:#a5f3fc;--morado:#7c3aed;--lila:#c084fc;--rosa:#f0abfc;--rosa2:#db2777;--amb-a:.10;--amb-b:.09;--glass:rgba(255,255,255,.72)}
+:root{--mint:#5ff2c9;--mint2:#a5f3fc;--morado:#7c3aed;--purpura:#6d28d9;--purpura2:#a855f7;--rosa3:#ec4899;--lila:#c084fc;--rosa:#f0abfc;--rosa2:#db2777;--amb-a:.10;--amb-b:.09;--glass:rgba(255,255,255,.72)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1f;--surface:#171330;--rule:#2d2752;--amb-a:.22;--amb-b:.17;--glass:rgba(24,19,48,.62)}}
 :root[data-theme="dark"]{--bg:#0f0c1f;--surface:#171330;--rule:#2d2752;--amb-a:.22;--amb-b:.17;--glass:rgba(24,19,48,.62)}
 /* fondo: morado oscuro a la izquierda (texto) y luces morado / lila / rosa metalizado a la derecha (gráficas) */
@@ -341,22 +341,22 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    radial-gradient(40vw 40vh at 70% 50%, rgb(192 132 252 / calc(var(--amb-b) * .8)), transparent 65%),
    radial-gradient(35vw 35vh at 78% 95%, rgb(219 39 119 / calc(var(--amb-b) * .35)), transparent 60%),
    linear-gradient(115deg, transparent 52%, rgb(255 255 255 / .035) 62%, transparent 70%, rgb(255 255 255 / .025) 80%, transparent 88%)}
-.inst{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid transparent;
-  background-image:linear-gradient(var(--glass),var(--glass)),linear-gradient(135deg,rgb(124 58 237 / .6),rgb(192 132 252 / .4) 45%,rgb(240 171 252 / .55));
-  background-origin:border-box;background-clip:padding-box,border-box}
+/* gráficas y mapas: mismos colores que la página oficial (fondo mate, sin brillo rosa) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.inst,.arch){--bg:#10121c;--surface:#181b29;--rule:#2c3044}}
+:root[data-theme="dark"] :is(.inst,.arch){--bg:#10121c;--surface:#181b29;--rule:#2c3044}
+.inst,.arch{position:relative;z-index:0}
 /* luz que recorre el borde: gira cada 4 s y se acelera a 1,6 s al pasar el mouse */
 @keyframes giro{to{--ang:360deg}}
 .hero .links .btn,.contact .links .btn{border:1.5px solid transparent;
   background:linear-gradient(var(--surface),var(--surface)) padding-box,
-   conic-gradient(from var(--ang),transparent 0deg,var(--lila) 30deg,var(--rosa) 55deg,transparent 100deg,transparent 140deg,var(--lila) 175deg,var(--rosa) 200deg,transparent 250deg,transparent 300deg,var(--lila) 330deg,var(--rosa) 355deg,transparent 360deg) border-box;
+   conic-gradient(from var(--ang),transparent 0deg,var(--purpura) 20deg,var(--purpura2) 55deg,var(--purpura) 85deg,transparent 110deg,transparent 145deg,var(--rosa3) 165deg,var(--rosa) 195deg,var(--rosa3) 225deg,transparent 250deg,transparent 360deg) border-box;
   animation:giro 4s linear infinite;transition:color .2s,box-shadow .3s}
-.hero .links .btn:hover,.contact .links .btn:hover{animation-duration:1.6s;color:var(--rosa);box-shadow:0 0 18px -6px var(--rosa)}
+.hero .links .btn:hover,.contact .links .btn:hover{animation-duration:1.6s;color:var(--rosa);box-shadow:0 0 18px -6px var(--purpura2),0 0 22px -8px var(--rosa)}
 .hero .links .btn.pri,.contact .links .btn.pri{color:var(--ink)}
 /* foto con anillo de luz */
 .hero img{border:3px solid transparent!important;
-  background:conic-gradient(from var(--ang),transparent,var(--lila) 22%,var(--rosa) 34%,transparent 46%,var(--lila) 62%,var(--rosa) 74%,transparent 86%) border-box!important;
-  animation:giro 10s linear infinite;box-shadow:0 0 34px -8px rgb(240 171 252 / .55)}
+  background:conic-gradient(from var(--ang),transparent,var(--purpura) 8%,var(--purpura2) 22%,var(--purpura) 34%,transparent 46%,var(--rosa3) 58%,var(--rosa) 72%,var(--rosa3) 84%,transparent 94%) border-box!important;
+  animation:giro 10s linear infinite;box-shadow:-10px 0 34px -10px rgb(124 58 237 / .7),10px 0 34px -10px rgb(240 171 252 / .55)}
 @media (prefers-reduced-motion:reduce){.hero img,.hero .links .btn,.contact .links .btn{animation:none}}
 .draftbar{position:sticky;top:0;z-index:50;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px 16px;text-align:center;font:600 .78rem/1.3 var(--mono);letter-spacing:.08em;color:#0f0c1f;background:linear-gradient(90deg,var(--mint),var(--lila),var(--rosa))}
 </style>
