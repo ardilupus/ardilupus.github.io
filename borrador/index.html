@@ -1769,9 +1769,11 @@ document.getElementById('copy').addEventListener('click',function(){
 
 <script data-goatcounter="https://ardilupus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-/* BORRADOR: fondo que se desliza al bajar. Por defecto mármol 2; probar otros con ?fondo=1, 2, 3 (mármol) o 4 (red) */
+/* BORRADOR: fondo que se desliza al bajar. Por defecto mármol 2; probar otros con ?fondo=1, 2, 3 (mármol) o 4 (red) y desenfoque con &blur=5, 10, 20 o 30 */
 (function(){var F=['marmol1','marmol2','marmol3','red1'],n=parseInt(new URLSearchParams(location.search).get('fondo')||'2',10);
 var k=F[(n>=1&&n<=4?n:2)-1],box=document.getElementById('fondo'),i=box.firstChild;i.style.backgroundImage="url(img/"+"fondo_"+k+".webp)";
+var B={'5':[2,1.1],'10':[4,1.25],'20':[8,1.45],'30':[12,1.7]}[new URLSearchParams(location.search).get('blur')];
+if(B)i.style.filter='blur('+B[0]+'px) brightness('+B[1]+')';
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,t=0;
 function go(){t=0;var max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;i.style.transform='translate3d(0,'+(-p*(i.offsetHeight-innerHeight))+'px,0)'}
 if(!rm){addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(go)},{passive:true});addEventListener('resize',go)}go();
