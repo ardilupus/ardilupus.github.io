@@ -369,8 +369,28 @@ body #fondo{display:block}
 #fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none;background:#000}
 #fondo i{position:absolute;top:0;right:0;height:max(225vw,260vh);aspect-ratio:1920/4320;background:url(img/fondo_marmol3.webp) center/100% 100% no-repeat;filter:blur(4px) brightness(1.25);will-change:transform}
 @media (max-width:700px){#fondo{opacity:.55}}
+/* ===== BORRADOR: paneles de gráficas estilo "Resultado" (negro cálido + filo dorado) con efecto vidrio ===== */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) :is(.inst,.arch){--bg:#0d0b07;--surface:rgb(255 236 190 / .035);--rule:rgb(212 175 55 / .22);
+  border:1px solid rgb(212 175 55 / .3);overflow:hidden;-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf);background:var(--vb);box-shadow:var(--vs,none)}
+:root:not([data-theme="light"]) :is(.inst,.arch)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:var(--vsheen,none)}
+/* 1 · Vidrio ahumado */
+:root[data-vidrio="1"]{--vb:linear-gradient(180deg,rgb(23 18 10 / .62),rgb(13 11 7 / .72));--vf:blur(14px)}
+/* 2 · Cristal claro */
+:root[data-vidrio="2"]{--vb:linear-gradient(160deg,rgb(255 245 220 / .07),rgb(255 245 220 / .02) 60%);--vf:blur(8px) saturate(140%);--vs:inset 0 1px 0 rgb(255 245 220 / .18)}
+/* 3 · Vidrio esmerilado oro */
+:root[data-vidrio="3"]{--vb:linear-gradient(180deg,rgb(60 44 14 / .42),rgb(14 11 6 / .66));--vf:blur(22px) saturate(120%);--vs:inset 0 1px 0 rgb(255 236 180 / .22),0 18px 40px -20px rgb(0 0 0 / .8)}
+/* 4 · Cristal biselado con reflejo */
+:root[data-vidrio="4"]{--vb:linear-gradient(180deg,rgb(18 14 8 / .38),rgb(8 7 5 / .5));--vf:blur(6px);--vs:inset 0 0 0 1px rgb(255 240 200 / .06),inset 0 1px 0 rgb(255 240 200 / .25);
+  --vsheen:linear-gradient(115deg,rgb(255 245 215 / .10) 0%,rgb(255 245 215 / .02) 28%,transparent 42%,transparent 70%,rgb(212 175 55 / .06) 100%)}
+/* 5 · Obsidiana pulida */
+:root[data-vidrio="5"]{--vb:linear-gradient(180deg,rgb(8 7 5 / .82),rgb(4 3 2 / .9));--vf:blur(30px);--vs:inset 0 1px 0 rgb(255 236 180 / .16),0 24px 50px -24px rgb(0 0 0 / .9);
+  --vsheen:radial-gradient(120% 60% at 0% 0%,rgb(255 240 200 / .07),transparent 55%)}
+}
 .draftbar{position:sticky;top:0;z-index:50;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px 16px;text-align:center;font:600 .78rem/1.3 var(--mono);letter-spacing:.08em;color:#0f0c1f;background:linear-gradient(90deg,var(--mint),var(--lila),var(--rosa))}
 </style>
+<script>/* BORRADOR: probar el vidrio de los paneles con ?vidrio=1 a 5 */
+(function(){var v=new URLSearchParams(location.search).get('vidrio');document.documentElement.setAttribute('data-vidrio',/^[1-5]$/.test(v)?v:'1');})();</script>
 </head>
 <body>
 <div id="fondo" aria-hidden="true"><i></i></div>
