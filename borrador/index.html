@@ -367,7 +367,7 @@ body{position:relative;isolation:isolate}
 body #fondo{display:block}
 }
 #fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none;background:#000}
-#fondo i{position:absolute;top:0;right:0;height:max(225vw,260vh);aspect-ratio:1920/4320;background:center/100% 100% no-repeat;will-change:transform}
+#fondo i{position:absolute;top:0;right:0;height:max(225vw,260vh);aspect-ratio:1920/4320;background:url(img/fondo_marmol3.webp) center/100% 100% no-repeat;filter:blur(4px) brightness(1.25);will-change:transform}
 @media (max-width:700px){#fondo{opacity:.55}}
 .draftbar{position:sticky;top:0;z-index:50;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px 16px;text-align:center;font:600 .78rem/1.3 var(--mono);letter-spacing:.08em;color:#0f0c1f;background:linear-gradient(90deg,var(--mint),var(--lila),var(--rosa))}
 </style>
@@ -1769,15 +1769,10 @@ document.getElementById('copy').addEventListener('click',function(){
 
 <script data-goatcounter="https://ardilupus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-/* BORRADOR: fondo que se desliza al bajar. Por defecto mármol 2; probar otros con ?fondo=1, 2, 3 (mármol) o 4 (red) y desenfoque con &blur=5, 10, 20 o 30 */
-(function(){var F=['marmol1','marmol2','marmol3','red1'],n=parseInt(new URLSearchParams(location.search).get('fondo')||'2',10);
-var k=F[(n>=1&&n<=4?n:2)-1],box=document.getElementById('fondo'),i=box.firstChild;i.style.backgroundImage="url(img/"+"fondo_"+k+".webp)";
-var B={'5':[2,1.1],'10':[4,1.25],'20':[8,1.45],'30':[12,1.7]}[new URLSearchParams(location.search).get('blur')];
-if(B)i.style.filter='blur('+B[0]+'px) brightness('+B[1]+')';
-var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,t=0;
+/* fondo: mármol de vetas finas en oro (desenfoque 10 %) que se desliza al bajar */
+(function(){var i=document.querySelector('#fondo i');if(!i)return;var t=0;
 function go(){t=0;var max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;i.style.transform='translate3d(0,'+(-p*(i.offsetHeight-innerHeight))+'px,0)'}
-if(!rm){addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(go)},{passive:true});addEventListener('resize',go)}go();
-})();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(go)},{passive:true});addEventListener('resize',go)}go();})();
 </script>
 </body>
 </html>
