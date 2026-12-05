@@ -361,35 +361,34 @@ body{position:relative;isolation:isolate}
 :root:not([data-theme="light"]) :is(.stat,.profile,.btn,nav.top .lang a:not([aria-current])){border-color:rgb(212 175 55 / .32)}
 :root:not([data-theme="light"]) .value{border:1px solid rgb(212 175 55 / .28);background:linear-gradient(180deg,#17120a,#0d0b07)}
 :root:not([data-theme="light"]) .pills span{border:1px solid rgb(212 175 55 / .25)}
-/* fondo: universo de mármol/red de oro que se desliza al bajar */
-body #fondo{display:block}
 }
-#fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none;background:#000}
-#fondo i{position:absolute;top:0;right:0;height:max(225vw,260vh);aspect-ratio:1920/4320;background:url(img/fondo_marmol3.webp) center/100% 100% no-repeat;filter:blur(4px) brightness(1.25);will-change:transform}
-@media (max-width:700px){#fondo{opacity:.55}}
 /* ===== BORRADOR: paneles de gráficas estilo "Resultado" (negro cálido + filo dorado) con efecto vidrio ===== */
 @media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]) :is(.inst,.arch){--bg:#0d0b07;--surface:rgb(255 236 190 / .035);--rule:rgb(212 175 55 / .22);
+:root:not([data-theme="light"]) :is(.inst,.arch,.case .wide){--bg:#0d0b07;--surface:rgb(255 236 190 / .035);--rule:rgb(212 175 55 / .22);
   border:1px solid rgb(212 175 55 / .3);overflow:hidden;-webkit-backdrop-filter:var(--vf);backdrop-filter:var(--vf);background:var(--vb);box-shadow:var(--vs,none)}
-:root:not([data-theme="light"]) :is(.inst,.arch)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:var(--vsheen,none)}
+:root:not([data-theme="light"]) :is(.inst,.arch,.case .wide)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:var(--vsheen,none)}
 /* vidrio: cristal biselado con reflejo */
 :root:not([data-theme="light"]){--vb:linear-gradient(180deg,rgb(18 14 8 / .38),rgb(8 7 5 / .5));--vf:blur(6px);--vs:inset 0 0 0 1px rgb(255 240 200 / .06),inset 0 1px 0 rgb(255 240 200 / .25);
   --vsheen:linear-gradient(115deg,rgb(255 245 215 / .10) 0%,rgb(255 245 215 / .02) 28%,transparent 42%,transparent 70%,rgb(212 175 55 / .06) 100%)}
 }
-/* ===== BORRADOR: gráficas sin morado (blanco u oro) ===== */
+/* ===== BORRADOR: color de cada gráfica (blanco u oro), fondo negro total ===== */
 @media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .case .wide{position:relative;z-index:0}
 :root:not([data-theme="light"]) :is(#signal,#dsc,#tlexp,#graph,#tledu){--surface:#0d0b07;--rule:rgb(212 175 55 / .22)}
-:root[data-graf="blanco"] :is(.inst,.arch,#signal,#dsc,#tlexp,#graph,#tledu,.legend){--accent:#f4f1ea;--accent-soft:rgb(255 255 255 / .10);--s4:#a9a39a}
-:root[data-graf="oro"] :is(.inst,.arch,#signal,#dsc,#tlexp,#graph,#tledu,.legend){--accent:#e2b84a;--accent-soft:rgb(212 175 55 / .16);--s3:#f4f1ea;--s4:#b08d57}
-:root[data-fondo="negro"] #fondo{display:none!important}
+:root:not([data-theme="light"]) .c-blanco{--accent:#ffffff;--accent-soft:rgb(255 255 255 / .12);--s4:#a9a39a}
+:root:not([data-theme="light"]) .c-oro{--accent:#e2b84a;--accent-soft:rgb(212 175 55 / .16);--s3:#ffffff;--s4:#b08d57}
+/* ranking: arriba (nombres) en blanco, abajo en oro */
+:root:not([data-theme="light"]) #tfm{--accent:#ffffff;--accent-soft:rgb(255 255 255 / .12)}
+:root:not([data-theme="light"]) #signal{--accent:#e2b84a}
+/* experiencia y formación: oro + blanco (sin azul) */
+:root:not([data-theme="light"]) :is(.tlwrap,.eduwrap){--accent:#e2b84a;--s2:#ffffff}
+/* grafo: proyectos en blanco, rama de IA en oro, automatización plata */
+:root:not([data-theme="light"]) .graphwrap{--accent:#ffffff;--s3:#cfcac0;--s4:#e2b84a}
 }
 .draftbar{position:sticky;top:0;z-index:50;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px 16px;text-align:center;font:600 .78rem/1.3 var(--mono);letter-spacing:.08em;color:#0f0c1f;background:linear-gradient(90deg,var(--mint),var(--lila),var(--rosa))}
 </style>
-<script>/* BORRADOR: probar gráficas con ?graf=blanco u oro, y fondo con &fondo=negro */
-(function(){var q=new URLSearchParams(location.search),g=q.get('graf'),r=document.documentElement;r.setAttribute('data-graf',g==='oro'?'oro':'blanco');if(q.get('fondo')==='negro')r.setAttribute('data-fondo','negro');})();</script>
 </head>
 <body>
-<div id="fondo" aria-hidden="true"><i></i></div>
 <div class="draftbar">BORRADOR · vista previa, no es la página publicada</div>
 
 
@@ -467,7 +466,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Resultado:</b> optimización del rendimiento del cultivo en 85%.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-blanco">
       <h3>Conductividad eléctrica diaria de una válvula (mS/cm) <span class="tagd">simulado</span></h3>
       <p class="sub">Mueva el umbral y arrastre en la franja de abajo para elegir el periodo</p>
       <svg id="ce" class="chart" viewBox="0 0 560 300" role="img" aria-label="Conductividad diaria con selector de periodo"></svg>
@@ -497,7 +496,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Resultado:</b> 45 intentos de fraude detectados a tiempo y hasta 95% menos tiempo operativo.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Puntaje de riesgo por solicitud de reembolso, 30 días <span class="tagd">simulado</span></h3>
       <p class="sub">Active reglas: las solicitudes con puntaje de 60 o más se detienen para revisión</p>
       <svg id="fr" class="chart" viewBox="0 0 560 250" role="img" aria-label="Solicitudes de reembolso por puntaje de riesgo"></svg>
@@ -516,7 +515,7 @@ body #fondo{display:block}
   </article>
 
   <article class="case" id="delta">
-    <div class="arch" id="etlwrap">
+    <div class="arch c-oro" id="etlwrap">
       <div class="archhead">
         <div>
           <p class="lbl">Tesorería · Delta Air Lines (BSSC)</p>
@@ -549,7 +548,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Resultado:</b> se eliminaron el Excel y sus errores de dígitos, y la búsqueda del banco correcto pasó a tomar segundos.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Cómo la app identifica el banco en cada país <span class="tagd">ejemplo</span></h3>
       <p class="sub">Elija una región y un país. Bancos y códigos de ejemplo.</p>
       <div class="tabs" role="group" aria-label="Regiones" id="bk-reg"></div>
@@ -576,7 +575,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Resultado:</b> 95% menos tiempo de carga de las FB60 en SAP.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Cómo funciona la automatización</h3>
       <ol class="flow" aria-label="Flujo de la automatización" style="grid-template-columns:repeat(4,minmax(0,1fr))">
         <li><b>Excel pesado</b><span>FB60 + más de 400.000 bancos</span></li>
@@ -603,7 +602,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Resultado:</b> más de 20.000 comentarios clasificados por frase y por producto, convertidos en información clara para decidir qué ajustar en el menú y en el servicio.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-blanco">
       <h3>Votos del ensamble por comentario <span class="tagd">ejemplo</span></h3>
       <p class="sub">Elija un comentario</p>
       <div class="tabs" role="group" aria-label="Comentarios de ejemplo" id="s-tabs">
@@ -632,7 +631,7 @@ body #fondo{display:block}
       <p class="value"><b>Valor:</b> ninguna oferta relevante se pierde, y cada postulación sale ajustada a la vacante.</p>
       <p><a href="https://github.com/ardilupus/agente-empleo" target="_blank" rel="noopener">Ver el código en GitHub</a></p>
     </div>
-    <div class="inst">
+    <div class="inst c-blanco">
       <h3>Ofertas enviadas por Telegram, por mes y portal <span class="tagd real">datos reales</span></h3>
       <p class="sub">Julio a septiembre el bot estuvo en pausa; noviembre va en curso</p>
       <svg id="jobs" class="chart" viewBox="0 0 560 270" role="img" aria-label="Ofertas enviadas por mes y portal"></svg>
@@ -646,7 +645,7 @@ body #fondo{display:block}
         <div class="ro"><small>Revisión manual evitada</small><span id="msave">—</span></div>
       </div>
     </div>
-    <div class="arch" id="arch">
+    <div class="arch c-blanco" id="arch">
       <div class="archhead">
         <div>
           <h3>Arquitectura del agente: cómo viaja cada oferta <span class="tagd real">v7.1 · LangChain + Ollama</span></h3>
@@ -679,7 +678,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Resultado:</b> cerca de 200 personas recibieron su foto, y la gran mayoría salió muy bien.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Cómo funcionaba <span class="tagd">ejemplo</span></h3>
       <p class="sub">Elija un escenario</p>
       <div class="tabs" role="group" aria-label="Escenarios" id="ph-tabs">
@@ -717,7 +716,7 @@ body #fondo{display:block}
       <p class="value"><b>Valor:</b> un engagement rate de 10% no dice nada si no se sabe de qué está hecho: elogios, quejas, preguntas o intención de compra.</p>
       <p><a href="https://github.com/ardilupus/extractor-comentarios" target="_blank" rel="noopener">Ver el código en GitHub</a></p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Sentimiento de los comentarios de una publicación (%) <span class="tagd">simulado</span></h3>
       <p class="sub">Herramienta básica frente al modelo agéntico, por semana</p>
       <div class="tabs" role="group" aria-label="Semanas" id="w-tabs">
@@ -744,7 +743,7 @@ body #fondo{display:block}
       <p class="value"><b>Valor:</b> un método reutilizable para detectar talento con datos, no solo con intuición. Por ejemplo, en Italia 2022-2023 el primero del ranking fue Khvicha Kvaratskhelia, del Napoli. En enero de 2025 fichó por el PSG, que después ganó la Champions League dos veces seguidas (2025 y 2026). El modelo lo señaló dos años antes.</p>
       <p><a href="https://github.com/ardilupus/TFM/blob/main/TFM_Analisis_rendimiento_delanteros.pdf" target="_blank" rel="noopener">Leer el TFM completo</a> · <a href="https://github.com/ardilupus/TFM" target="_blank" rel="noopener">Ver los datos en GitHub</a></p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Puntaje de rendimiento de los 10 mejores <span class="tagd real">datos reales</span></h3>
       <div class="ctrl">
         <label for="tf-s">Temporada <select id="tf-s"><option>2021-2022</option><option>2022-2023</option></select></label>
@@ -773,7 +772,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Valor:</b> personas que no programaban terminaron consultando, analizando y presentando datos por su cuenta.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-blanco">
       <h3>Ruta del curso</h3>
       <p class="sub">Más de 150 participantes · 2022 a 2023</p>
       <ol class="flow" aria-label="Ruta del curso" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -802,7 +801,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Valor:</b> elegir doctores por su rendimiento real y su temática, no por su número de seguidores.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>De la captura al Excel «DOLs» <span class="tagd">ejemplo</span></h3>
       <div class="shot">
         <div class="phone-shot" aria-label="Captura de ejemplo">
@@ -827,7 +826,7 @@ body #fondo{display:block}
       <svg id="box" class="chart" viewBox="0 0 560 300" role="img" aria-label="Diagrama de caja por doctor"></svg>
       <p class="note">Cuatro publicaciones de Instagram por doctor.</p>
     </div>
-    <div class="wide">
+    <div class="wide c-oro">
       <h3>Alcance acumulado frente a seguidores, por doctor <span class="tagd real">datos reales</span></h3>
       <p class="sub">Cada burbuja es un doctor · tamaño y número: cantidad de contenidos · burbuja oscura: cantidad estimada · ambos ejes en escala logarítmica · pase el mouse para ver el detalle</p>
       <svg id="dsc" class="chart" viewBox="0 0 1000 440" role="img" aria-label="Alcance acumulado frente a seguidores de 21 doctores"></svg>
@@ -847,7 +846,7 @@ body #fondo{display:block}
       </ul>
       <p class="value"><b>Valor:</b> la marca sabe qué esperar de cada contenido antes de pagarlo.</p>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Alcance por reel en Instagram: histórico y proyección por contenido «KOIs» <span class="tagd real">datos reales · anónimos</span></h3>
       <p class="sub" id="koi-sub">Puntos: alcance real de cada reel · línea punteada: mediana del histórico · barra: proyección por contenido, de bajo a medio · escala logarítmica · pase el mouse sobre un punto</p>
       <div class="tabs" role="group" aria-label="Influencer" id="koi-tabs">
@@ -880,7 +879,7 @@ body #fondo{display:block}
         <dd>El error de cada modelo se mide con la MAD de sus residuos, en seguidores por mes, y de ahí sale el mínimo y el máximo de cada mes proyectado.</dd>
       </dl>
     </div>
-    <div class="inst">
+    <div class="inst c-oro">
       <h3>Seguidores de la marca al cierre de cada mes: histórico y proyección <span class="tagd real">datos reales · anónimos</span></h3>
       <div class="tabs" role="group" aria-label="Red" id="mk-tabs">
         <button type="button" data-k="li" aria-pressed="true">LinkedIn</button>
@@ -1585,6 +1584,7 @@ const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden
 /* graph */
 (function(){
   const color={p:'var(--accent)',d:'var(--s2)',v:'var(--s5)',a:'var(--s3)',i:'var(--s4)',g:'var(--muted)'};
+  const dk=matchMedia('(prefers-color-scheme:dark)').matches, HUB=dk?{'Machine Learning':'#a78bfa','Deep Learning':'#f0abfc','IA generativa':'#f59e0b','SQL':'#38bdf8','NoSQL':'#2dd4bf','Visualización':'#7fcf8c','Automatización':'#e5e7eb','Gobernanza de datos':'#c4a484','Machine learning':'#a78bfa','Generative AI':'#f59e0b','Visualization':'#7fcf8c','Automation':'#e5e7eb','Data governance':'#c4a484'}:{};
   const N=[];const L=[];
   const add=(id,g,hub,c)=>N.push({id,g,hub:!!hub,c:c||g});
   const ln=(s,...ts)=>ts.forEach(t=>L.push({source:s,target:t}));
@@ -1628,7 +1628,7 @@ const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden
     N.forEach(n=>{n.y=Math.max(24,Math.min(H-24,n.y));}); if(!moved) break;}
   const link=svg.append('g').selectAll('line').data(L).join('line').attr('stroke','var(--rule)').attr('stroke-width',1.3);
   const node=svg.append('g').selectAll('g').data(N).join('g').style('cursor','grab').attr('tabindex',0);
-  node.append('circle').attr('r',d=>d.g==='p'?11:d.hub?9:6).attr('fill',d=>d.hub&&d.g!=='p'?'var(--surface)':color[d.g]).attr('stroke',d=>d.hub&&d.g!=='p'?color[d.g]:'var(--surface)').attr('stroke-width',d=>d.hub&&d.g!=='p'?3:2);
+  node.append('circle').attr('r',d=>d.g==='p'?11:d.hub?9:6).attr('fill',d=>d.hub&&d.g!=='p'?'var(--surface)':color[d.g]).attr('stroke',d=>d.hub&&d.g!=='p'?(HUB[d.id]||color[d.g]):'var(--surface)').attr('stroke-width',d=>d.hub&&d.g!=='p'?3:2);
   node.append('text').attr('x',d=>d.hub?14:10).attr('y',4).attr('font-size',d=>d.hub?12.5:11).attr('font-weight',d=>d.hub?700:400).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--surface)').attr('stroke-width',3).text(d=>d.id);
   function pos(){link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y); node.attr('transform',d=>`translate(${d.x},${d.y})`);}
   pos();
@@ -1784,11 +1784,5 @@ document.getElementById('copy').addEventListener('click',function(){
 </script>
 
 <script data-goatcounter="https://ardilupus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>
-/* fondo: mármol de vetas finas en oro (desenfoque 10 %) que se desliza al bajar */
-(function(){var i=document.querySelector('#fondo i');if(!i)return;var t=0;
-function go(){t=0;var max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;i.style.transform='translate3d(0,'+(-p*(i.offsetHeight-innerHeight))+'px,0)'}
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(go)},{passive:true});addEventListener('resize',go)}go();})();
-</script>
 </body>
 </html>
