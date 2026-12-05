@@ -383,8 +383,10 @@ body{position:relative;isolation:isolate}
 /* experiencia y formación: oro + blanco (sin azul) */
 :root:not([data-theme="light"]) :is(.tlwrap,.eduwrap){--accent:#e2b84a;--s2:#ffffff}
 /* grafo: proyectos en blanco, rama de IA en oro, automatización plata */
+:root:not([data-theme="light"]) .graphwrap .ml-leg{display:inline-flex}
 :root:not([data-theme="light"]) .graphwrap{--accent:#ffffff;--s3:#cfcac0;--s4:#e2b84a}
 }
+.ml-leg{display:none}
 .draftbar{position:sticky;top:0;z-index:50;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px 16px;text-align:center;font:600 .78rem/1.3 var(--mono);letter-spacing:.08em;color:#0f0c1f;background:linear-gradient(90deg,var(--mint),var(--lila),var(--rosa))}
 </style>
 </head>
@@ -970,7 +972,7 @@ body{position:relative;isolation:isolate}
     <h3>Projects and technologies</h3>
     <p class="sub" style="font:400 .78rem var(--mono);color:var(--muted);margin-top:4px">Hover or tap a node to see its connections; you can drag them</p>
     <svg id="graph" viewBox="0 0 900 1080" role="img" aria-label="Projects and technologies graph"></svg>
-    <div class="legend"><span><i style="background:var(--accent)"></i>Project</span><span><i style="background:var(--s2)"></i>SQL and NoSQL</span><span><i style="background:var(--s5)"></i>Visualization</span><span><i style="background:var(--s3)"></i>Automation</span><span><i style="background:var(--s4)"></i>AI</span><span><i style="background:var(--muted)"></i>Governance</span><span>Hollow circle: category</span></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Project</span><span><i style="background:var(--s2)"></i>SQL and NoSQL</span><span><i style="background:var(--s5)"></i>Visualization</span><span><i style="background:var(--s3)"></i>Automation</span><span><i style="background:var(--s4)"></i>Generative AI</span><span class="ml-leg"><i style="background:#a78bfa"></i>Machine and Deep Learning</span><span><i style="background:var(--muted)"></i>Governance</span><span>Hollow circle: category</span></div>
   </div>
 </section>
 
@@ -1584,7 +1586,7 @@ const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden
 /* graph */
 (function(){
   const color={p:'var(--accent)',d:'var(--s2)',v:'var(--s5)',a:'var(--s3)',i:'var(--s4)',g:'var(--muted)'};
-  const dk=matchMedia('(prefers-color-scheme:dark)').matches, HUB=dk?{'Machine Learning':'#a78bfa','Deep Learning':'#f0abfc','IA generativa':'#f59e0b','SQL':'#38bdf8','NoSQL':'#2dd4bf','Visualización':'#7fcf8c','Automatización':'#e5e7eb','Gobernanza de datos':'#c4a484','Machine learning':'#a78bfa','Generative AI':'#f59e0b','Visualization':'#7fcf8c','Automation':'#e5e7eb','Data governance':'#c4a484'}:{};
+  const dk=matchMedia('(prefers-color-scheme:dark)').matches, HUB=dk?{'Machine Learning':'#a78bfa','Deep Learning':'#a78bfa','IA generativa':'#e2b84a','SQL':'#38bdf8','NoSQL':'#2dd4bf','Visualización':'#7fcf8c','Automatización':'#e5e7eb','Gobernanza de datos':'#c4a484','Machine learning':'#a78bfa','Generative AI':'#e2b84a','Visualization':'#7fcf8c','Automation':'#e5e7eb','Data governance':'#c4a484'}:{};
   const N=[];const L=[];
   const add=(id,g,hub,c)=>N.push({id,g,hub:!!hub,c:c||g});
   const ln=(s,...ts)=>ts.forEach(t=>L.push({source:s,target:t}));
@@ -1628,7 +1630,7 @@ const VT=(()=>{const d=document.createElement('div');d.className='vtip';d.hidden
     N.forEach(n=>{n.y=Math.max(24,Math.min(H-24,n.y));}); if(!moved) break;}
   const link=svg.append('g').selectAll('line').data(L).join('line').attr('stroke','var(--rule)').attr('stroke-width',1.3);
   const node=svg.append('g').selectAll('g').data(N).join('g').style('cursor','grab').attr('tabindex',0);
-  node.append('circle').attr('r',d=>d.g==='p'?11:d.hub?9:6).attr('fill',d=>d.hub&&d.g!=='p'?'var(--surface)':color[d.g]).attr('stroke',d=>d.hub&&d.g!=='p'?(HUB[d.id]||color[d.g]):'var(--surface)').attr('stroke-width',d=>d.hub&&d.g!=='p'?3:2);
+  node.append('circle').attr('r',d=>d.g==='p'?11:d.hub?9:6).attr('fill',d=>d.hub&&d.g!=='p'?'var(--surface)':(dk&&(d.c==='ml'||d.c==='dl')?'#a78bfa':color[d.g])).attr('stroke',d=>d.hub&&d.g!=='p'?(HUB[d.id]||color[d.g]):'var(--surface)').attr('stroke-width',d=>d.hub&&d.g!=='p'?3:2);
   node.append('text').attr('x',d=>d.hub?14:10).attr('y',4).attr('font-size',d=>d.hub?12.5:11).attr('font-weight',d=>d.hub?700:400).attr('fill','var(--ink)').attr('paint-order','stroke').attr('stroke','var(--surface)').attr('stroke-width',3).text(d=>d.id);
   function pos(){link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y); node.attr('transform',d=>`translate(${d.x},${d.y})`);}
   pos();
