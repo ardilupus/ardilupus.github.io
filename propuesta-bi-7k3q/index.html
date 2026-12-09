@@ -55,7 +55,7 @@ ul.clean b{display:block;font-weight:600}
 .canvas svg{display:block;width:100%;min-width:760px;height:auto}
 .n rect{stroke-width:1.6}.n{cursor:pointer}.n:hover rect,.n.on rect{stroke-width:2.8}.n:focus{outline:none}.n:focus-visible rect{stroke-dasharray:4 3}
 .fe rect{fill:rgba(8,51,68,.45);stroke:#22d3ee}.be rect{fill:rgba(6,78,59,.45);stroke:#34d399}.db rect{fill:rgba(76,29,149,.45);stroke:#a78bfa}
-.cl rect{fill:rgba(120,53,15,.35);stroke:#fbbf24}.ex rect{fill:rgba(30,41,59,.6);stroke:#94a3b8}
+.cl rect{fill:rgba(120,53,15,.35);stroke:#fbbf24}.bi rect{fill:rgba(131,24,67,.4);stroke:#f472b6}.ing rect{fill:rgba(30,58,138,.45);stroke:#60a5fa}.ex rect{fill:rgba(30,41,59,.6);stroke:#94a3b8}
 .tt{font:600 15px 'JetBrains Mono',monospace;fill:#fff}.ts{font:400 12px Montserrat,sans-serif;fill:#a3a3a3}
 .rg{fill:rgba(255,255,255,.03);stroke:#3f3f46;stroke-dasharray:6 5;stroke-width:1.2}
 .rl{font:600 12px 'JetBrains Mono',monospace;fill:#a3a3a3}
@@ -251,62 +251,82 @@ footer{color:var(--mut);font-size:14px}
 <section id="flujo"><div class="w">
 <p class="tag">Frente 1 · Mapa de BI <span class="new">Nuevo</span></p>
 <h2>Cada reporte sigue el mismo ciclo, y BI pone los insights</h2>
-<p class="lead">Ya funciona con DKT, Rimax y Novo: un proyecto por reporte, un histórico por cliente en la carpeta Asylum y tres pasos fijos. Toca un nodo para ver qué hace.</p>
+<p class="lead">Ya funciona con DKT, Rimax y Novo: un proyecto por reporte, un pipeline histórico por cliente en la carpeta Asylum y el mismo ciclo cada mes. La IA arma el reporte; BI transforma los datos, pone la lectura y revisa los cambios. Toca un nodo para ver qué hace.</p>
 <div class="canvas"><div class="wrap">
-<svg viewBox="0 0 1100 660" role="img" aria-labelledby="ft fd">
+<svg viewBox="0 0 1100 820" role="img" aria-labelledby="ft fd">
 <title id="ft">Flujo mensual de un reporte de BI</title>
-<desc id="fd">El BI Analyst sube los datos del mes; el chat del proyecto lee el brief, las instrucciones y el Sheet histórico y arma una versión empaquetada; el BI Analyst aporta los insights; la versión final guarda el PPTX en Entregas y agrega las filas nuevas al Sheet; la carpeta está compartida con la cuenta de Asylum.</desc>
+<desc id="fd">Ingeniería entrega al BI Analyst los CSV, imágenes y archivos PPTX o PDF; BI hace la transformación de datos; el chat del mes con IA lee el brief, las instrucciones y el pipeline histórico y genera la versión empaquetada; BI dicta los insights al chat, que los redacta, arma la versión final y agrega el mes al pipeline histórico; la versión final se entrega en PPTX, PDF, Sheets con KPIs y posts a la cuenta de Asylum; si hay cambios, BI los valida y vuelven al chat, que actualiza la versión final y el pipeline.</desc>
 <defs>
 <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#94a3b8"/></marker>
 <marker id="ae" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#FE000E"/></marker>
 <marker id="ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#9d8df1"/></marker>
 </defs>
-<rect class="rg" x="230" y="60" width="380" height="460" rx="18"/>
-<text class="rl" x="250" y="86">Proyecto por reporte</text>
-<rect class="rg" x="690" y="60" width="370" height="460" rx="18"/>
-<text class="rl" x="710" y="86">Google Drive · carpeta Asylum</text>
-<path class="e em" d="M190 250H296" marker-end="url(#ae)"/>
-<text class="el em" x="243" y="272" text-anchor="middle">datos del mes</text>
-<path class="e" d="M335 164V206" marker-end="url(#a)"/>
-<text class="el" x="343" y="190">reglas</text>
-<path class="e" d="M505 164V206" marker-end="url(#a)"/>
-<text class="el" x="513" y="190">flujo</text>
-<path class="e" d="M780 135H650V250H536" marker-end="url(#a)"/>
-<text class="el" x="593" y="241" text-anchor="middle">lee último mes</text>
-<path class="e em" d="M330 290V345H115V401" marker-end="url(#ae)"/>
-<text class="el em" x="200" y="337" text-anchor="middle">versión empaquetada</text>
-<path class="e em" d="M190 440H296" marker-end="url(#ae)"/>
-<text class="el em" x="243" y="431" text-anchor="middle">insights</text>
-<path class="e em" d="M532 420H670V160H776" marker-end="url(#ae)"/>
-<text class="el em" x="724" y="151" text-anchor="middle">filas nuevas</text>
-<path class="e em" d="M532 455H776" marker-end="url(#ae)"/>
-<text class="el em" x="600" y="478" text-anchor="middle">PPTX final</text>
-<path class="e da" d="M875 472V566" marker-end="url(#ad)"/>
-<text class="el da" x="884" y="522">compartida</text>
-<g class="n ex" data-k="bi" tabindex="0"><rect x="40" y="215" width="150" height="70" rx="10"/><text class="tt" x="115" y="244" text-anchor="middle">BI Analyst</text><text class="ts" x="115" y="264" text-anchor="middle">CSV + imágenes</text></g>
-<g class="n ex" data-k="ins" tabindex="0"><rect x="40" y="405" width="150" height="70" rx="10"/><text class="tt" x="115" y="434" text-anchor="middle">Insights BI</text><text class="ts" x="115" y="454" text-anchor="middle">lectura del analista</text></g>
-<g class="n fe" data-k="brief" tabindex="0"><rect x="260" y="100" width="150" height="64" rx="10"/><text class="tt" x="335" y="127" text-anchor="middle">Brief .md</text><text class="ts" x="335" y="147" text-anchor="middle">reglas del reporte</text></g>
-<g class="n fe" data-k="instr" tabindex="0"><rect x="430" y="100" width="150" height="64" rx="10"/><text class="tt" x="505" y="127" text-anchor="middle">Instrucciones</text><text class="ts" x="505" y="147" text-anchor="middle">flujo mensual</text></g>
-<g class="n be" data-k="chat" tabindex="0"><rect x="300" y="210" width="232" height="80" rx="10"/><text class="tt" x="416" y="241" text-anchor="middle">Chat del mes</text><text class="ts" x="416" y="263" text-anchor="middle">arma la versión empaquetada</text></g>
-<g class="n be" data-k="final" tabindex="0"><rect x="300" y="400" width="232" height="80" rx="10"/><text class="tt" x="416" y="431" text-anchor="middle">Versión final</text><text class="ts" x="416" y="453" text-anchor="middle">reporte con insights</text></g>
-<g class="n db" data-k="sheet" tabindex="0"><rect x="780" y="100" width="190" height="70" rx="10"/><text class="tt" x="875" y="129" text-anchor="middle">Sheet histórico</text><text class="ts" x="875" y="150" text-anchor="middle">kpis · posts · YTD</text></g>
-<g class="n cl" data-k="entregas" tabindex="0"><rect x="780" y="400" width="190" height="70" rx="10"/><text class="tt" x="875" y="429" text-anchor="middle">Entregas</text><text class="ts" x="875" y="450" text-anchor="middle">PPTX por mes</text></g>
-<g class="n ex" data-k="asylum" tabindex="0"><rect x="780" y="570" width="190" height="62" rx="10"/><text class="tt" x="875" y="596" text-anchor="middle">Cuenta Asylum</text><text class="ts" x="875" y="616" text-anchor="middle">editor de la carpeta</text></g>
+<rect class="rg" x="230" y="50" width="390" height="650" rx="18"/>
+<text class="rl" x="250" y="76">Proyecto por reporte</text>
+<rect class="rg" x="700" y="50" width="370" height="760" rx="18"/>
+<text class="rl" x="720" y="76">Google Drive · carpeta Asylum</text>
+<path class="e" d="M115 160V196" marker-end="url(#a)"/>
+<text class="el" x="123" y="184">CSV · imágenes · PPTX/PDF</text>
+<path class="e em" d="M115 270V306" marker-end="url(#ae)"/>
+<path class="e em" d="M210 345H265V250H296" marker-end="url(#ae)"/>
+<text class="el em" x="272" y="314">datos del mes</text>
+<path class="e" d="M335 154V206" marker-end="url(#a)"/>
+<text class="el" x="343" y="184">reglas</text>
+<path class="e" d="M505 154V206" marker-end="url(#a)"/>
+<text class="el" x="513" y="184">flujo</text>
+<path class="e" d="M776 125H655V240H536" marker-end="url(#a)"/>
+<text class="el" x="595" y="231" text-anchor="middle">lee último mes</text>
+<path class="e em" d="M416 290V326" marker-end="url(#ae)"/>
+<path class="e em" d="M300 370H245V485H214" marker-end="url(#ae)"/>
+<text class="el em" x="238" y="440" text-anchor="end">versión empaquetada</text>
+<path class="e em" d="M210 500H296" marker-end="url(#ae)"/>
+<text class="el em" x="228" y="521" text-anchor="middle">dicta</text>
+<path class="e em" d="M416 540V586" marker-end="url(#ae)"/>
+<path class="e em" d="M532 490H678V150H776" marker-end="url(#ae)"/>
+<text class="el em" x="728" y="141" text-anchor="middle">mes nuevo</text>
+<path class="e em" d="M532 630H776" marker-end="url(#ae)"/>
+<text class="el em" x="654" y="653" text-anchor="middle">PPTX · PDF · KPIs</text>
+<path class="e da" d="M880 660V716" marker-end="url(#ad)"/>
+<text class="el da" x="889" y="694">compartida</text>
+<path class="e da" d="M776 745H214" marker-end="url(#ad)"/>
+<text class="el da" x="490" y="768" text-anchor="middle">si hay cambios o actualizaciones</text>
+<path class="e da" d="M210 715H265V520H296" marker-end="url(#ad)"/>
+<text class="el da" x="258" y="620" text-anchor="end">ajustes</text>
+<g class="n ing" data-k="ing" tabindex="0"><rect x="40" y="90" width="150" height="70" rx="10"/><text class="tt" x="115" y="119" text-anchor="middle">Ingeniería</text><text class="ts" x="115" y="139" text-anchor="middle">exporta las fuentes</text></g>
+<g class="n bi" data-k="bi" tabindex="0"><rect x="40" y="200" width="150" height="70" rx="10"/><text class="tt" x="115" y="229" text-anchor="middle">BI Analyst</text><text class="ts" x="115" y="249" text-anchor="middle">recibe los datos</text></g>
+<g class="n bi" data-k="tr" tabindex="0"><rect x="40" y="310" width="170" height="70" rx="10"/><text class="tt" x="125" y="339" text-anchor="middle" style="font-size:13px">Data</text><text class="tt" x="125" y="359" text-anchor="middle" style="font-size:13px">Transformation</text></g>
+<g class="n bi" data-k="ins" tabindex="0"><rect x="40" y="465" width="170" height="70" rx="10"/><text class="tt" x="125" y="494" text-anchor="middle">Insights BI</text><text class="ts" x="125" y="514" text-anchor="middle">lectura y análisis</text></g>
+<g class="n bi" data-k="rev" tabindex="0"><rect x="40" y="690" width="170" height="70" rx="10"/><text class="tt" x="125" y="719" text-anchor="middle">Revisión BI</text><text class="ts" x="125" y="739" text-anchor="middle">valida los cambios</text></g>
+<g class="n fe" data-k="brief" tabindex="0"><rect x="260" y="90" width="150" height="64" rx="10"/><text class="tt" x="335" y="117" text-anchor="middle">Brief .md</text><text class="ts" x="335" y="137" text-anchor="middle">reglas del reporte</text></g>
+<g class="n fe" data-k="instr" tabindex="0"><rect x="430" y="90" width="150" height="64" rx="10"/><text class="tt" x="505" y="117" text-anchor="middle">Instrucciones</text><text class="ts" x="505" y="137" text-anchor="middle">flujo mensual</text></g>
+<g class="n be" data-k="chat" tabindex="0"><rect x="300" y="210" width="232" height="80" rx="10"/><text class="tt" x="416" y="241" text-anchor="middle">Chat del mes · IA</text><text class="ts" x="416" y="263" text-anchor="middle">lee, calcula y compara</text></g>
+<g class="n be" data-k="gen" tabindex="0"><rect x="300" y="330" width="232" height="80" rx="10"/><text class="tt" x="416" y="361" text-anchor="middle">Generación · IA</text><text class="ts" x="416" y="383" text-anchor="middle">uso de código para generar el reporte</text></g>
+<g class="n be" data-k="chat2" tabindex="0"><rect x="300" y="460" width="232" height="80" rx="10"/><text class="tt" x="416" y="491" text-anchor="middle">Chat del mes · IA</text><text class="ts" x="416" y="513" text-anchor="middle">redacta insights y ajustes</text></g>
+<g class="n be" data-k="final" tabindex="0"><rect x="300" y="590" width="232" height="80" rx="10"/><text class="tt" x="416" y="621" text-anchor="middle">Versión final</text><text class="ts" x="416" y="643" text-anchor="middle">reporte con insights</text></g>
+<g class="n db" data-k="pipe" tabindex="0"><rect x="780" y="90" width="200" height="70" rx="10"/><text class="tt" x="880" y="119" text-anchor="middle">Pipeline histórico</text><text class="ts" x="880" y="140" text-anchor="middle">corte al inicio del mes</text></g>
+<g class="n cl" data-k="entregas" tabindex="0"><rect x="780" y="590" width="200" height="70" rx="10"/><text class="tt" x="880" y="619" text-anchor="middle">Entregas</text><text class="ts" x="880" y="640" text-anchor="middle">PPTX · PDF · KPIs · posts</text></g>
+<g class="n ex" data-k="asylum" tabindex="0"><rect x="780" y="720" width="200" height="70" rx="10"/><text class="tt" x="880" y="749" text-anchor="middle">Cuenta Asylum</text><text class="ts" x="880" y="770" text-anchor="middle">editor de la carpeta</text></g>
 </svg></div>
 <div class="legend">
-<span><i style="border-color:#94a3b8;background:rgba(30,41,59,.6)"></i>BI Analyst y cuentas</span>
+<span><i style="border-color:#60a5fa;background:rgba(30,58,138,.45)"></i>Ingeniería</span>
+<span><i style="border-color:#f472b6;background:rgba(131,24,67,.4)"></i>BI</span>
+<span><i style="border-color:#94a3b8;background:rgba(30,41,59,.6)"></i>Cuenta Asylum</span>
 <span><i style="border-color:#22d3ee;background:rgba(8,51,68,.45)"></i>Conocimiento del proyecto</span>
-<span><i style="border-color:#34d399;background:rgba(6,78,59,.45)"></i>Trabajo del asistente</span>
+<span><i style="border-color:#34d399;background:rgba(6,78,59,.45)"></i>Trabajo de la IA</span>
 <span><i style="border-color:#a78bfa;background:rgba(76,29,149,.45)"></i>Datos acumulados</span>
 <span><i style="border-color:#fbbf24;background:rgba(120,53,15,.35)"></i>Archivos entregados</span>
 <span style="color:var(--red2)">— — Ciclo que se repite cada mes</span>
+<span style="color:#9d8df1">— — Entrega y ajustes</span>
 </div></div>
 <div class="detail" aria-live="polite"><b id="dt"></b><p id="dp"></p></div>
 <div class="grid" style="margin-top:18px">
-<div class="card"><h3>Versión empaquetada</h3><p>Cifras, gráficas y comparativos contra el mes anterior, armados desde el histórico. Sin trabajo manual de copiar y pegar.</p></div>
-<div class="card"><h3>Insights de BI</h3><p>El analista revisa y dicta la lectura del mes. Aquí se concentra el tiempo de BI.</p></div>
-<div class="card"><h3>Versión final</h3><p>Sale por dos canales: el PPTX a Entregas y el mes nuevo al histórico, que ya alimenta el anual, los trimestres y el YTD.</p></div>
-<div class="card"><h3>Continuidad</h3><p>Brief, instrucciones e históricos viven en la carpeta de Asylum: si cambia la persona, el proceso sigue igual.</p></div>
+<div class="card"><h3>Data Transformation</h3><p>BI recibe de ingeniería los CSV, imágenes y archivos PPTX o PDF, y los deja limpios y con la misma estructura antes de entrar al chat del mes.</p></div>
+<div class="card"><h3>Versión empaquetada</h3><p>La IA genera cifras, gráficas y comparativos contra el mes anterior, armados desde el pipeline histórico. Sin copiar y pegar.</p></div>
+<div class="card"><h3>Insights de BI</h3><p>El analista lee y analiza la versión empaquetada y le dicta la lectura al chat del mes, que la redacta con el tono del cliente. Aquí se concentra el tiempo de BI.</p></div>
+<div class="card"><h3>Versión final y revisión</h3><p>El chat la arma y agrega el mes al pipeline histórico. Se entrega en PPTX, PDF, Sheets con KPIs y posts. Si la cuenta pide cambios, BI los valida y el chat actualiza la versión final y el pipeline.</p></div>
+</div>
+<div class="card" style="margin-top:16px;border-color:#4c1d95"><h3>Pipeline histórico: medir siempre en el mismo corte</h3><p>La medición se hace periódicamente, en los mismos intervalos de tiempo: al inicio de cada mes se exportan los datos y con esa foto se evalúan todos los contenidos. Sin este pipeline, el contenido orgánico sigue sumando alcance e interacciones después del mes, y la métrica de evaluación pierde criterio causal: compara piezas que llevan tiempos distintos publicadas. Además, es la memoria entre meses y la base del anual, los trimestres y el YTD.</p></div>
+<div class="card" style="margin-top:16px"><h3>Continuidad</h3><p>Brief, instrucciones y pipelines históricos viven en la carpeta de Asylum: si cambia la persona, el proceso sigue igual.</p></div>
 </div>
 </div></section>
 
@@ -420,15 +440,20 @@ footer{color:var(--mut);font-size:14px}
 <script>
 {
 const info={
-bi:["BI Analyst","Cada mes sube solo los datos nuevos: los CSV o exports del mes y las imágenes. No sube el reporte ni los datos del mes anterior."],
+ing:["Ingeniería","Conecta las fuentes y entrega al BI Analyst los datos del mes: CSV o exports, imágenes y archivos PPTX o PDF."],
+bi:["BI Analyst","Recibe de ingeniería los datos nuevos del mes. No sube el reporte ni los datos del mes anterior: esos ya están en el pipeline histórico."],
+tr:["Data Transformation","BI limpia, une y da la misma estructura a los datos del mes antes de que entren al chat. Así la IA siempre recibe lo mismo, en el mismo formato."],
 brief:["Brief","Las reglas de cada reporte: fuentes y cómo leerlas, fórmulas, estructura del deck, estilo, reglas de insights y correcciones ya hechas. Casi nunca cambia."],
-instr:["Instrucciones","El flujo fijo: leer el brief y el histórico, comparar contra el último mes, esperar los insights de BI y, con la versión final, entregar y actualizar el histórico."],
-chat:["Asistente del mes","Una sesión nueva por mes o semana. Lee el brief, las instrucciones y el histórico, calcula el mes, lo compara contra el último guardado y arma la versión empaquetada."],
-ins:["Insights BI","El analista revisa la versión empaquetada y dicta la lectura del mes. El asistente la redacta con el tono del cliente y valida las cifras."],
-final:["Versión final","El reporte completo con insights. Sale por dos canales: el PPTX va a Entregas y el mes se agrega al histórico."],
-sheet:["Histórico por cliente","Un Google Sheet por cliente: KPIs por mes y red, piezas publicadas y acumulado del año con fórmulas. Es la memoria entre meses y la base del anual, los trimestres y el YTD."],
-entregas:["Entregas","Una carpeta por mes con el PPTX final, lista para abrir desde la cuenta de Asylum."],
-asylum:["Cuenta Asylum","La carpeta está compartida con la cuenta de Asylum: los históricos y las entregas quedan en la empresa, sin descargar ni volver a subir nada."]};
+instr:["Instrucciones","El flujo fijo: leer el brief y el histórico, comparar contra el último mes, esperar los insights de BI y, con la versión final, entregar y actualizar el pipeline histórico."],
+chat:["Chat del mes · IA","Una sesión nueva por mes o semana. Lee el brief, las instrucciones y el último mes del pipeline histórico, calcula el mes y lo compara."],
+gen:["Generación del reporte · IA","La IA usa código para generar el reporte con los cálculos del mes: la versión empaquetada con cifras, gráficas y comparativos, lista para que BI la lea."],
+ins:["Insights BI","El analista lee y analiza la versión empaquetada y le dicta la lectura del mes al chat. No se escriben a mano."],
+chat2:["Chat del mes · IA","El mismo chat recibe los insights dictados por BI, los redacta con el tono del cliente, valida las cifras, arma la versión final y agrega el mes al pipeline histórico. También aplica los ajustes que valida BI."],
+final:["Versión final","El reporte completo con insights, armado por el chat. Se entrega en PPTX, PDF, Sheets con KPIs y posts."],
+pipe:["Pipeline histórico","Medición periódica en el mismo corte: al inicio de cada mes se exportan los datos y con esa foto se evalúan todos los contenidos. Sin él, el orgánico sigue creciendo y la métrica pierde criterio causal."],
+entregas:["Entregas","Una carpeta por mes con el reporte en PPTX y PDF, el Sheet con KPIs y los posts, lista para abrir desde la cuenta de Asylum."],
+asylum:["Cuenta Asylum","La carpeta está compartida con la cuenta de Asylum. Si la cuenta pide cambios o actualizaciones, vuelven a BI para revisión."],
+rev:["Revisión BI","BI valida los cambios o actualizaciones que pide la cuenta y se los pasa al chat, que actualiza la versión final y, si cambia algún dato, el pipeline histórico."]};
 const ns=[...document.querySelectorAll('.n')],dt=document.getElementById('dt'),dp=document.getElementById('dp');
 function show(k){const v=info[k];if(!v)return;dt.textContent=v[0];dp.textContent=v[1];ns.forEach(n=>n.classList.toggle('on',n.dataset.k===k))}
 ns.forEach(n=>{n.addEventListener('click',()=>show(n.dataset.k));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(n.dataset.k)}})});
