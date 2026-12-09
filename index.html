@@ -331,15 +331,8 @@ nav.top .lang{display:flex;gap:6px}nav.top .lang a{padding:4px 11px;border:1px s
 :root{--mint:#5ff2c9;--mint2:#a5f3fc;--morado:#7c3aed;--purpura:#6d28d9;--purpura2:#a855f7;--rosa3:#ec4899;--lila:#c084fc;--rosa:#f0abfc;--rosa2:#db2777;--amb-a:.10;--amb-b:.09;--glass:rgba(255,255,255,.72)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1f;--surface:#171330;--rule:#2d2752;--amb-a:.22;--amb-b:.17;--glass:rgba(24,19,48,.62)}}
 :root[data-theme="dark"]{--bg:#0f0c1f;--surface:#171330;--rule:#2d2752;--amb-a:.22;--amb-b:.17;--glass:rgba(24,19,48,.62)}
-/* fondo: morado oscuro a la izquierda (texto) y luces morado / lila / rosa metalizado a la derecha (gráficas) */
+/* fondo: púrpura sólido, sin destellos */
 body{position:relative;isolation:isolate}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-   radial-gradient(60vw 55vh at 92% 18%, rgb(124 58 237 / var(--amb-a)), transparent 62%),
-   radial-gradient(55vw 60vh at 88% 82%, rgb(240 171 252 / var(--amb-b)), transparent 60%),
-   radial-gradient(40vw 40vh at 70% 50%, rgb(192 132 252 / calc(var(--amb-b) * .8)), transparent 65%),
-   radial-gradient(35vw 35vh at 78% 95%, rgb(219 39 119 / calc(var(--amb-b) * .35)), transparent 60%),
-   linear-gradient(115deg, transparent 52%, rgb(255 255 255 / .035) 62%, transparent 70%, rgb(255 255 255 / .025) 80%, transparent 88%)}
 /* gráficas y mapas: mismos colores que la página oficial (fondo mate, sin brillo rosa) */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.inst,.arch){--bg:#10121c;--surface:#181b29;--rule:#2c3044}}
 :root[data-theme="dark"] :is(.inst,.arch){--bg:#10121c;--surface:#181b29;--rule:#2c3044}
